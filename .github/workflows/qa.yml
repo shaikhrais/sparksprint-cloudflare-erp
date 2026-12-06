@@ -1,0 +1,27 @@
+name: Inquiry QA checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify generated contracts
+        run: |
+          node generate.mjs
+          node tool-schema.mjs
+          git diff --exit-code -- contract.json vapi-tool.json migrations/0001_inquiries.sql
+      - name: Run synthetic SQLite integration tests
+        run: node --test test/integration.mjs
