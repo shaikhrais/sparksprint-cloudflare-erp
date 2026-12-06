@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 3,
+  "groups": {
+    "sales": [
+      "new_service",
+      "quote_pricing",
+      "website_development",
+      "seo_audit",
+      "social_media",
+      "digital_ads",
+      "graphic_design",
+      "video_content",
+      "partnership",
+      "free_website_assessment",
+      "referral_program"
+    ],
+    "booking": [
+      "consultation_request",
+      "reschedule_cancel"
+    ],
+    "support": [
+      "project_status",
+      "service_change",
+      "complaint",
+      "account_support"
+    ],
+    "technical": [
+      "technical_issue",
+      "outage"
+    ],
+    "billing": [
+      "invoice_payment",
+      "refund_dispute"
+    ],
+    "reception": [
+      "staff_directory",
+      "business_information",
+      "general_question",
+      "other"
+    ],
+    "followup": [
+      "vendor_job_media",
+      "callback_request",
+      "opt_out"
+    ],
+    "no_record": [
+      "wrong_number_spam"
+    ]
+  },
+  "types": [
+    "new_service",
+    "quote_pricing",
+    "website_development",
+    "seo_audit",
+    "social_media",
+    "digital_ads",
+    "graphic_design",
+    "video_content",
+    "partnership",
+    "free_website_assessment",
+    "referral_program",
+    "consultation_request",
+    "reschedule_cancel",
+    "project_status",
+    "service_change",
+    "complaint",
+    "account_support",
+    "technical_issue",
+    "outage",
+    "invoice_payment",
+    "refund_dispute",
+    "staff_directory",
+    "business_information",
+    "general_question",
+    "other",
+    "vendor_job_media",
+    "callback_request",
+    "opt_out",
+    "wrong_number_spam"
+  ],
+  "statuses": [
+    "pending",
+    "in_progress",
+    "resolved",
+    "closed"
+  ],
+  "fields": {
+    "callerName": {
+      "label": "Caller name",
+      "fixture": "QA Test Caller"
+    },
+    "customerType": {
+      "label": "Customer type",
+      "choices": [
+        "new_client",
+        "existing_client",
+        "general_caller",
+        "unknown"
+      ],
+      "fallback": "unknown"
+    },
+    "inquiryType": {
+      "label": "Inquiry type",
+      "choices": [
+        "new_service",
+        "quote_pricing",
+        "website_development",
+        "seo_audit",
+        "social_media",
+        "digital_ads",
+        "graphic_design",
+        "video_content",
+        "partnership",
+        "free_website_assessment",
+        "referral_program",
+        "consultation_request",
+        "reschedule_cancel",
+        "project_status",
+        "service_change",
+        "complaint",
+        "account_support",
+        "technical_issue",
+        "outage",
+        "invoice_payment",
+        "refund_dispute",
+        "staff_directory",
+        "business_information",
+        "general_question",
+        "other",
+        "vendor_job_media",
+        "callback_request",
+        "opt_out",
+        "wrong_number_spam"
+      ]
+    },
+    "inquirySummary": {
+      "label": "Inquiry summary",
+      "fixture": "Synthetic QA inquiry"
+    },
+    "serviceNeeded": {
+      "label": "Service needed",
+      "fixture": "Website"
+    },
+    "preferredCallbackNumber": {
+      "label": "Callback number",
+      "fixture": "+12895550100"
+    },
+    "numberConfirmed": {
+      "label": "Number confirmed",
+      "boolean": true
+    },
+    "preferredCallbackDate": {
+      "label": "Callback date",
+      "date": true
+    },
+    "preferredCallbackTime": {
+      "label": "Callback time",
+      "time": true
+    },
+    "callbackTimezone": {
+      "label": "Callback timezone",
+      "choices": [
+        "America/Toronto"
+      ],
+      "fallback": "America/Toronto"
+    },
+    "callbackPermission": {
+      "label": "Callback permission",
+      "boolean": true
+    },
+    "urgency": {
+      "label": "Urgency",
+      "choices": [
+        "routine",
+        "urgent",
+        "unknown"
+      ],
+      "fallback": "unknown"
+    },
+    "callerCity": {
+      "label": "City",
+      "choices": [
+        "Hamilton",
+        "Burlington",
+        "Toronto",
+        "Mississauga",
+        "Oakville",
+        "Other",
+        "Unknown"
+      ],
+      "fallback": "Unknown"
+    },
+    "callerProvince": {
+      "label": "Province",
+      "choices": [
+        "Ontario",
+        "Other",
+        "Unknown"
+      ],
+      "fallback": "Unknown"
+    },
+    "meetingPreference": {
+      "label": "Meeting preference",
+      "choices": [
+        "phone",
+        "video",
+        "customer_visits_us",
+        "team_visits_customer",
+        "no_meeting",
+        "unknown"
+      ],
+      "fallback": "unknown"
+    },
+    "meetingLocation": {
+      "label": "Meeting location",
+      "fixture": "QA Business Location"
+    },
+    "expectedOutcome": {
+      "label": "Expected outcome",
+      "fixture": "Synthetic website improvement"
+    },
+    "meetingPurpose": {
+      "label": "Meeting purpose",
+      "fixture": "Synthetic consultation"
+    },
+    "offerInterest": {
+      "label": "Offer interest",
+      "choices": [
+        "free_website_assessment",
+        "referral_program",
+        "both",
+        "none",
+        "unknown"
+      ],
+      "fallback": "unknown"
+    },
+    "websiteUrl": {
+      "label": "Website URL",
+      "fixture": "https://example.invalid"
+    },
+    "referralInterest": {
+      "label": "Referral interest",
+      "choices": [
+        "program_details",
+        "has_referral",
+        "unknown"
+      ],
+      "fallback": "unknown"
+    },
+    "businessName": {
+      "label": "Business name",
+      "fixture": "QA Test Business"
+    },
+    "customerReference": {
+      "label": "Customer reference",
+      "fixture": "QA-CUSTOMER-001"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+wrangler.toml
+.dev.vars*
+.env*
+node_modules/
+.wrangler/
+*.sqlite*
+*.db
+*.log

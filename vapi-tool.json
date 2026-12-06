@@ -1,0 +1,222 @@
+{
+  "type": "function",
+  "function": {
+    "name": "sparksprint_save_inquiry_v3",
+    "description": "Save a consented synthetic QA inquiry to the shared inquiry table. Do not send real personal information. Select the correct inquiry type and specialist department; use only approved fixtures for personal fields.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "consent": {
+          "type": "boolean",
+          "description": "True only after explicit permission to save a synthetic test record"
+        },
+        "callerName": {
+          "type": "string",
+          "enum": [
+            "QA Test Caller"
+          ],
+          "description": "Caller name (approved synthetic value only)"
+        },
+        "customerType": {
+          "type": "string",
+          "enum": [
+            "new_client",
+            "existing_client",
+            "general_caller",
+            "unknown"
+          ],
+          "description": "Customer type"
+        },
+        "inquiryType": {
+          "type": "string",
+          "enum": [
+            "new_service",
+            "quote_pricing",
+            "website_development",
+            "seo_audit",
+            "social_media",
+            "digital_ads",
+            "graphic_design",
+            "video_content",
+            "partnership",
+            "free_website_assessment",
+            "referral_program",
+            "consultation_request",
+            "reschedule_cancel",
+            "project_status",
+            "service_change",
+            "complaint",
+            "account_support",
+            "technical_issue",
+            "outage",
+            "invoice_payment",
+            "refund_dispute",
+            "staff_directory",
+            "business_information",
+            "general_question",
+            "other",
+            "vendor_job_media",
+            "callback_request",
+            "opt_out",
+            "wrong_number_spam"
+          ],
+          "description": "Inquiry type"
+        },
+        "inquirySummary": {
+          "type": "string",
+          "enum": [
+            "Synthetic QA inquiry"
+          ],
+          "description": "Inquiry summary (approved synthetic value only)"
+        },
+        "serviceNeeded": {
+          "type": "string",
+          "enum": [
+            "Website"
+          ],
+          "description": "Service needed (approved synthetic value only)"
+        },
+        "preferredCallbackNumber": {
+          "type": "string",
+          "enum": [
+            "+12895550100"
+          ],
+          "description": "Callback number (approved synthetic value only)"
+        },
+        "numberConfirmed": {
+          "type": "boolean",
+          "description": "Number confirmed"
+        },
+        "preferredCallbackDate": {
+          "type": "string",
+          "description": "Callback date YYYY-MM-DD, confirmed future date"
+        },
+        "preferredCallbackTime": {
+          "type": "string",
+          "description": "Callback time HH:mm or morning/afternoon/evening/anytime"
+        },
+        "callbackTimezone": {
+          "type": "string",
+          "enum": [
+            "America/Toronto"
+          ],
+          "description": "Callback timezone"
+        },
+        "callbackPermission": {
+          "type": "boolean",
+          "description": "Callback permission"
+        },
+        "urgency": {
+          "type": "string",
+          "enum": [
+            "routine",
+            "urgent",
+            "unknown"
+          ],
+          "description": "Urgency"
+        },
+        "callerCity": {
+          "type": "string",
+          "enum": [
+            "Hamilton",
+            "Burlington",
+            "Toronto",
+            "Mississauga",
+            "Oakville",
+            "Other",
+            "Unknown"
+          ],
+          "description": "City"
+        },
+        "callerProvince": {
+          "type": "string",
+          "enum": [
+            "Ontario",
+            "Other",
+            "Unknown"
+          ],
+          "description": "Province"
+        },
+        "meetingPreference": {
+          "type": "string",
+          "enum": [
+            "phone",
+            "video",
+            "customer_visits_us",
+            "team_visits_customer",
+            "no_meeting",
+            "unknown"
+          ],
+          "description": "Meeting preference"
+        },
+        "meetingLocation": {
+          "type": "string",
+          "enum": [
+            "QA Business Location"
+          ],
+          "description": "Meeting location (approved synthetic value only)"
+        },
+        "expectedOutcome": {
+          "type": "string",
+          "enum": [
+            "Synthetic website improvement"
+          ],
+          "description": "Expected outcome (approved synthetic value only)"
+        },
+        "meetingPurpose": {
+          "type": "string",
+          "enum": [
+            "Synthetic consultation"
+          ],
+          "description": "Meeting purpose (approved synthetic value only)"
+        },
+        "offerInterest": {
+          "type": "string",
+          "enum": [
+            "free_website_assessment",
+            "referral_program",
+            "both",
+            "none",
+            "unknown"
+          ],
+          "description": "Offer interest"
+        },
+        "websiteUrl": {
+          "type": "string",
+          "enum": [
+            "https://example.invalid"
+          ],
+          "description": "Website URL (approved synthetic value only)"
+        },
+        "referralInterest": {
+          "type": "string",
+          "enum": [
+            "program_details",
+            "has_referral",
+            "unknown"
+          ],
+          "description": "Referral interest"
+        },
+        "businessName": {
+          "type": "string",
+          "enum": [
+            "QA Test Business"
+          ],
+          "description": "Business name (approved synthetic value only)"
+        },
+        "customerReference": {
+          "type": "string",
+          "enum": [
+            "QA-CUSTOMER-001"
+          ],
+          "description": "Customer reference (approved synthetic value only)"
+        }
+      },
+      "required": [
+        "consent",
+        "inquiryType"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

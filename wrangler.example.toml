@@ -1,0 +1,9 @@
+name = "synthetic-inquiries-worker"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-06"
+workers_dev = true
+[[d1_databases]]
+binding = "DB"
+database_name = "synthetic-inquiries-qa"
+database_id = "REPLACE_WITH_TEST_DATABASE_ID"
+migrations_dir = "migrations"

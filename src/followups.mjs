@@ -1,0 +1,28 @@
+export const outcomes=['attempted','no_answer','reached','resolved'];
+const open="test=1 AND status IN ('pending','in_progress')";
+export const torontoToday=(now=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+export async function dashboard(db,now=new Date()){
+ const today=torontoToday(now);
+ const dateStart=new Date(now);dateStart.setTime(dateStart.getTime()-7*86400000);
+ const summary=await db.prepare("SELECT COUNT(*) AS total,COALESCE(SUM(CASE WHEN status='pending' THEN 1 ELSE 0 END),0) AS newInquiries,COALESCE(SUM(CASE WHEN status='in_progress' THEN 1 ELSE 0 END),0) AS inProgress,COALESCE(SUM(CASE WHEN status IN ('resolved','closed') THEN 1 ELSE 0 END),0) AS completed,COALESCE(SUM(CASE WHEN "+open+" AND callbackPermission=1 AND numberConfirmed=1 AND preferredCallbackDate < ? THEN 1 ELSE 0 END),0) AS overdue,COALESCE(SUM(CASE WHEN "+open+" AND callbackPermission=1 AND numberConfirmed=1 AND preferredCallbackDate = ? THEN 1 ELSE 0 END),0) AS dueToday,COALESCE(SUM(CASE WHEN receivedAtUtc>=? THEN 1 ELSE 0 END),0) AS last7Days FROM inquiries WHERE test=1").bind(today,today,dateStart.toISOString()).first();
+ const {results:rows}=await db.prepare("SELECT id,callerName,preferredCallbackNumber,preferredCallbackDate,preferredCallbackTime,callbackTimezone,inquiryType,department,urgency,status,receivedAtUtc FROM inquiries WHERE "+open+" AND callbackPermission=1 AND numberConfirmed=1 AND preferredCallbackNumber IS NOT NULL ORDER BY CASE WHEN preferredCallbackDate IS NULL THEN 2 WHEN preferredCallbackDate<? THEN 0 ELSE 1 END,preferredCallbackDate,preferredCallbackTime,receivedAtUtc LIMIT 100").bind(today).all();
+ return {today,summary,rows,limit:100,liveIntake:false};
+}
+export async function history(db,id){
+ const exists=await db.prepare('SELECT id FROM inquiries WHERE id=? AND test=1').bind(id).first();
+ if(!exists)return null;
+ return (await db.prepare('SELECT id,outcome,created_at FROM inquiry_followups WHERE inquiry_id=? ORDER BY created_at DESC LIMIT 100').bind(id).all()).results;
+}
+export async function logFollowup(db,id,b,requestId){
+ if(typeof requestId!=='string'||!requestId||requestId.length>128||!b||Object.keys(b).some(k=>k!=='outcome')||!outcomes.includes(b.outcome))throw Error('Invalid follow-up action');
+ const record=await db.prepare('SELECT id,status,callbackPermission,numberConfirmed FROM inquiries WHERE id=? AND test=1').bind(id).first();
+ if(!record)return null;
+ const previous=await db.prepare('SELECT id,outcome,created_at FROM inquiry_followups WHERE inquiry_id=? AND request_id=?').bind(id,requestId).first();
+ if(previous)return previous;
+ if(!['pending','in_progress'].includes(record.status)||!record.callbackPermission||!record.numberConfirmed)throw Error('Open inquiry and confirmed callback permission required');
+ const row={id:crypto.randomUUID(),outcome:b.outcome,created_at:new Date().toISOString()};
+ await db.prepare('INSERT INTO inquiry_followups(id,inquiry_id,request_id,outcome,created_at) VALUES(?,?,?,?,?) ON CONFLICT(inquiry_id,request_id) DO NOTHING').bind(row.id,id,requestId,row.outcome,row.created_at).run();
+ const saved=await db.prepare('SELECT id,outcome,created_at FROM inquiry_followups WHERE inquiry_id=? AND request_id=?').bind(id,requestId).first();
+ await db.prepare("UPDATE inquiries SET status=? WHERE id=? AND test=1 AND status IN ('pending','in_progress')").bind(saved.outcome==='resolved'?'resolved':'in_progress',id).run();
+ return saved;
+}
