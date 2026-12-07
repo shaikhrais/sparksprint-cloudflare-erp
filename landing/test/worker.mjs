@@ -16,3 +16,9 @@ test('Only the production campaign home is indexable; public number absent and p
  assert.match(await (await get('/robots.txt')).text(),/Sitemap: https:\/\/campaign\.sparksprint\.ca\/sitemap.xml/);assert.match(await (await get('/sitemap.xml')).text(),/<loc>https:\/\/campaign\.sparksprint\.ca\/<\/loc>/);assert.equal((await get('/crm')).headers.get('X-Robots-Tag'),'noindex, nofollow');
  const qa=await get('/',origin,env(db));assert.match(await qa.text(),/noindex,nofollow/);assert.equal((await get('/sitemap.xml',origin,env(db))).status,404);assert.doesNotMatch(await (await get('/app.mjs')).text(),/289-887-3200/);sql.close()
 });
+test('Google ownership verification file is served exclusively on campaign hostname',async()=>{
+ const path='/google7095f19c6a712297.html';
+ const result=await worker.fetch(new Request('https://campaign.sparksprint.ca'+path),{});
+ assert.equal(result.status,200);assert.equal(await result.text(),'google-site-verification: google7095f19c6a712297.html');
+ assert.equal((await worker.fetch(request(path),{})).status,404)
+});
