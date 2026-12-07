@@ -24,4 +24,4 @@ jobs:
           node tool-schema.mjs
           git diff --exit-code -- contract.json vapi-tool.json migrations/0001_inquiries.sql
       - name: Run synthetic SQLite integration tests
-        run: node --test test/integration.mjs
+        run: node --test test/*.mjs

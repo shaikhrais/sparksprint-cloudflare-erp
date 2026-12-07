@@ -1,0 +1,19 @@
+<!-- Integration sample: mount only after the verified same-origin CRM API exists. -->
+<section id="request-inquiry">
+ <h2>Request your free website audit</h2>
+ <form data-inquiry-type="free_audit">
+  <label>Your name <input name="name" required maxlength="100" autocomplete="name"></label>
+  <label>Phone <input name="phone" required maxlength="25" type="tel" autocomplete="tel"></label>
+  <label>Email (optional) <input name="email" type="email" maxlength="200" autocomplete="email"></label>
+  <label>Website <input name="website" type="url" maxlength="300" required></label>
+  <label>How can we help? <textarea name="message" maxlength="1000"></textarea></label>
+  <label><input type="checkbox" name="permission" required> I agree to be contacted about this inquiry.</label>
+  <button type="submit">Request my free audit</button><p role="status" data-inquiry-status aria-live="polite"></p>
+ </form>
+</section>
+<aside aria-label="Cookie preferences" hidden data-cookie-banner>
+ <p>Optional analytics and advertising cookies help us measure our website and campaigns. You can decline and still submit an inquiry.</p>
+ <button type="button" data-consent="granted">Accept optional cookies</button>
+ <button type="button" data-consent="denied">Decline optional cookies</button>
+</aside>
+<button type="button" data-cookie-settings>Cookie preferences</button>
