@@ -1,21 +1,23 @@
-✔ no tracking before consent or following decline (2.884724ms)
-✔ accept loads a single GTM container, deduplicates lead and excludes personal fields (1.326425ms)
-✔ placeholder config never starts tracking (0.260643ms)
-✔ confirmed CRM save emits conversion, rejected or malformed response does not (8.314784ms)
-✔ schema fields all persisted and 29 inquiry categories (including no-record spam) (1.436735ms)
-✔ health remains QA and unauthorized API denied (9.676316ms)
-✔ Vapi saves complete inquiry, retries idempotent, DB API reports agree (24.558504ms)
-✔ wrong department, non-fixture personal data, no consent, invalid date and spam rejected (2.549293ms)
-✔ manual UI endpoint creates referral, filters, status update, reports and consent handling (2.293938ms)
-✔ UI lists reports, fields schema and API endpoints (0.633165ms)
-✔ notification settings are protected, editable, persisted and remain disabled in QA (2.272055ms)
-✔ dashboard queue, history and follow-up outcomes persist and update status (4.174813ms)
-✔ completed follow-up cannot be overwritten and retry cannot change its outcome (0.963993ms)
-ℹ tests 13
+✔ no tracking before consent or following decline (2.242821ms)
+✔ accept loads a single GTM container, deduplicates lead and excludes personal fields (1.699031ms)
+✔ placeholder config never starts tracking (0.306112ms)
+✔ confirmed CRM save emits conversion, rejected or malformed response does not (7.867563ms)
+✔ server intake fails closed; consent, origin and rate guard are required (5.313931ms)
+✔ four web journeys save once, simultaneous retries share a reference, conflicting retries fail (10.210235ms)
+✔ schema fields all persisted and 29 inquiry categories (including no-record spam) (1.653593ms)
+✔ health remains QA and unauthorized API denied (6.317865ms)
+✔ Vapi saves complete inquiry, retries idempotent, DB API reports agree (41.716908ms)
+✔ wrong department, non-fixture personal data, no consent, invalid date and spam rejected (3.015147ms)
+✔ manual UI endpoint creates referral, filters, status update, reports and consent handling (3.378393ms)
+✔ UI lists reports, fields schema and API endpoints (1.131476ms)
+✔ notification settings are protected, editable, persisted and remain disabled in QA (3.190941ms)
+✔ dashboard queue, history and follow-up outcomes persist and update status (5.943081ms)
+✔ completed follow-up cannot be overwritten and retry cannot change its outcome (0.993067ms)
+ℹ tests 15
 ℹ suites 0
-ℹ pass 13
+ℹ pass 15
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 190.456145
+ℹ duration_ms 233.051097
