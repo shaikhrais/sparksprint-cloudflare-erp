@@ -1,0 +1,13 @@
+✔ landing and assets use restrictive policy and no embedded Pixel ID; unavailable by default (7.246096ms)
+✔ QA accepts fixture, blocks real inputs, creates exactly one lead and followup, isolates config (27.265493ms)
+✔ Admin queue denies unauthorized request; authorized read and status update align lead and followup (3.794782ms)
+✔ Rate limiter denies after ten requests rather than writing excessive records (10.84892ms)
+✔ Live mode is only available for explicit enabled production origin and credentials (1.451358ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 177.069268

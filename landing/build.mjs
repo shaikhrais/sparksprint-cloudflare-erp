@@ -1,0 +1,7 @@
+import fs from 'node:fs';
+const files={'/':['public/index.html','text/html; charset=utf-8'],'/style.css':['public/style.css','text/css; charset=utf-8'],'/crm':['public/crm.html','text/html; charset=utf-8'],'/app.mjs':['src/app.mjs','application/javascript; charset=utf-8'],'/crm.mjs':['src/crm.mjs','application/javascript; charset=utf-8'],'/meta-pixel.mjs':['src/meta-pixel.mjs','application/javascript; charset=utf-8'],'/form.mjs':['src/form.mjs','application/javascript; charset=utf-8'],'/intake.mjs':['src/intake.mjs','application/javascript; charset=utf-8']};
+const assets=Object.fromEntries(Object.entries(files).map(([k,[p,t]])=>[k,[fs.readFileSync(p,'utf8'),t]]));fs.writeFileSync('src/assets.mjs','export const ASSETS='+JSON.stringify(assets)+';\n');
+// Compose a single Worker file for dashboard/API upload. Browser modules remain separately served.
+const server=fs.readFileSync('src/server.mjs','utf8').replace("import {inquiryTypes} from './intake.mjs';","const inquiryTypes=['contact','free_audit','consultation','service_inquiry'];").replace('export function makeIntakeHandler','function makeIntakeHandler');
+const worker=fs.readFileSync('src/worker.mjs','utf8').replace("import {makeIntakeHandler} from './server.mjs';",'').replace("import {ASSETS} from './assets.mjs';",'');
+fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/worker.mjs','const ASSETS='+JSON.stringify(assets)+';\n'+server.replace('const json=','const intakeJson=').replaceAll('return json(','return intakeJson(')+'\n'+worker);

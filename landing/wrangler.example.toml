@@ -1,0 +1,16 @@
+name = "sparksprint-campaign-qa"
+main = "dist/worker.mjs"
+compatibility_date = "2026-12-07"
+workers_dev = true
+[vars]
+QA_MODE = "true"
+SITE_ORIGIN = "https://YOUR-QA-WORKER.example.invalid"
+LIVE_INTAKE_ENABLED = "false"
+TRACKING_ENABLED = "false"
+[[d1_databases]]
+binding = "DB"
+database_name = "sparksprint-campaign-qa"
+database_id = "REPLACE_WITH_NEW_QA_DATABASE_ID"
+migrations_dir = "migrations"
+[triggers]
+crons = ["15 3 * * *"]
