@@ -5,7 +5,9 @@ const CONSENT_KEY = 'sparksprint_meta_consent_v2';
 export function createMetaPixel({win, doc, pixelId, origin, storage = win.localStorage, session = win.sessionStorage}) {
   const sameOrigin = win.location.origin === origin && /^https:\/\//.test(origin || '');
   const configured = sameOrigin && /^\d{10,20}$/.test(pixelId || '');
-  const eligible = () => configured && PUBLIC_PATHS.has(win.location.pathname) && !win.location.search && !win.location.hash;
+  // Allow only a Meta click identifier and fixed campaign attribution labels, not arbitrary query data.
+  const allowedQuery = () => {const q=new URLSearchParams(win.location.search);const seen=new Set();for(const [key,value] of q){if(seen.has(key))return false;seen.add(key);if(key==='fbclid'&&/^[A-Za-z0-9_-]{12,250}$/.test(value))continue;if(key==='utm_source'&&['facebook','instagram','meta'].includes(value))continue;if(key==='utm_medium'&&['paid_social','cpc'].includes(value))continue;if(key==='utm_campaign'&&value==='free_website_assessment')continue;return false;}return true;};
+  const eligible = () => configured && PUBLIC_PATHS.has(win.location.pathname) && allowedQuery() && (!win.location.hash || (win.location.pathname === '/' && win.location.hash === '#request'));
   const get = (s,k) => { try {return s.getItem(k)} catch {return null} };
   const put = (s,k,v) => { try {s.setItem(k,v);return true} catch {return false} };
   let choice = get(storage,CONSENT_KEY), loaded = false; const emitted = new Set();

@@ -2,7 +2,7 @@
 import {inquiryTypes} from './intake.mjs';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const json=(body,status)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
-export function makeIntakeHandler({origin,persist,authorize}={}){
+export function makeIntakeHandler({origin,persist,authorize}){
  // `authorize(req)` must be the deployed spam/rate-limit guard; `persist` must be the existing ERP's atomic insert/get service.
  return async function handle(req){
   if(req.method!=='POST')return json({error:'Method not allowed'},405);
