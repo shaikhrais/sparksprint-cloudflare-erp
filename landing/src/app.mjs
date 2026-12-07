@@ -10,5 +10,5 @@ if(config.mode==='qa'){
  for(const [key,value] of Object.entries(fixture)){form.elements[key].value=value;form.elements[key].readOnly=true}
  submit.textContent='Submit fictional test inquiry';submit.disabled=false;
 }else if(config.mode==='live'){modeNotice.textContent='Complete the form and we will contact you about your request.';submit.disabled=false;}
-else modeNotice.textContent='Online intake is not enabled. Please call 289-887-3200.';
+else modeNotice.textContent='Online intake is not enabled. Please try again later.';
 if(['qa','live'].includes(config.mode))attachInquiryForm({form,origin:location.origin,tracking});

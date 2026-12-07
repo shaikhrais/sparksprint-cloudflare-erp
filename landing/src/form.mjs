@@ -8,7 +8,7 @@ export function attachInquiryForm({form,origin,tracking,fetcher=fetch,generateId
   try{const data=new FormData(form);const fields={name:String(data.get('name')||'').trim(),phone:String(data.get('phone')||'').trim(),email:String(data.get('email')||'').trim(),website:String(data.get('website')||'').trim(),message:String(data.get('message')||'').trim(),permission:data.get('permission')==='on'};
    const {reference}=await submitInquiry({fetcher,origin,type:form.dataset.inquiryType,fields,requestId,tracking});
    status.textContent='Thank you. Your inquiry was saved. Reference: '+reference;form.reset();requestId=generateId();
-  }catch{status.textContent='We could not confirm your inquiry. Please retry or contact us by phone.'}finally{pending=false;button.disabled=false}
+  }catch{status.textContent='We could not confirm your inquiry. Please try again.'}finally{pending=false;button.disabled=false}
  });
 }
 export function mountCookieChoices({tracking,doc,banner,settingsButton}){
