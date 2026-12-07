@@ -40,3 +40,6 @@ Migration 0002 adds a singleton notification_settings table. GET/PUT /api/notifi
  
 ## Dashboard and follow-up workflow (v3 source)
 Migration 0003 is additive and stores staff follow-up outcome history. GET /api/dashboard returns Toronto-date KPIs, open callback work queue and recent inquiry counts. GET/POST /api/inquiries/:id/followups uses authenticated, idempotent outcomes; only consented confirmed callback records can be updated. No outbound calls or messages are placed. The front-end shows six KPI cards and a callback queue with outcome history. Main ERP integration requires the actual ERP source; Cloudflare Pages lists no Git connection. This public module has not been deployed.
+
+## Follow-up consistency update (v4 candidate)
+Migration 0004 adds an atomic status synchronization trigger. History and status update together, and reusing an idempotency key with a different outcome is rejected. Preserve the original deployed ERP; this module is standalone QA, not a full ERP source backup. Keep every release in version control and a separate source archive. Apply migrations only after an authorized QA database backup and verification. No production deployment or messages are enabled.

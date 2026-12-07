@@ -18,11 +18,12 @@ export async function logFollowup(db,id,b,requestId){
  const record=await db.prepare('SELECT id,status,callbackPermission,numberConfirmed FROM inquiries WHERE id=? AND test=1').bind(id).first();
  if(!record)return null;
  const previous=await db.prepare('SELECT id,outcome,created_at FROM inquiry_followups WHERE inquiry_id=? AND request_id=?').bind(id,requestId).first();
- if(previous)return previous;
+ if(previous){if(previous.outcome!==b.outcome)throw Error('Idempotency key already used for a different outcome');return previous;}
  if(!['pending','in_progress'].includes(record.status)||!record.callbackPermission||!record.numberConfirmed)throw Error('Open inquiry and confirmed callback permission required');
  const row={id:crypto.randomUUID(),outcome:b.outcome,created_at:new Date().toISOString()};
- await db.prepare('INSERT INTO inquiry_followups(id,inquiry_id,request_id,outcome,created_at) VALUES(?,?,?,?,?) ON CONFLICT(inquiry_id,request_id) DO NOTHING').bind(row.id,id,requestId,row.outcome,row.created_at).run();
+ await db.prepare("INSERT INTO inquiry_followups(id,inquiry_id,request_id,outcome,created_at) SELECT ?,id,?,?,? FROM inquiries WHERE id=? AND test=1 AND status IN ('pending','in_progress') AND callbackPermission=1 AND numberConfirmed=1 ON CONFLICT(inquiry_id,request_id) DO NOTHING").bind(row.id,requestId,row.outcome,row.created_at,id).run();
  const saved=await db.prepare('SELECT id,outcome,created_at FROM inquiry_followups WHERE inquiry_id=? AND request_id=?').bind(id,requestId).first();
- await db.prepare("UPDATE inquiries SET status=? WHERE id=? AND test=1 AND status IN ('pending','in_progress')").bind(saved.outcome==='resolved'?'resolved':'in_progress',id).run();
+ if(!saved)throw Error('Inquiry no longer eligible for a follow-up');
+ if(saved.outcome!==b.outcome)throw Error('Idempotency key already used for a different outcome');
  return saved;
 }
