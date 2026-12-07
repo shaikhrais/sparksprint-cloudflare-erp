@@ -22,3 +22,12 @@ test('Google ownership verification file is served exclusively on campaign hostn
  assert.equal(result.status,200);assert.equal(await result.text(),'google-site-verification: google7095f19c6a712297.html');
  assert.equal((await worker.fetch(request(path),{})).status,404)
 });
+test('20 public offers have distinct titles, canonical URLs, no company phone, and sitemap coverage',async()=>{
+ const {db,sql}=makeDb(),live='https://campaign.sparksprint.ca',e={DB:db,CRM_DB:db,LIVE_INTAKE_ENABLED:'true',SITE_ORIGIN:live,ADMIN_SECRET:secret,RATE_LIMIT_SALT:salt};
+ const sitemap=await (await worker.fetch(new Request(live+'/sitemap.xml'),e)).text();
+ const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);assert.equal(urls.length,20);assert.equal(new Set(urls).size,20);
+ const titles=new Set();
+ for(const url of urls){const r=await worker.fetch(new Request(url),e);assert.equal(r.status,200);const h=await r.text();assert.match(h,/robots" content="index,follow/);assert.ok(h.includes('href="'+url+'"'));assert.doesNotMatch(h,/289-887-3200|tel:\+12898873200/);assert.match(h,/data-inquiry-status/);titles.add(h.match(/<title>(.*?)<\/title>/)[1]);}
+ assert.equal(titles.size,20);
+ const qa=await worker.fetch(request('/offers/seo-hamilton/'),env(db));assert.equal(qa.headers.get('X-Robots-Tag'),'noindex, nofollow');sql.close()
+});

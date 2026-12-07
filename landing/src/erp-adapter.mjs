@@ -4,10 +4,10 @@ const tableFields='id,module,data,status,revision,created_at,updated_at,created_
 const actor='campaign_web';
 const validId=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const string=x=>typeof x==='string'?x.trim():'';
-export async function saveErpInquiry(db,{requestId,type,fields,test=true}) {
+export async function saveErpInquiry(db,{requestId,type,fields,offerId,test=true}) {
  if(!db||!validId.test(requestId||'')||fields?.permission!==true||!['contact','free_audit','consultation','service_inquiry'].includes(type))throw Error('Invalid inquiry');
  const id='campaign-'+requestId, workflowId=id+'-followup', reference='SS-'+requestId, conversionId='cv_'+requestId.replaceAll('-','').toLowerCase(),now=new Date().toISOString();
- const lead={reference,callerName:string(fields.name),contactNumber:string(fields.phone),contactPermission:true,marketingConsent:false,serviceNeeded:type,notes:JSON.stringify({email:string(fields.email),website:string(fields.website),message:string(fields.message)}),source:actor,test};
+ const lead={reference,callerName:string(fields.name),contactNumber:string(fields.phone),contactPermission:true,marketingConsent:false,serviceNeeded:type,notes:JSON.stringify({...(offerId?{offerId}:{}),email:string(fields.email),website:string(fields.website),message:string(fields.message)}),source:actor,test};
  const workflow={reference,sourceRecordId:id,title:'Follow up on campaign inquiry',kind:'callback',dueDate:'',preferredCallbackTime:'',test};
  const payload=JSON.stringify(lead),followup=JSON.stringify(workflow);
  const record=(rid,mod,data,status)=>db.prepare(`INSERT INTO suite_records (${tableFields}) VALUES(?,?,?,?,1,?,?,?,?) ON CONFLICT(id) DO UPDATE SET data=CASE WHEN suite_records.module=excluded.module AND suite_records.created_by=excluded.created_by AND suite_records.data=excluded.data THEN suite_records.data ELSE NULL END`).bind(rid,mod,data,status,now,now,actor,actor);

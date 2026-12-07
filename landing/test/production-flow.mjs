@@ -22,3 +22,12 @@ test('Production build: full web request creates one CRM lead, linked workflow a
  const rows=crm.sql.prepare('select id,module,status,data from suite_records').all();assert.equal(rows.length,2);const lead=rows.find(x=>x.module==='leads'),follow=rows.find(x=>x.module==='workflows');assert.equal(lead.status,'new');assert.equal(follow.status,'open');assert.equal(JSON.parse(lead.data).marketingConsent,false);assert.equal(JSON.parse(follow.data).sourceRecordId,lead.id);assert.equal(crm.sql.prepare('select count(*) n from suite_activity').get().n,2);assert.equal((await (await worker.fetch(new Request(origin+'/api/config'),e)).json()).pixelId,null);
  const off=await worker.fetch(post(crypto.randomUUID()),{...e,LIVE_INTAKE_ENABLED:'false'});assert.equal(off.status,503);assert.equal(crm.sql.prepare('select count(*) n from suite_records').get().n,2);rate.sql.close();crm.sql.close();
 });
+test('Valid offer ID persists with confirmed CRM inquiry; unknown offer fails closed',async()=>{
+ const rate=db(rateSchema),crm=db(crmSchema),e={DB:rate,CRM_DB:crm,QA_MODE:'false',LIVE_INTAKE_ENABLED:'true',TRACKING_ENABLED:'false',SITE_ORIGIN:origin,ADMIN_SECRET:'A'.repeat(40),RATE_LIMIT_SALT:'B'.repeat(40)};
+ const request={type:'service_inquiry',offerId:'local-seo-hamilton',fields:{...fixture.fields,website:''}};
+ const r=await worker.fetch(post(crypto.randomUUID(),request),e);assert.equal(r.status,201);
+ const lead=JSON.parse(crm.sql.prepare("select data from suite_records where module='leads'").get().data);assert.equal(JSON.parse(lead.notes).offerId,'local-seo-hamilton');assert.equal(lead.marketingConsent,false);
+ assert.equal((await worker.fetch(post(crypto.randomUUID(),{...request,offerId:'invalid'}),e)).status,400);
+ assert.equal(crm.sql.prepare("select count(*) n from suite_records").get().n,2);
+ rate.sql.close();crm.sql.close();
+});
