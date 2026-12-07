@@ -1,0 +1,108 @@
+name: One-time campaign Worker release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sparksprint-campaign-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Obtain and verify exact tested artifact
+        run: |
+          git clone --quiet --no-checkout https://github.com/shaikhrais/sparksprint-cloudflare-erp.git release
+          git -C release checkout --quiet --detach 4e0fe7a217b1d3357721008acc943195f3253958
+          echo '0c7753230b1e19cb66c29445ec4c3f3759a3f7c1dea38bd8323644ee99fee94d  release/landing/dist/worker.mjs' | sha256sum -c -
+      - name: Upload and verify isolated version before routing traffic
+        env:
+          DEPLOY_CONFIG: ${{ secrets.SPARKSPRINT_TEMP_WORKER_DEPLOY_JSON }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, secrets, sys, time, urllib.request, urllib.error, xml.etree.ElementTree as ET
+          from pathlib import Path
+          config=json.loads(os.environ['DEPLOY_CONFIG'])
+          account,token=config['account'],config['token']
+          if not re.fullmatch(r'[0-9a-f]{32}',account) or not token: raise SystemExit('Missing scoped deployment config')
+          base='https://api.cloudflare.com/client/v4/accounts/'+account+'/workers/scripts/sparksprint-campaign-production'
+          origin='https://campaign.sparksprint.ca'
+          def api(path,method='GET',data=None,ctype='application/json'):
+              req=urllib.request.Request(base+path,data=data,method=method,headers={'Authorization':'Bearer '+token,'Content-Type':ctype})
+              try:
+                  with urllib.request.urlopen(req,timeout=30) as response: obj=json.load(response)
+              except urllib.error.HTTPError as err:
+                  try: codes=[x.get('code') for x in json.load(err).get('errors',[])]
+                  except Exception: codes=[]
+                  raise RuntimeError('Cloudflare HTTP '+str(err.code)+' codes '+str(codes)) from None
+              if not obj.get('success'): raise RuntimeError('Cloudflare rejected API step; codes '+str([x.get('code') for x in obj.get('errors',[])]))
+              return obj['result']
+          def deployed():
+              d=api('/deployments')['deployments'][0]['versions']
+              assert len(d)==1 and d[0]['percentage']==100, 'Unexpected split traffic'
+              return d[0]['version_id']
+          def binding_names(v):
+              b=v['resources']['bindings']
+              if isinstance(b,list): return {x['name']:x.get('type') for x in b}
+              if isinstance(b,dict): return {k:(x.get('type') if isinstance(x,dict) else None) for k,x in b.items()}
+              raise RuntimeError('Unexpected binding response')
+          def request(path):
+              req=urllib.request.Request(origin+path,headers={'User-Agent':'SparkSprint release verification','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  assert r.status==200
+                  return r.read().decode()
+          def set_version(v):
+              data=json.dumps({'strategy':'percentage','versions':[{'version_id':v,'percentage':100}]}).encode()
+              return api('/deployments','POST',data)
+          old=deployed()
+          assert old.startswith('ce6b20c1'), 'Active version changed; stop for review'
+          assert api('/versions')['items'][0]['id']==old, 'Latest uploaded version is not active; stop rather than inherit wrong bindings'
+          baseline=json.loads(request('/api/config'))
+          assert baseline.get('mode')=='live' and baseline.get('pixelId')=='903444311182982', 'Current intake or tracking differs'
+          current=api('/versions/'+old)
+          old_names=binding_names(current)
+          expected={'DB','CRM_DB','ADMIN_SECRET','RATE_LIMIT_SALT','LIVE_INTAKE_ENABLED','TRACKING_ENABLED','QA_MODE','META_PIXEL_ID','SITE_ORIGIN'}
+          assert expected.issubset(old_names), 'Expected bindings missing'
+          runtime=current['resources']['script_runtime']
+          date=runtime['compatibility_date'].split('T')[0]
+          metadata={'main_module':'worker.mjs','bindings':[{'name':name,'type':'inherit'} for name in sorted(old_names)],'compatibility_date':date,'compatibility_flags':runtime.get('compatibility_flags',[]),'annotations':{'workers/message':'Twenty organic offer pages; Google verification; remove public phone','workers/commit_sha':'4e0fe7a217b1d3357721008acc943195f3253958'}}
+          if runtime.get('limits'): metadata['limits']=runtime['limits']
+          script=Path('release/landing/dist/worker.mjs').read_bytes()
+          assert hashlib.sha256(script).hexdigest()=='0c7753230b1e19cb66c29445ec4c3f3759a3f7c1dea38bd8323644ee99fee94d'
+          boundary='spark-'+secrets.token_hex(20); nl=b'\r\n'
+          def part(name,body,content_type,filename=None):
+              disp='Content-Disposition: form-data; name="'+name+'"'+('; filename="'+filename+'"' if filename else '')
+              return b'--'+boundary.encode()+nl+disp.encode()+nl+('Content-Type: '+content_type).encode()+nl+nl+body+nl
+          data=part('metadata',json.dumps(metadata).encode(),'application/json')+part('worker.mjs',script,'application/javascript+module','worker.mjs')+b'--'+boundary.encode()+b'--'+nl
+          new=api('/versions?bindings_inherit=strict','POST',data,'multipart/form-data; boundary='+boundary)['id']
+          print('Uploaded candidate version',new)
+          candidate=api('/versions/'+new)
+          assert binding_names(candidate)==old_names, 'Candidate binding metadata differs; no deployment made'
+          assert deployed()==old, 'Active release changed before deployment; stop'
+          set_version(new)
+          try:
+              for attempt in range(6):
+                  try:
+                      cfg=json.loads(request('/api/config')); assert cfg==baseline
+                      html=request('/'); assert 'index,follow' in html and '289-887-3200' not in html and 'tel:+12898873200' not in html
+                      assert 'https://campaign.sparksprint.ca/sitemap.xml' in request('/robots.txt')
+                      site=ET.fromstring(request('/sitemap.xml'))
+                      urls=[x.text for x in site.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+                      assert len(urls)==20 and len(set(urls))==20
+                      for url in urls:
+                          assert url.startswith(origin+'/')
+                          page=request(url[len(origin):]); assert 'index,follow' in page and 'href="'+url+'"' in page and '289-887-3200' not in page
+                      assert request('/google7095f19c6a712297.html').strip()=='google-site-verification: google7095f19c6a712297.html'
+                      assert deployed()==new
+                      break
+                  except Exception:
+                      if attempt==5: raise
+                      time.sleep(5)
+          except Exception:
+              if deployed()==new:
+                  set_version(old)
+                  print('Public smoke check failed; previous version restored', old)
+              raise SystemExit('Release verification failed; inspect before retrying')
+          print('Verified twenty offer URLs, sitemap, Google verification file, live intake and unchanged pixel configuration. Active version:',new)
+          PY
