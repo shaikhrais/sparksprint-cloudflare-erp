@@ -1,0 +1,74 @@
+name: One-time QA dashboard release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sparksprint-inquiries-qa-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Obtain exact approved source
+        run: |
+          git clone --quiet --no-checkout https://github.com/shaikhrais/sparksprint-cloudflare-erp.git release
+          git -C release checkout --quiet --detach ea42a71bb24b440a317f39a1da91b30d85ec6710
+          cd release/qa-omnichannel/src
+          echo '0bb33ed34282e98e4f76326d6cfb56940bcf71039d93a388305fefaa479711b1  worker.mjs' | sha256sum -c -
+          echo '1ee5b304b73366dbadbc2ae27a32accbee2224efa0b95b9aa08ea15664527014  ui.mjs' | sha256sum -c -
+          echo 'f86cc4ffa88ab56a06fa90cd1227624cad92d3fccf9246f45e8dd97e5743e77c  channels.mjs' | sha256sum -c -
+      - name: Update QA Worker content only and verify
+        env:
+          CF_TOKEN: ${{ secrets.TEMP_QA_INQUIRY_DEPLOY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,hashlib,uuid,urllib.request,urllib.error
+          from pathlib import Path
+          from email.parser import BytesParser
+          from email.policy import default
+          endpoint='https://api.cloudflare.com/client/v4/accounts/7c217d59deb12dff98012cc86eb2164d/workers/scripts/sparksprint-inquiries-qa/content'
+          token=os.environ.get('CF_TOKEN','')
+          if not token: raise SystemExit('Missing temporary token')
+          def call(url,method='GET',body=None,content_type=None):
+              h={'Authorization':'Bearer '+token}
+              if content_type: h['Content-Type']=content_type
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,data=body,headers=h,method=method),timeout=45) as r: return r.headers.get('Content-Type',''),r.read()
+              except urllib.error.HTTPError as e:
+                  raise SystemExit('Cloudflare API returned HTTP '+str(e.code))
+          def modules():
+              typ,data=call(endpoint+'/v2')
+              if not typ.startswith('multipart/'):
+                  raise SystemExit('Unexpected source format; no changes made')
+              msg=BytesParser(policy=default).parsebytes(('Content-Type: '+typ+'\r\nMIME-Version: 1.0\r\n\r\n').encode()+data)
+              parts={}
+              for p in msg.iter_parts():
+                  name=p.get_param('name',header='content-disposition')
+                  if not name or name in parts: raise SystemExit('Unexpected source module')
+                  parts[name]=(p.get_content_type(),p.get_payload(decode=True))
+              return parts
+          old=modules()
+          expected={'worker.mjs':'f420b2e837f8aacab3f79b06de0c94ef58aef13522e3b6b124f6c01452c5247b','ui.mjs':'f26b7ca4695b8853435549ef814112377bccf83676341094376210487bf0922d'}
+          required={'worker.mjs','ui.mjs','contract.mjs','settings.mjs','followups.mjs'}
+          if set(old)!=required: raise SystemExit('Active module list differs; no deployment')
+          for name,digest in expected.items():
+              if hashlib.sha256(old[name][1]).hexdigest()!=digest: raise SystemExit('Active source differs: '+name+'; no deployment')
+          p=Path('release/qa-omnichannel/src')
+          new=dict(old)
+          for n in ['worker.mjs','ui.mjs','channels.mjs']: new[n]=('application/javascript+module',(p/n).read_bytes())
+          boundary='qa-'+uuid.uuid4().hex
+          def part(n,ctype,data,filename=None):
+              disposition='Content-Disposition: form-data; name="'+n+'"'
+              if filename: disposition+='; filename="'+filename+'"'
+              return ('--'+boundary+'\r\n'+disposition+'\r\nContent-Type: '+ctype+'\r\n\r\n').encode()+data+b'\r\n'
+          payload=part('metadata','application/json',json.dumps({'main_module':'worker.mjs'}).encode())
+          for n,(t,b) in new.items(): payload+=part(n,t,b,n)
+          payload+=('--'+boundary+'--\r\n').encode()
+          _,result=call(endpoint,'PUT',payload,'multipart/form-data; boundary='+boundary)
+          if json.loads(result).get('success') is not True: raise SystemExit('Content update did not confirm success')
+          observed=modules()
+          if observed!=new: raise SystemExit('Content verification mismatch: inspect QA dashboard before any retry')
+          print('QA worker content updated and all modules verified. Existing settings and original contract preserved.')
+          PY
