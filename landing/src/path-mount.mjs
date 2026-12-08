@@ -3,7 +3,7 @@ export function mountCampaign(worker) {
  const origin='https://sparksprint.ca',legacy='https://campaign.sparksprint.ca';
  const path=p=>p==='/'||p.startsWith('/#')||p.startsWith('/?')?'/offers/'+p.slice(1):/^\/(offers|guides)(\/|$)/.test(p)?p:'/offers/assets'+p;
  const rewrite=text=>text.replace(/https:\/\/campaign\.sparksprint\.ca(\/[^\s"'<>\\)]*)?/g,(_,p)=>origin+path(p||'/'))
- .replace(/(["'`])\/(?!\/)([^"'`\s<>]*)/g,(_,q,p)=>q+path('/'+p))
+ .replace(/(["'`])\/(?!\/)([^"'`\s<>]*)\1/g,(_,q,p)=>q+path('/'+p)+q)
  .replace(/url\(\/(?!\/)([^)\s]*)/g,(_,p)=>'url('+path('/'+p));
  return {
   async fetch(req,env,ctx) {
@@ -24,7 +24,7 @@ export function mountCampaign(worker) {
    const location=responseHeaders.get('Location');
    if(location)responseHeaders.set('Location',location.startsWith('/')?origin+path(location):rewrite(location));
    const type=responseHeaders.get('Content-Type')||'';
-   if(/text\/|javascript|xml|json/.test(type)) {
+   if(!type.startsWith('image/')&&/text\/|javascript|xml|json/.test(type)) {
     const content=rewrite(await result.text());responseHeaders.delete('Content-Length');responseHeaders.delete('Content-Encoding');
     return new Response(content,{status:result.status,headers:responseHeaders});
    }

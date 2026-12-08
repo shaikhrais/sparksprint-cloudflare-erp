@@ -22,3 +22,13 @@ test('redirects legacy URLs without changing meaningful SEO slugs',async()=>{
 test('rewrites API endpoints and leaves relative module imports unchanged',async()=>{
  const w=mountCampaign({fetch:()=>new Response("import './form.mjs';fetch('/api/config');const a='https://campaign.sparksprint.ca/';",{headers:{'Content-Type':'application/javascript'}})});const body=await(await w.fetch(req('/offers/assets/app.mjs'),{})).text();assert.match(body,/import '\.\/form.mjs'/);assert.match(body,/fetch\('\/offers\/assets\/api\/config'\)/);assert.match(body,/https:\/\/sparksprint.ca\/offers\//);
 });
+test('does not corrupt self-closing SVG image markup',async()=>{
+ const svg='<svg xmlns="http://www.w3.org/2000/svg"><rect width="41" height="41" fill="white"/><path d="M4 4h7v1h-7z"/></svg>';
+ const w=mountCampaign({fetch:()=>new Response(svg,{headers:{'Content-Type':'image/svg+xml'}})});
+ assert.equal(await(await w.fetch(req('/offers/assets/qr/home.svg'),{})).text(),svg);
+});
+test('rewrites real URL strings without altering self-closing HTML tags',async()=>{
+ const html='<img src="/logo.webp"/><input value="hello"/><a href="/">Home</a>';
+ const w=mountCampaign({fetch:()=>new Response(html,{headers:{'Content-Type':'text/html'}})});
+ assert.equal(await(await w.fetch(req('/offers/'),{})).text(),'<img src="/offers/assets/logo.webp"/><input value="hello"/><a href="/offers/">Home</a>');
+});
