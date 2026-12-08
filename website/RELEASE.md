@@ -1,0 +1,17 @@
+# Website and campaign release — December 8, 2026
+
+The main website uses sparksprint-public-website on sparksprint.ca/*. The separate sparksprint-campaign-production Worker retains the more specific /offers, /offers/* and /guides/* routes. No original URLs changed.
+
+The website Worker falls through to the untouched sparksprint.pages.dev for assets, private pages and unknown routes. Original Pages deployment: e78ddcd1-d70c-4839-8578-20c22f7727a8. Removing only the website Worker route restores the original Pages response. Preserve the campaign's specific routes.
+
+Build website: node website/build.mjs
+Build exact published campaign: node landing/published/build.mjs
+Keep existing production bindings and environment configuration unchanged. The snapshot includes 30 illustrative photographs in two WebP sizes, 21 valid QR codes and the monthly-support offer accepted by the existing intake backend. Do not represent generated photos as real clients or staff.
+
+Public pages use index,follow; private account/cart pages retain noindex. The sitemap index includes 30 main public pages and 26 campaign/guide pages. It was successfully resubmitted through Search Console on December 8.
+
+Live checks passed: 30 public pages, 1740 link/asset references, 128 unique paths, 60 photo variants, 26 campaign pages, 21 QR destinations. No real enquiry was submitted.
+
+Search Console baseline: selected three-month report showed 5 clicks, 270 impressions, 1.9% CTR and average position 63.7. Coverage showed 19 indexed and 12 unindexed. Historical noindex examples were private pages; the current public noindex block was independently verified and fixed. Google must recrawl the changes; rankings are not guaranteed.
+
+Next SEO priorities: track website design and social media query groups; add verified project examples and customer feedback when available; publish specific service scope and useful local guidance; review mobile performance and qualified enquiries. No prices or client results were invented.

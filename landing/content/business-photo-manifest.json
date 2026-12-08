@@ -1,0 +1,602 @@
+[
+  {
+    "id": "01",
+    "slug": "grocery-shop-website-support",
+    "alt": "A consultant helping a grocery shop owner review her website.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/grocery-shop-website-support-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 21924
+      },
+      {
+        "path": "/offers/assets/images/grocery-shop-website-support-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 57022
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "slug": "clinic-website-consultation",
+    "alt": "A consultant and clinic owner reviewing a website at the reception desk.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/clinic-website-consultation-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 14306
+      },
+      {
+        "path": "/offers/assets/images/clinic-website-consultation-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 36046
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "slug": "cafe-social-media-planning",
+    "alt": "A marketing consultant helping a cafe owner plan social media content.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/cafe-social-media-planning-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 21838
+      },
+      {
+        "path": "/offers/assets/images/cafe-social-media-planning-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 54812
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "slug": "salon-monthly-marketing-review",
+    "alt": "A salon team reviewing its monthly marketing plan with a consultant.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/salon-monthly-marketing-review-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 19218
+      },
+      {
+        "path": "/offers/assets/images/salon-monthly-marketing-review-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 49474
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "slug": "contractor-website-project",
+    "alt": "A website consultant reviewing project photos with a renovation contractor.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/contractor-website-project-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 22042
+      },
+      {
+        "path": "/offers/assets/images/contractor-website-project-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 59442
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "slug": "restaurant-local-search-review",
+    "alt": "A restaurant owner and consultant reviewing local search information.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/restaurant-local-search-review-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 17040
+      },
+      {
+        "path": "/offers/assets/images/restaurant-local-search-review-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 49934
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "slug": "boutique-website-design",
+    "alt": "A boutique owner and consultant testing a mobile website.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/boutique-website-design-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 22054
+      },
+      {
+        "path": "/offers/assets/images/boutique-website-design-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 66866
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "slug": "bookshop-local-seo",
+    "alt": "A bookstore owner reviewing local search visibility with a consultant.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/bookshop-local-seo-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 29162
+      },
+      {
+        "path": "/offers/assets/images/bookshop-local-seo-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 76934
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "slug": "florist-business-profile",
+    "alt": "A florist and consultant checking the shop\u2019s online business information.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/florist-business-profile-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23598
+      },
+      {
+        "path": "/offers/assets/images/florist-business-profile-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 60518
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "slug": "bicycle-shop-website-speed",
+    "alt": "A bicycle shop owner testing website loading on a phone with a consultant.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/bicycle-shop-website-speed-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 21236
+      },
+      {
+        "path": "/offers/assets/images/bicycle-shop-website-speed-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 53884
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "slug": "bakery-landing-page",
+    "alt": "A bakery owner and consultant selecting photographs for a landing page.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/bakery-landing-page-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23610
+      },
+      {
+        "path": "/offers/assets/images/bakery-landing-page-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 61618
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "slug": "pet-shop-ecommerce",
+    "alt": "A pet shop owner reviewing online product listings with a consultant.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/pet-shop-ecommerce-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 19806
+      },
+      {
+        "path": "/offers/assets/images/pet-shop-ecommerce-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 49966
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "slug": "trades-google-ads-review",
+    "alt": "A plumbing business owner discussing an advertising plan with a consultant.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/trades-google-ads-review-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 21700
+      },
+      {
+        "path": "/offers/assets/images/trades-google-ads-review-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 53588
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "slug": "restaurant-advertising-creative",
+    "alt": "A restaurant owner working with a consultant on promotional photographs.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/restaurant-advertising-creative-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23508
+      },
+      {
+        "path": "/offers/assets/images/restaurant-advertising-creative-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 60870
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "slug": "dental-social-media-planning",
+    "alt": "A dental clinic administrator planning social media with a consultant.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/dental-social-media-planning-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 14302
+      },
+      {
+        "path": "/offers/assets/images/dental-social-media-planning-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 36414
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "slug": "bakery-social-content",
+    "alt": "A bakery owner creating product photographs with a content consultant.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/bakery-social-content-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24550
+      },
+      {
+        "path": "/offers/assets/images/bakery-social-content-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 59760
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "slug": "tailor-brand-design",
+    "alt": "A tailoring shop owner reviewing brand colours with a designer.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/tailor-brand-design-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 21518
+      },
+      {
+        "path": "/offers/assets/images/tailor-brand-design-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 54888
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "slug": "optician-conversion-tracking",
+    "alt": "An optical shop owner reviewing website enquiry reporting with a consultant.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/optician-conversion-tracking-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 20682
+      },
+      {
+        "path": "/offers/assets/images/optician-conversion-tracking-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 54034
+      }
+    ]
+  },
+  {
+    "id": "19",
+    "slug": "fitness-email-marketing",
+    "alt": "A gym owner planning customer email communication with a consultant.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/fitness-email-marketing-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 20732
+      },
+      {
+        "path": "/offers/assets/images/fitness-email-marketing-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 51124
+      }
+    ]
+  },
+  {
+    "id": "20",
+    "slug": "clinic-crm-follow-up",
+    "alt": "A clinic administrator reviewing enquiry follow-up with a consultant.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/clinic-crm-follow-up-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 14458
+      },
+      {
+        "path": "/offers/assets/images/clinic-crm-follow-up-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 34578
+      }
+    ]
+  },
+  {
+    "id": "21",
+    "slug": "shop-qr-enquiry-help",
+    "alt": "A shop owner and consultant planning where to place an enquiry QR card.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/shop-qr-enquiry-help-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23674
+      },
+      {
+        "path": "/offers/assets/images/shop-qr-enquiry-help-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 63124
+      }
+    ]
+  },
+  {
+    "id": "22",
+    "slug": "contractor-quote-follow-up",
+    "alt": "A contractor and consultant organising estimate follow-up.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/contractor-quote-follow-up-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 17352
+      },
+      {
+        "path": "/offers/assets/images/contractor-quote-follow-up-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 40414
+      }
+    ]
+  },
+  {
+    "id": "23",
+    "slug": "auto-shop-missed-call-follow-up",
+    "alt": "An auto repair shop owner discussing missed-call follow-up with a consultant.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/auto-shop-missed-call-follow-up-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 18548
+      },
+      {
+        "path": "/offers/assets/images/auto-shop-missed-call-follow-up-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 46224
+      }
+    ]
+  },
+  {
+    "id": "24",
+    "slug": "salon-qr-booking-support",
+    "alt": "A salon owner and consultant testing a booking enquiry on a phone.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/salon-qr-booking-support-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 17530
+      },
+      {
+        "path": "/offers/assets/images/salon-qr-booking-support-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 45682
+      }
+    ]
+  },
+  {
+    "id": "25",
+    "slug": "small-business-monthly-planning",
+    "alt": "Small business owners reviewing a monthly work plan with a consultant.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/small-business-monthly-planning-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 20626
+      },
+      {
+        "path": "/offers/assets/images/small-business-monthly-planning-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 50982
+      }
+    ]
+  },
+  {
+    "id": "26",
+    "slug": "multicultural-business-support",
+    "alt": "Business owners and consultants collaborating on digital marketing plans.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/multicultural-business-support-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 18194
+      },
+      {
+        "path": "/offers/assets/images/multicultural-business-support-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 44976
+      }
+    ]
+  },
+  {
+    "id": "27",
+    "slug": "accessible-business-website-review",
+    "alt": "A business owner and consultant reviewing an accessible website experience.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/accessible-business-website-review-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 20290
+      },
+      {
+        "path": "/offers/assets/images/accessible-business-website-review-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 47950
+      }
+    ]
+  },
+  {
+    "id": "28",
+    "slug": "accounting-practice-monthly-review",
+    "alt": "An accountant reviewing monthly website support with a consultant.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/accounting-practice-monthly-review-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 14892
+      },
+      {
+        "path": "/offers/assets/images/accounting-practice-monthly-review-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 36030
+      }
+    ]
+  },
+  {
+    "id": "29",
+    "slug": "restaurant-community-updates",
+    "alt": "A restaurant owner reviewing a community update with a consultant.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/restaurant-community-updates-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 17516
+      },
+      {
+        "path": "/offers/assets/images/restaurant-community-updates-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 42638
+      }
+    ]
+  },
+  {
+    "id": "30",
+    "slug": "craft-shop-digital-strategy",
+    "alt": "A craft shop owner discussing customer discovery with a consultant.",
+    "illustrative": true,
+    "variants": [
+      {
+        "path": "/offers/assets/images/craft-shop-digital-strategy-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24406
+      },
+      {
+        "path": "/offers/assets/images/craft-shop-digital-strategy-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 61450
+      }
+    ]
+  }
+]
