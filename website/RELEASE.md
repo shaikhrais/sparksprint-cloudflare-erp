@@ -15,3 +15,10 @@ Live checks passed: 30 public pages, 1740 link/asset references, 128 unique path
 Search Console baseline: selected three-month report showed 5 clicks, 270 impressions, 1.9% CTR and average position 63.7. Coverage showed 19 indexed and 12 unindexed. Historical noindex examples were private pages; the current public noindex block was independently verified and fixed. Google must recrawl the changes; rankings are not guaranteed.
 
 Next SEO priorities: track website design and social media query groups; add verified project examples and customer feedback when available; publish specific service scope and useful local guidance; review mobile performance and qualified enquiries. No prices or client results were invented.
+
+
+## Visual layout follow-up
+
+All new photo galleries are replaced by alternating one-image/short-text rows with three visual points and a relevant action. Mobile rows stack image first, then text. The original full public navigation and URLs remain intact. Website-design and social-media pages now explain their own services through concise steps and expandable questions. Home and service-list copy is shorter. All enquiry inputs and their cards receive stronger borders, including the separate monthly lead-card layout. The monthly form uses a padded white card. Existing form fields, names, live intake and all 30 illustrative photos are preserved.
+
+Verified desktop left/right alternation and mobile stacking at 390px without horizontal overflow. The contact form and monthly form remain enabled with visible field/card borders. Campaign form anchors leave space below the sticky header. No real enquiry was submitted.
