@@ -50,7 +50,7 @@ It writes to a new directory only. The relay module is parameterized for
 local testing; the patcher inlines the existing public stream ID, as in the
 dashboard deployment. The resulting candidates require review and a
 controlled deployment; this is not a claim of byte-for-byte source archival.
-Use an encrypted production Worker secret named `GA4_MP_SECRET`; never
+Use an encrypted production Worker secret named `GA4_MP_SECRET_V2`; never
 hardcode it, commit it, place it in a URL visible to users, or log it.
 No secrets or actual customer data are included in this directory.
 
