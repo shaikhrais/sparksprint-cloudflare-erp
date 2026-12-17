@@ -14,7 +14,7 @@ export function conversionPayload(context,type){
 }
 export async function withSavedConversion(base,req,env,ctx,send){
  const context=analyticsContext(req);
- if(!context||!env.GA4_MP_SECRET||!ctx?.waitUntil)return base.fetch(req,env,ctx);
+ if(!context||!env.GA4_MP_SECRET_V2||!ctx?.waitUntil)return base.fetch(req,env,ctx);
  const copy=req.clone();
  const result=await base.fetch(req,env,ctx);
  if(result.status!==201)return result;
@@ -30,7 +30,7 @@ export async function withSavedConversion(base,req,env,ctx,send){
  return result;
 }
 export async function sendSavedConversion(env,conversionID,payload,fetcher=fetch){
- if(!env.DB||!env.GA4_MP_SECRET||!/^G-[A-Z0-9]+$/.test(env.GA4_MEASUREMENT_ID||''))return false;
+ if(!env.DB||!env.GA4_MP_SECRET_V2||!/^G-[A-Z0-9]+$/.test(env.GA4_MEASUREMENT_ID||''))return false;
  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(conversionID));
  const key=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS ss_analytics_delivery (event_hash TEXT PRIMARY KEY, created_at INTEGER NOT NULL, status TEXT NOT NULL)").run();
@@ -40,7 +40,7 @@ export async function sendSavedConversion(env,conversionID,payload,fetcher=fetch
  try{
   const url=new URL('https://www.google-analytics.com/mp/collect');
   url.searchParams.set('measurement_id',env.GA4_MEASUREMENT_ID);
-  url.searchParams.set('api_secret',env.GA4_MP_SECRET);
+  url.searchParams.set('api_secret',env.GA4_MP_SECRET_V2);
   const response=await fetcher(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),redirect:'error'});
   ok=response.ok;
  }catch{/* Do not retry ambiguous delivery. */}
