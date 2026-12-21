@@ -1,0 +1,14 @@
+{
+  "worker": "sparksprint-public-website",
+  "route": "sparksprint.ca/*",
+  "sourceVersion": "c917ce7e",
+  "rollbackVersion": "c917ce7e",
+  "previousVersion": "b854490c",
+  "compatibilityDate": "2026-12-08",
+  "compatibilityFlags": [],
+  "publicSitemapCount": 34,
+  "recoveredSha256": "b3b42d171d740349a6a9b14861a0e70c9f6be2bde3d74b1656ce4094fb14612c",
+  "candidateSha256": "58f14912b627294790929c9b437cf355a0be16d15a04f55c1b955a303c61da24",
+  "provenanceComment": "// Source synchronized to repository main from verified Cloudflare version c917ce7e (2026-12-20 Toronto).",
+  "artifact": "website/dist/worker.mjs"
+}
