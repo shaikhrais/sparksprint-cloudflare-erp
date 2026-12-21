@@ -25,3 +25,8 @@ jobs:
           git diff --exit-code -- contract.json vapi-tool.json migrations/0001_inquiries.sql
       - name: Run synthetic SQLite integration tests
         run: node --test test/*.mjs
+      - name: Validate archived public website and campaign routing
+        run: |
+          node --test website/test/worker.mjs landing/test/path-mount.mjs
+          node website/build.mjs
+          node --check website/dist/worker.mjs
