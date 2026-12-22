@@ -1,0 +1,23 @@
+.ss-consultation-open{overflow:hidden}
+#ss-consultation-dialog{box-sizing:border-box;width:min(640px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:18px;background:#fff;color:#18314d;box-shadow:0 24px 90px #071a3e55;overflow:auto;font-family:system-ui,sans-serif}
+#ss-consultation-dialog::backdrop{background:#06172bbd}
+#ss-consultation-dialog .ss-consultation-panel{position:relative;padding:28px}
+#ss-consultation-dialog h2{margin:0 45px 8px 0;font-size:1.65rem;line-height:1.2;color:#18314d}
+#ss-consultation-dialog p{font-size:.9rem;line-height:1.5;margin:0 0 16px}
+#ss-consultation-dialog [data-mode-notice]{color:#526579;min-height:1.5em}
+#ss-consultation-dialog [data-consultation-close]{position:absolute;top:16px;right:16px;width:40px;height:40px;padding:0;border:1px solid #b7c2d0;border-radius:50%;background:#fff;color:#18314d;font-size:1.6rem;line-height:1;cursor:pointer}
+#ss-consultation-dialog .inquiry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#ss-consultation-dialog label{display:block;font-size:.9rem;font-weight:600;margin:0 0 14px;line-height:1.4}
+#ss-consultation-dialog input:not([type="checkbox"]),#ss-consultation-dialog textarea{box-sizing:border-box;display:block;width:100%;max-width:100%;padding:11px 12px;margin-top:6px;border:1px solid #8a9bb0;border-radius:8px;background:#fff;color:#142c4a;font:inherit;font-size:16px}
+#ss-consultation-dialog textarea{resize:vertical;min-height:90px}
+#ss-consultation-dialog .inquiry-permission{display:flex;gap:9px;align-items:flex-start;font-weight:400}
+#ss-consultation-dialog input[type="checkbox"]{width:19px;height:19px;flex:none;margin:0;accent-color:#38245c}
+#ss-consultation-dialog button[type="submit"]{display:block;box-sizing:border-box;width:100%;padding:13px 18px;border:0;border-radius:9px;background:#38245c;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#ss-consultation-dialog button:disabled{opacity:.6;cursor:wait}
+#ss-consultation-dialog [data-inquiry-status]{margin:14px 0 0;color:#18314d}
+#ss-consultation-dialog a{color:#38245c;text-decoration:underline}
+#ss-consultation-dialog :focus-visible{outline:3px solid #1674b2;outline-offset:3px}
+.ss-consultation-direct{min-height:40vh;text-align:center;padding:56px 24px}
+.ss-consultation-direct h1{color:#18314d}
+.ss-consultation-direct button{padding:13px 20px;border:0;border-radius:9px;background:#38245c;color:white;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:540px){#ss-consultation-dialog{width:calc(100% - 20px);max-height:calc(100dvh - 20px);border-radius:14px}#ss-consultation-dialog .ss-consultation-panel{padding:22px 18px}#ss-consultation-dialog .inquiry-grid{grid-template-columns:minmax(0,1fr);gap:0}#ss-consultation-dialog h2{font-size:1.4rem}}

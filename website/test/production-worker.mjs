@@ -17,7 +17,7 @@ test('production artifact matches reviewed release digest and provenance comment
   const hash = s => createHash('sha256').update(s).digest('hex');
   assert.equal(hash(source),manifest.candidateSha256);
   assert.ok(source.endsWith(manifest.provenanceComment+'\n'));
-  assert.equal(manifest.sourceVersion,'7a49c03c');
+  assert.equal(manifest.sourceVersion,'0070a55b');
 });
 test('all production sitemap entries load, self-canonicalize and permit indexing', async () => {
   const response=await request('/sitemap-public.xml');assert.equal(response.status,200);
