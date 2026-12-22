@@ -115,3 +115,9 @@ Pre-change main: 010261a0fcf6da9063b46170b2be003ea4209469. Rollback: d2f5fc89. R
 Source c2621004a0315ee352449932582c4e4f8204f99e passed Inquiry QA run 51142951738. Published 46ab01c9 at 14:00:12 Toronto on December 22, 2026, confirmed 100% Ready. Rollback d2f5fc89 retained. Editor readback matched candidate 6ec6fc3e64430941e0399aae689703afdf3842d37011eac48328352cfde76b22.
 
 Live desktop input label is Email, type=email and required=true. Native validation reports valueMissing for an empty email, typeMismatch for not-an-email, and valid for qa@example.invalid. Temporary test text was cleared without submission. At 390px the required Email label and all other fields remain immediately visible, with no horizontal overflow. Viewport override reset. No task branches created or left open.
+
+## Navigation assessment button — December 22, 2026
+
+Fixed the malformed shared navigation, where Free business assessments was a second sibling link inside the Services menu item. Services now owns only its existing submenu; a separate gold Free Assessment button beside the navigation opens the existing /offers/ assessment selector. Responsive rules keep the button visible beside the native mobile menu, use the mobile menu through 1180px to prevent crowded desktop links, and wrap the button on very narrow screens. Existing phone link, URLs, blog ordering, consent and required-email popup are preserved.
+
+Pre-change main: d87ad8b9c60e61cf01632ff204463362ea03e3d3. Active production rollback: 46ab01c9, confirmed 100% Ready. Editor source was copied through the visible editor and matched the current main artifact after line-ending normalization. Reviewed candidate SHA256: 4a87d6680628681182113591f2186c054100f4c98d45f302a3091dd86a087307. All 25 website tests pass, including navigation on every one of the 35 public canonical pages. No task branch created. Live publication and responsive runtime verification pending.

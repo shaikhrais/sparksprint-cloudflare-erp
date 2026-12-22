@@ -2,13 +2,13 @@
   "worker": "sparksprint-public-website",
   "route": "sparksprint.ca/*",
   "sourceVersion": "d2f5fc89",
-  "rollbackVersion": "d2f5fc89",
+  "rollbackVersion": "46ab01c9",
   "previousVersion": "cb330312",
   "compatibilityDate": "2026-12-08",
   "compatibilityFlags": [],
   "publicSitemapCount": 35,
   "recoveredSha256": "0386b7f4533c5afa5ba2dc4aacd76de97e7e7f1f3209c98d1fcccfd47233c377",
-  "candidateSha256": "6ec6fc3e64430941e0399aae689703afdf3842d37011eac48328352cfde76b22",
+  "candidateSha256": "4a87d6680628681182113591f2186c054100f4c98d45f302a3091dd86a087307",
   "provenanceComment": "// Required consultation email on production d2f5fc89; all fields visible (2026-12-22 Toronto).",
   "artifact": "website/dist/worker.mjs"
 }
