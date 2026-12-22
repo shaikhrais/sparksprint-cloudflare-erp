@@ -341,4 +341,4 @@ export default withConsultationPopup(withBlogQuality(withLeadConsent(withApprove
 
 
 
-// Visible email and website on production cb330312; source attribution preserved (2026-12-22 Toronto).
+// Required consultation email on production d2f5fc89; all fields visible (2026-12-22 Toronto).

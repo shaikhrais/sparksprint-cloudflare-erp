@@ -103,3 +103,9 @@ Pre-change main: 4422c3b009923df1b870a74baea92325dab213e8. Production rollback: 
 Source 7d2c6793689cbf4900b5c679b833b248008239a3 passed Inquiry QA workflow 51138397841. Published d2f5fc89 at 13:39:21 Toronto on December 22, 2026, confirmed 100% Ready; rollback cb330312 remains available. Editor readback matched candidate 202adb7ccb07733283384abb79502fe1a2969b898ac88f9b918872660e92094b.
 
 Live desktop at 1536px showed email and website immediately, no collapsed fields, enabled submit and the loaded illustration. Live mobile at 390px showed email and website immediately with the illustration hidden, an approximately 406px-high dialog, no horizontal overflow and no internal vertical scrolling. Viewport override reset. Empty-form screenshots were saved as SparkSprint-Consultation-Desktop-All-Fields.jpg and SparkSprint-Consultation-Mobile-All-Fields.jpg in the owner's saved files. No test enquiry was submitted for this display-only change. No task branches were created or left open.
+
+## Required consultation email — December 22, 2026
+
+The owner explicitly requested email be required and the optional label removed, while every field stays visible on desktop and mobile. The consultation email input retains type=email and now has required; its label is Email. Website and message retain their optional behavior. Existing browser validation runs before the approved submission handler. No other forms or backend schemas are changed.
+
+Pre-change main: 010261a0fcf6da9063b46170b2be003ea4209469. Rollback: d2f5fc89. Reviewed artifact digest: 6ec6fc3e64430941e0399aae689703afdf3842d37011eac48328352cfde76b22. All 24 website tests pass, including required typed email with no optional label, immediately visible fields and source attribution. No task branch created. Live required-email validation and deployment verification pending at this commit; no further test enquiry is needed.

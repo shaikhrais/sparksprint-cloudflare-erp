@@ -87,7 +87,8 @@ test('unavailable intake stays disabled and can retry on reopen',async()=>{
 test('compact form shows email and website immediately with desktop illustration separate',async()=>{
  const html=await(await get('/community-02-understand-small-business-customers/')).text();
  assert.doesNotMatch(html,/<details class="ss-consultation-optional"/);
- assert.match(html,/<label>Email \(optional\)<input name="email"/);
+ assert.match(html,/<label>Email<input name="email" required type="email"/);
+ assert.doesNotMatch(html,/Email \(optional\)/);
  assert.ok(html.indexOf('name="email"')<html.indexOf('name="message"'));
  assert.match(html,/<label>Website URL \(optional\)<input name="website"/);
  assert.match(html,/<textarea[^>]*rows="2"/);
