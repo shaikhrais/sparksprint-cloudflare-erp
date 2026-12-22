@@ -38,7 +38,7 @@ test('every thumbnail is served as actual image bytes with working HEAD',async()
  }
 });
 test('shared styles enforce equal image ratio and responsive card columns',async()=>{
- const css=await(await get('/assets/ss-community-blog-v2.css')).text();
+ const css=await(await get('/assets/ss-community-blog-v3.css')).text();
  assert.match(css,/\.ss-editorial-grid \.ss-blog-list-image img\{[^}]*height:100%;aspect-ratio:16\/9;object-fit:cover/);
  assert.match(css,/@media\(max-width:1000px\)/);
  assert.match(css,/@media\(max-width:640px\)/);

@@ -53,3 +53,5 @@ Validation: the old production source fails three regression checks for uniform 
 Publication verification is pending at this commit; a GitHub merge alone does not deploy Cloudflare. No task branch was created. Existing separate campaign routes and Worker configuration must remain unchanged.
 
 CI caught a scratch-copy terminal newline mismatch in the candidate digest. Restored the unchanged base asset JSON exactly to the repository bytes, regenerated the reviewed digest, and reran all 16 website tests successfully. No production deployment preceded this correction.
+
+Live verification of the initial repair a5ab8680 confirmed all 14 cards and Episodes 01–05. A browser had cached the previous day-long v2 CSS, so the final candidate versions the stylesheet URL to v3 and retains the v2 asset alias. This ensures the new layout is retrieved immediately. Final artifact digest: 2122e8ef372cef967984b43000bc50903cf1896e23a301535b87d033b4efc94c. Production rollback for this task remains 7a49c03c.

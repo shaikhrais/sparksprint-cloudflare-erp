@@ -165,7 +165,7 @@ function withLeadConsent(base){const code="(function(){'use strict';const id='G-
 function withBlogQuality(base, images) {
   const origin = 'https://sparksprint.ca';
   const blog = '/category/beyond-news/';
-  const cssPath = '/assets/ss-community-blog-v2.css';
+  const cssPath = '/assets/ss-community-blog-v3.css';
   const paths = ['/customer-retention-for-small-businesses/','/community-02-understand-small-business-customers/'];
   const configs = {
     [paths[0]]: {
@@ -320,7 +320,7 @@ function withBlogQuality(base, images) {
         const bytes=Uint8Array.from(atob(BLOG_CARD_IMAGES[cardImage[1]]),ch=>ch.charCodeAt(0));
         return new Response(req.method==='HEAD'?null:bytes,{headers:{...assetHeaders('image/webp'),'content-length':String(bytes.byteLength)}});
       }
-      if(path===cssPath)return new Response(req.method==='HEAD'?null:css,{headers:assetHeaders('text/css; charset=utf-8')});
+      if(path===cssPath||path==='/assets/ss-community-blog-v2.css')return new Response(req.method==='HEAD'?null:css,{headers:assetHeaders('text/css; charset=utf-8')});
       if(Object.hasOwn(imageByPath,path)&&imageByPath[path]){
         const bytes=Uint8Array.from(atob(imageByPath[path]),ch=>ch.charCodeAt(0)); 
         return new Response(req.method==='HEAD'?null:bytes,{headers:{...assetHeaders('image/jpeg'),'content-length':String(bytes.byteLength)}});
