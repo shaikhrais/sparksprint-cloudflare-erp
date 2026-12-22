@@ -341,4 +341,4 @@ export default withConsultationPopup(withBlogQuality(withLeadConsent(withApprove
 
 
 
-// Compact consultation popup on production a95f983f; source attribution preserved (2026-12-22 Toronto).
+// Visible email and website on production cb330312; source attribution preserved (2026-12-22 Toronto).

@@ -10,9 +10,6 @@
 #ss-consultation-dialog label{display:block;font-size:.8rem;font-weight:600;margin:0 0 12px;line-height:1.35}
 #ss-consultation-dialog input:not([type="checkbox"]),#ss-consultation-dialog textarea{box-sizing:border-box;display:block;width:100%;max-width:100%;padding:9px 10px;margin-top:5px;border:1px solid #8a9bb0;border-radius:7px;background:#fff;color:#142c4a;font:inherit;font-size:16px;min-height:40px}
 #ss-consultation-dialog textarea{resize:vertical;min-height:64px}
-#ss-consultation-dialog .ss-consultation-optional{margin:0 0 14px;font-size:.8rem}
-#ss-consultation-dialog .ss-consultation-optional summary{cursor:pointer;color:#38245c;padding:4px 0;list-style-position:inside}
-#ss-consultation-dialog .ss-consultation-optional .inquiry-grid{padding-top:8px}
 #ss-consultation-dialog .inquiry-permission{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-bottom:14px;font-size:.77rem}
 #ss-consultation-dialog input[type="checkbox"]{width:18px;height:18px;flex:none;margin:0;accent-color:#38245c}
 #ss-consultation-dialog button[type="submit"]{display:block;box-sizing:border-box;width:100%;min-height:42px;padding:10px 16px;border:0;border-radius:8px;background:#38245c;color:#fff;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}

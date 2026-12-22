@@ -1,5 +1,5 @@
-import {attachInquiryForm} from '/assets/ss-consultation-form-v3.mjs';
-import {leadFetch} from '/assets/ss-consultation-fetch-v3.mjs';
+import {attachInquiryForm} from '/assets/ss-consultation-form-v4.mjs';
+import {leadFetch} from '/assets/ss-consultation-fetch-v4.mjs';
 
 export function withConsultationSource(payload,sourcePage){
  const url=new URL(sourcePage,'https://sparksprint.ca');
@@ -17,7 +17,6 @@ if(dialog){
  const sourceField=form.querySelector('input[name="source_page"]');
  sourceField.value=sourcePage;sourceField.defaultValue=sourcePage;
  form.querySelector('textarea[name="message"]').maxLength=1000-('Source page: '+sourcePage).length-2;
- form.addEventListener('invalid',event=>{const details=event.target.closest('details');if(details)details.open=true;},true);
  async function consultationFetch(input,init){
   const url=new URL(String(input),location.origin);
   if(url.origin===location.origin&&url.pathname==='/offers/assets/api/public/inquiries'&&init?.method==='POST'){

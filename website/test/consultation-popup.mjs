@@ -13,7 +13,7 @@ test('article consultation links open one accessible dialog with the approved fo
  assert.match(html,/<form data-inquiry-type="consultation" method="post">/);
  for(const name of ['name','phone','email','website','message','permission','source_page'])assert.ok(html.includes('name="'+name+'"'));
  assert.match(html,/<button type="submit" disabled>/);
- assert.match(html,/ss-consultation-popup-v3.mjs/);
+ assert.match(html,/ss-consultation-popup-v4.mjs/);
  assert.doesNotMatch(html,/form-action 'none'/);
  assert.doesNotMatch(html,/<script[^>]*src="https:\/\/(?:www\.)?(?:googletagmanager|google-analytics)\.com/);
 });
@@ -29,20 +29,20 @@ test('existing contact form keeps its own handler alongside the separate consult
  const html=await(await get('/contact-us/')).text();
  assert.match(html,/form data-inquiry-type="contact"/);
  assert.match(html,/ss-inquiry-v2.mjs/);
- const client=await(await get('/assets/ss-consultation-popup-v3.mjs')).text();
+ const client=await(await get('/assets/ss-consultation-popup-v4.mjs')).text();
  assert.match(client,/const form=dialog.querySelector\('form'\)/);
- const helper=await(await get('/assets/ss-consultation-fetch-v3.mjs')).text();
+ const helper=await(await get('/assets/ss-consultation-fetch-v4.mjs')).text();
  assert.match(helper,/export async function leadFetch/);
  assert.match(helper,/ss-analytics-consent-v2/);
  assert.match(helper,/X-SS-Analytics-Consent/);
 });
 test('popup assets support HEAD and do not inject a popup into private or missing pages',async()=>{
- for(const p of ['/assets/ss-consultation-popup-v3.mjs','/assets/ss-consultation-popup-v3.css','/assets/ss-consultation-fetch-v3.mjs','/assets/ss-consultation-form-v3.mjs','/assets/ss-consultation-intake-v3.mjs']){
+ for(const p of ['/assets/ss-consultation-popup-v4.mjs','/assets/ss-consultation-popup-v4.css','/assets/ss-consultation-fetch-v4.mjs','/assets/ss-consultation-form-v4.mjs','/assets/ss-consultation-intake-v4.mjs']){
   assert.equal((await get(p)).status,200);const head=await get(p,'HEAD');assert.equal(head.status,200);assert.equal(await head.text(),'');
  }
  assert.equal((await get('/my-account/')).status,404);
  assert.equal((await get('/not-a-public-route/')).status,404);
- const intake=await(await get('/assets/ss-consultation-intake-v3.mjs')).text();
+ const intake=await(await get('/assets/ss-consultation-intake-v4.mjs')).text();
  assert.match(intake,/new URL\('\/offers\/assets\/api\/public\/inquiries',origin\)/);
  assert.match(intake,/Idempotency-Key/);
 });
@@ -84,14 +84,16 @@ test('unavailable intake stays disabled and can retry on reopen',async()=>{
  assert.equal(p.attachCount,0);assert.equal(p.button.disabled,true);assert.match(p.notice.textContent,/temporarily unavailable/);
  p.events.closeClick();p.click();await new Promise(setImmediate);assert.equal(p.configCalls,2);
 });
-test('compact form keeps optional contact fields collapsed and desktop illustration separate',async()=>{
+test('compact form shows email and website immediately with desktop illustration separate',async()=>{
  const html=await(await get('/community-02-understand-small-business-customers/')).text();
- assert.match(html,/<details class="ss-consultation-optional"><summary>Add email or website<\/summary>/);
- assert.doesNotMatch(html,/<details class="ss-consultation-optional" open/);
+ assert.doesNotMatch(html,/<details class="ss-consultation-optional"/);
+ assert.match(html,/<label>Email \(optional\)<input name="email"/);
+ assert.ok(html.indexOf('name="email"')<html.indexOf('name="message"'));
+ assert.match(html,/<label>Website URL \(optional\)<input name="website"/);
  assert.match(html,/<textarea[^>]*rows="2"/);
  assert.match(html,/class="ss-consultation-image" aria-hidden="true"/);
  assert.doesNotMatch(html,/Tell us what you need and we will contact you\./);
- const css=await(await get('/assets/ss-consultation-popup-v3.css')).text();
+ const css=await(await get('/assets/ss-consultation-popup-v4.css')).text();
  assert.match(css,/\.ss-consultation-image\{display:none\}/);
  assert.match(css,/@media\(min-width:760px\)/);
 });
