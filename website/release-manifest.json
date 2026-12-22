@@ -8,7 +8,7 @@
   "compatibilityFlags": [],
   "publicSitemapCount": 35,
   "recoveredSha256": "0386b7f4533c5afa5ba2dc4aacd76de97e7e7f1f3209c98d1fcccfd47233c377",
-  "candidateSha256": "2122e8ef372cef967984b43000bc50903cf1896e23a301535b87d033b4efc94c",
+  "candidateSha256": "b1dbbce1c8a61a6c918b258851c6822dc351d05ea7dc4a7a85729eb1e5c727cc",
   "provenanceComment": "// Reconciled from production 7a49c03c; uniform blog cards and episode ordering (2026-12-22 Toronto).",
   "artifact": "website/dist/worker.mjs"
 }

@@ -165,7 +165,7 @@ function withLeadConsent(base){const code="(function(){'use strict';const id='G-
 function withBlogQuality(base, images) {
   const origin = 'https://sparksprint.ca';
   const blog = '/category/beyond-news/';
-  const cssPath = '/assets/ss-community-blog-v3.css';
+  const cssPath = '/assets/ss-community-blog-v4.css';
   const paths = ['/customer-retention-for-small-businesses/','/community-02-understand-small-business-customers/'];
   const configs = {
     [paths[0]]: {
@@ -307,7 +307,7 @@ function withBlogQuality(base, images) {
 .ss-blog-v2 a:focus-visible{outline:3px solid #1674b2;outline-offset:4px}
 .ss-blog-v2 .ss-editorial-cta{border:0;background:#eaf0f6}
 .ss-blog-v2 .ss-editorial-button{background:#132b4a;border-color:#132b4a}
-.ss-blog-list-card .ss-blog-list-image{display:block;width:100%;overflow:hidden;border-radius:10px;margin-bottom:6px}.ss-blog-list-card .ss-blog-list-image img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}.ss-blog-list-card .ss-blog-list-image:focus-visible{outline:3px solid #1674b2;outline-offset:4px}
+.ss-blog-list-card .ss-blog-list-image{display:block;width:100%;overflow:hidden;border-radius:10px;margin-bottom:6px}.ss-blog-list-card .ss-blog-list-image img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}.ss-blog-list-card .ss-blog-list-image:focus-visible{outline:3px solid #1674b2;outline-offset:4px}
 @media(max-width:760px){.ss-blog-v2 .ss-blog-hero-grid{grid-template-columns:1fr}.ss-blog-toc ol{columns:1}.ss-blog-v2 .ss-blog-hero h1{font-size:clamp(1.8rem,6vw,2.6rem)}}
 `;
   const assetHeaders=type=>({'content-type':type,'cache-control':'public, max-age=86400','x-content-type-options':'nosniff'});
@@ -320,7 +320,7 @@ function withBlogQuality(base, images) {
         const bytes=Uint8Array.from(atob(BLOG_CARD_IMAGES[cardImage[1]]),ch=>ch.charCodeAt(0));
         return new Response(req.method==='HEAD'?null:bytes,{headers:{...assetHeaders('image/webp'),'content-length':String(bytes.byteLength)}});
       }
-      if(path===cssPath||path==='/assets/ss-community-blog-v2.css')return new Response(req.method==='HEAD'?null:css,{headers:assetHeaders('text/css; charset=utf-8')});
+      if(path===cssPath||path==='/assets/ss-community-blog-v2.css'||path==='/assets/ss-community-blog-v3.css')return new Response(req.method==='HEAD'?null:css,{headers:assetHeaders('text/css; charset=utf-8')});
       if(Object.hasOwn(imageByPath,path)&&imageByPath[path]){
         const bytes=Uint8Array.from(atob(imageByPath[path]),ch=>ch.charCodeAt(0)); 
         return new Response(req.method==='HEAD'?null:bytes,{headers:{...assetHeaders('image/jpeg'),'content-length':String(bytes.byteLength)}});
