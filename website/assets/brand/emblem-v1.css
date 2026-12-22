@@ -1,0 +1,24 @@
+/* Approved Spark Sprint product-origin medallion. Same-origin, no third-party calls. */
+.brand-header .ss-canada-emblem{display:block;flex:none;width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 4px 8px #0003)}
+.brand-header .brand-bar{gap:clamp(10px,1.15vw,16px)}
+@media (min-width:1181px) and (max-width:1400px){
+ .brand-header .brand-desktop-nav{display:none}
+ .brand-header .brand-mobile-nav{display:block;position:relative;margin-left:auto}
+ .brand-mobile-nav nav{position:absolute;right:0;top:calc(100% + 8px);width:min(310px,calc(100vw - 32px));background:#fff;padding:10px;max-height:calc(100dvh - 110px);overflow:auto;box-shadow:0 12px 30px #0b28554a;border-radius:8px}
+ .brand-mobile-nav .brand-nav-list{display:block}
+ .brand-mobile-nav .brand-nav-list a{color:#193b73;padding:10px 12px;font-size:1rem;white-space:normal}
+ .brand-mobile-nav .brand-submenu{display:block;position:static;box-shadow:none;padding-left:16px;min-width:0}
+ .brand-mobile-nav .brand-nav-list>li:has(.brand-submenu)>a::after{content:none}
+ .brand-header .brand-phone{border:0;padding:0;font-size:1.2rem}
+ .brand-phone span{display:none}
+}
+@media(max-width:560px){
+ .brand-header .brand-bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;align-items:center;padding:8px 16px;gap:7px 10px;height:auto}
+ .brand-header .brand-logo{grid-column:1;grid-row:1;order:0;justify-self:start}
+ .brand-header .brand-logo img{width:92px;height:54px}
+ .brand-header .ss-canada-emblem{grid-column:2;grid-row:1;width:52px;height:52px}
+ .brand-header .brand-mobile-nav{grid-column:3;grid-row:1;order:0;margin:0;justify-self:end}
+ .brand-header .brand-mobile-nav nav{right:0;max-height:calc(100dvh - 178px)}
+ .brand-header .brand-assessment{grid-column:1/3;grid-row:2;order:0;width:100%;margin:0;min-height:42px;justify-content:center}
+ .brand-header .brand-phone{grid-column:3;grid-row:2;order:0;justify-self:center}
+}

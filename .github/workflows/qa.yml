@@ -29,4 +29,5 @@ jobs:
         run: |
           node website/build.mjs
           node --check website/dist/worker.mjs
-          node --test website/test/*.mjs landing/test/path-mount.mjs
+          node landing/published/build.mjs
+          node --test website/test/*.mjs landing/test/path-mount.mjs landing/test/canadian-brand.mjs
