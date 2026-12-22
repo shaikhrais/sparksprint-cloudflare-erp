@@ -14,9 +14,9 @@ test('all public menus separate assessments from service links',async()=>{
   assert.match(header,/<a href="\/services\/">Services<\/a><ul class="brand-submenu">/);
   assert.match(html,/href="\/assets\/ss-navigation-v1.css"/);
  }
- const css=await get('/assets/ss-navigation-v1.css');
+ const css=await get('/assets/ss-navigation-v2.css');
  assert.equal(css.status,200);
  assert.match(css.headers.get('content-type'),/text\/css/);
- assert.equal((await get('/assets/ss-navigation-v1.css')).status,200);
- assert.equal((await worker.fetch(new Request('https://sparksprint.ca/assets/ss-navigation-v1.css',{method:'HEAD'}),{},{})).status,200);
+ assert.equal((await get('/assets/ss-navigation-v2.css')).status,200);
+ assert.equal((await worker.fetch(new Request('https://sparksprint.ca/assets/ss-navigation-v2.css',{method:'HEAD'}),{},{})).status,200);
 });
