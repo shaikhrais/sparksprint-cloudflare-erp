@@ -1,5 +1,5 @@
-import {attachInquiryForm} from '/assets/ss-consultation-form-v2.mjs';
-import {leadFetch} from '/assets/ss-consultation-fetch-v2.mjs';
+import {attachInquiryForm} from '/assets/ss-consultation-form-v3.mjs';
+import {leadFetch} from '/assets/ss-consultation-fetch-v3.mjs';
 
 export function withConsultationSource(payload,sourcePage){
  const url=new URL(sourcePage,'https://sparksprint.ca');
@@ -17,6 +17,7 @@ if(dialog){
  const sourceField=form.querySelector('input[name="source_page"]');
  sourceField.value=sourcePage;sourceField.defaultValue=sourcePage;
  form.querySelector('textarea[name="message"]').maxLength=1000-('Source page: '+sourcePage).length-2;
+ form.addEventListener('invalid',event=>{const details=event.target.closest('details');if(details)details.open=true;},true);
  async function consultationFetch(input,init){
   const url=new URL(String(input),location.origin);
   if(url.origin===location.origin&&url.pathname==='/offers/assets/api/public/inquiries'&&init?.method==='POST'){
@@ -29,7 +30,7 @@ if(dialog){
   if(ready)return;
   if(initializing)return initializing;
   initializing=(async()=>{
-   notice.textContent='Checking enquiry availability…';
+   notice.hidden=false;notice.textContent='Loading…';
    try{
     const response=await fetch('/offers/assets/api/config',{cache:'no-store'});
     const config=await response.json();
@@ -37,9 +38,9 @@ if(dialog){
     attachInquiryForm({form,origin:location.origin,fetcher:consultationFetch});
     ready=true;
     form.querySelector('button[type="submit"]').disabled=false;
-    notice.textContent='We will contact you to discuss your request.';
+    notice.textContent='';notice.hidden=true;
    }catch{
-    notice.textContent='The form is temporarily unavailable. Please close and reopen to retry, email sparksprintca@gmail.com or call our AI agent at (289) 799-4277.';
+    notice.hidden=false;notice.textContent='Form temporarily unavailable. Reopen to retry or call (289) 799-4277.';
    }finally{initializing=null;}
   })();
   return initializing;

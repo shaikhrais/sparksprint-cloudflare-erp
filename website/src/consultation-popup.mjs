@@ -1,19 +1,22 @@
 export function withConsultationPopup(base,formPage,leadModule,client,css,formModule,intakeModule){
  const route='/book-a-marketing-consultation/';
- const jsPath='/assets/ss-consultation-popup-v2.mjs';
- const cssPath='/assets/ss-consultation-popup-v2.css';
- const fetchPath='/assets/ss-consultation-fetch-v2.mjs';
+ const jsPath='/assets/ss-consultation-popup-v3.mjs';
+ const cssPath='/assets/ss-consultation-popup-v3.css';
+ const fetchPath='/assets/ss-consultation-fetch-v3.mjs';
  const modules={
   [jsPath]:client,
   [fetchPath]:'',
-  '/assets/ss-consultation-form-v2.mjs':formModule,
-  '/assets/ss-consultation-intake-v2.mjs':intakeModule
+  '/assets/ss-consultation-form-v3.mjs':formModule,
+  '/assets/ss-consultation-intake-v3.mjs':intakeModule
  };
  const form=formPage.match(/<form data-inquiry-type="consultation">[\s\S]*?<\/form>/)?.[0];
  const leadFetch=leadModule.match(/async function leadFetch\([\s\S]*?\n(?=const form=)/)?.[0];
  if(!form||!leadFetch)throw Error('Approved consultation form or consent-aware fetch helper missing');
  modules[fetchPath]='export '+leadFetch;
- const markup='<dialog id="ss-consultation-dialog" aria-labelledby="ss-consultation-title"><div class="ss-consultation-panel"><button type="button" data-consultation-close aria-label="Close consultation form">×</button><h2 id="ss-consultation-title">Request a consultation</h2><p>Tell us what you need and we will contact you.</p><p data-mode-notice role="status">Checking enquiry availability…</p>'+form.replace('<form data-inquiry-type="consultation">','<form data-inquiry-type="consultation" method="post"><input type="hidden" name="source_page">')+'</div></dialog>';
+ const labels=[...form.matchAll(/<label\b[^>]*>[\s\S]*?<\/label>/g)].map(m=>m[0]);
+ const field=name=>{const label=labels.find(l=>l.includes('name="'+name+'"'));if(!label)throw Error('Approved consultation field missing: '+name);return label};
+ const compactForm='<form data-inquiry-type="consultation" method="post"><input type="hidden" name="source_page"><div class="inquiry-grid">'+field('name')+field('phone')+'</div>'+field('message').replace('How can we help?','Message (optional)').replace('rows="4"','rows="2"')+'<details class="ss-consultation-optional"><summary>Add email or website</summary><div class="inquiry-grid">'+field('email')+field('website')+'</div></details>'+field('permission').replace('I agree to be contacted about this enquiry.','<span>Contact me about this request. <a href="/privacy-policy/">Privacy</a></span>')+'<button type="submit" disabled>Send request</button><p data-inquiry-status role="status" aria-live="polite"></p></form>';
+ const markup='<dialog id="ss-consultation-dialog" aria-labelledby="ss-consultation-title"><div class="ss-consultation-layout"><aside class="ss-consultation-image" aria-hidden="true"><img src="/assets/blog/community-02-understand-customers-1200.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></aside><div class="ss-consultation-panel"><button type="button" data-consultation-close aria-label="Close consultation form">×</button><h2 id="ss-consultation-title">Request a consultation</h2><p data-mode-notice role="status">Loading…</p>'+compactForm+'</div></div></dialog>';
  const target=/\bhref=(['"])(?:https:\/\/sparksprint\.ca)?\/book-a-marketing-consultation\/?(?:[?#][^'"<>]*)?\1/i;
  return {async fetch(request,env,ctx){
   const url=new URL(request.url);

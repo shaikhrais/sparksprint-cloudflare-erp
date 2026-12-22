@@ -341,4 +341,4 @@ export default withConsultationPopup(withBlogQuality(withLeadConsent(withApprove
 
 
 
-// Consultation popup on production 0070a55b; existing intake and blog layout preserved (2026-12-22 Toronto).
+// Compact consultation popup on production a95f983f; source attribution preserved (2026-12-22 Toronto).
