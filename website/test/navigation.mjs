@@ -12,7 +12,7 @@ test('all public menus separate assessments from service links',async()=>{
   assert.match(header,/<\/details><a class="brand-assessment" href="\/offers\/">Free Assessment<\/a><a class="brand-phone"/,url);
   assert.doesNotMatch(header,/Free business assessments/);
   assert.match(header,/<a href="\/services\/">Services<\/a><ul class="brand-submenu">/);
-  assert.match(html,/href="\/assets\/ss-navigation-v1.css"/);
+  assert.match(html,/href="\/assets\/ss-navigation-v2.css"/);
  }
  const css=await get('/assets/ss-navigation-v2.css');
  assert.equal(css.status,200);
