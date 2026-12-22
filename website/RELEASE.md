@@ -109,3 +109,9 @@ Live desktop at 1536px showed email and website immediately, no collapsed fields
 The owner explicitly requested email be required and the optional label removed, while every field stays visible on desktop and mobile. The consultation email input retains type=email and now has required; its label is Email. Website and message retain their optional behavior. Existing browser validation runs before the approved submission handler. No other forms or backend schemas are changed.
 
 Pre-change main: 010261a0fcf6da9063b46170b2be003ea4209469. Rollback: d2f5fc89. Reviewed artifact digest: 6ec6fc3e64430941e0399aae689703afdf3842d37011eac48328352cfde76b22. All 24 website tests pass, including required typed email with no optional label, immediately visible fields and source attribution. No task branch created. Live required-email validation and deployment verification pending at this commit; no further test enquiry is needed.
+
+### Verified required-email release
+
+Source c2621004a0315ee352449932582c4e4f8204f99e passed Inquiry QA run 51142951738. Published 46ab01c9 at 14:00:12 Toronto on December 22, 2026, confirmed 100% Ready. Rollback d2f5fc89 retained. Editor readback matched candidate 6ec6fc3e64430941e0399aae689703afdf3842d37011eac48328352cfde76b22.
+
+Live desktop input label is Email, type=email and required=true. Native validation reports valueMissing for an empty email, typeMismatch for not-an-email, and valid for qa@example.invalid. Temporary test text was cleared without submission. At 390px the required Email label and all other fields remain immediately visible, with no horizontal overflow. Viewport override reset. No task branches created or left open.
