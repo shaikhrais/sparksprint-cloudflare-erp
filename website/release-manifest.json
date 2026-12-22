@@ -1,14 +1,14 @@
 {
   "worker": "sparksprint-public-website",
   "route": "sparksprint.ca/*",
-  "sourceVersion": "c917ce7e",
-  "rollbackVersion": "c917ce7e",
-  "previousVersion": "b854490c",
+  "sourceVersion": "7a49c03c",
+  "rollbackVersion": "7a49c03c",
+  "previousVersion": "acf2447a",
   "compatibilityDate": "2026-12-08",
   "compatibilityFlags": [],
-  "publicSitemapCount": 34,
-  "recoveredSha256": "b3b42d171d740349a6a9b14861a0e70c9f6be2bde3d74b1656ce4094fb14612c",
-  "candidateSha256": "58f14912b627294790929c9b437cf355a0be16d15a04f55c1b955a303c61da24",
-  "provenanceComment": "// Source synchronized to repository main from verified Cloudflare version c917ce7e (2026-12-20 Toronto).",
+  "publicSitemapCount": 35,
+  "recoveredSha256": "0386b7f4533c5afa5ba2dc4aacd76de97e7e7f1f3209c98d1fcccfd47233c377",
+  "candidateSha256": "f6c5ff7a03ffd8eb59e1cd2868e1cecaae3fc5538ce162f4052cd86a340a13a8",
+  "provenanceComment": "// Reconciled from production 7a49c03c; uniform blog cards and episode ordering (2026-12-22 Toronto).",
   "artifact": "website/dist/worker.mjs"
 }

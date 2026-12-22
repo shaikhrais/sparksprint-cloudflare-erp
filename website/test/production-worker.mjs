@@ -12,14 +12,14 @@ const { default: worker } = await import('../dist/worker.mjs');
 const request = (path, method='GET', host='https://sparksprint.ca') =>
   worker.fetch(new Request(host+path,{method}),{},{});
 const body = async path => (await request(path)).text();
-test('production artifact matches release manifest and recovered source plus provenance comment', () => {
+test('production artifact matches reviewed release digest and provenance comment', () => {
   const source = readFileSync(new URL('../dist/worker.mjs',import.meta.url),'utf8');
   const hash = s => createHash('sha256').update(s).digest('hex');
   assert.equal(hash(source),manifest.candidateSha256);
   assert.ok(source.endsWith(manifest.provenanceComment+'\n'));
-  assert.equal(hash(source.slice(0,-(manifest.provenanceComment.length+1))),manifest.recoveredSha256);
+  assert.equal(manifest.sourceVersion,'7a49c03c');
 });
-test('all 34 production sitemap entries load, self-canonicalize and permit indexing', async () => {
+test('all production sitemap entries load, self-canonicalize and permit indexing', async () => {
   const response=await request('/sitemap-public.xml');assert.equal(response.status,200);
   const urls=[...(await response.text()).matchAll(/<loc>(https:\/\/sparksprint\.ca[^<]*)<\/loc>/g)].map(m=>m[1]);
   assert.equal(urls.length,manifest.publicSitemapCount);assert.equal(new Set(urls).size,urls.length);
@@ -59,3 +59,4 @@ test('HEAD, canonical alias, preview and private routes remain unchanged', async
   assert.equal(privatePage.status,404);assert.equal(privatePage.headers.get('X-Robots-Tag'),'noindex');
   assert.ok(originCalls.includes('https://sparksprint.pages.dev/my-account/'));
 });
+

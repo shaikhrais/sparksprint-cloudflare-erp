@@ -41,3 +41,13 @@ The Worker was at 100% traffic on c917ce7e, our rollback checkpoint. Runtime com
 - Published to the existing Worker as `acf2447a` on 2026-12-20 at 21:56:30 Toronto (2026-12-21 02:56:30 UTC). Dashboard confirmed 100% traffic, Ready. Previous version `c917ce7e` remains available for rollback.
 - Live smoke checks: home and consent script, 34 URLs in the live public sitemap, terms (old notice absent, canonical and index/follow), Episode 4 (image loaded, canonical and index/follow), blog listing (Episode 4 present), and /offers/ (canonical and content intact). No real inquiry or conversion was submitted. Existing separate campaign deployment, route mappings, permissions and production bindings were unchanged.
 - Cloudflare is currently deployed manually from the verified main artifact; no automatic production Git integration or new API credential has been enabled.
+
+## Uniform blog cards — December 22, 2026 (Toronto)
+
+Reconciled the active production source 7a49c03c before editing, preserving the Episode 05 article, image and 35 public sitemap URLs that were missing from main's older snapshot. Pre-change main: c243efff227fcc734f2acc8986327b53377242fe. Production rollback: 7a49c03c (100% Ready observed in Cloudflare).
+
+The archive previously showed Episodes 2, 5, 4, 3, 1; only four of fourteen cards had images. Its image transformer targeted exactly two episodes and depended on exact class text. The shared archive transformation now handles all existing cards, preserves article destinations and available images, adds reviewed existing illustrative campaign photographs through website-owned image routes, and sorts numbered episodes ascending ahead of general guides. Cards share image-first markup, 16:9 cropping, responsive 3/2/1 columns and aligned actions. No new article URLs, tracking or conversion events were added.
+
+Validation: the old production source fails three regression checks for uniform media, episode order and responsive image rules. The reviewed build passes 16/16 website tests, including all 35 canonical sitemap destinations, every card destination, image bytes and HEAD, Episode 05, consent, private pass-through and campaign sitemap preservation. Build SHA-256: f6c5ff7a03ffd8eb59e1cd2868e1cecaae3fc5538ce162f4052cd86a340a13a8. Recovered source digest is the normalized captured production source, not the edited candidate. The artifact test checks the reviewed candidate digest; it no longer claims edited source is identical to the recovery checkpoint.
+
+Publication verification is pending at this commit; a GitHub merge alone does not deploy Cloudflare. No task branch was created. Existing separate campaign routes and Worker configuration must remain unchanged.
