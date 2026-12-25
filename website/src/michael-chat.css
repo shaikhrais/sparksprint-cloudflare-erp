@@ -95,3 +95,11 @@
 @media(max-width:640px){body:has(#ss-privacy-banner:not([hidden])) .ss-michael-help-launch{top:max(162px,calc(env(safe-area-inset-top) + 142px));bottom:auto}}
 @media(max-width:480px){.ss-michael-help-launch{right:9px}}
 @media(prefers-reduced-motion:reduce){.ss-michael-help-arrow,#ss-michael-dialog .ss-michael-help-callout .ss-michael-help-arrow,.ss-michael-help-launch.ss-michael-help-ready .ss-michael-help-arrow{animation:none!important}}
+
+#ss-michael-dialog .ss-michael-audio{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 12px;background:#edf2f8;border-bottom:1px solid #d1def7;color:#243d6d;font-size:.7rem}
+#ss-michael-dialog .ss-michael-audio span{flex:1;min-width:0}
+#ss-michael-dialog .ss-michael-audio audio{width:100%;height:32px;max-width:100%;order:3}
+#ss-michael-dialog .ss-michael-audio button,#ss-michael-dialog .ss-michael-answer-play,#ss-michael-dialog [data-michael-play-wait],#ss-michael-dialog [data-michael-play-intro]{border:1px solid #c6d6ee;border-radius:9px;padding:6px 9px;background:#eef4ff;color:#243d6d;font-size:.72rem;font-weight:700;min-height:30px}
+#ss-michael-dialog .ss-michael-answer-play{margin-top:8px}
+#ss-michael-dialog [data-michael-play-intro]{background:white;border-color:#d9b96a;color:#59451b;min-height:42px}
+#ss-michael-dialog [data-michael-play-wait]{margin-top:4px;background:#fff8e8;border-color:#d9b96a;color:#59451b}

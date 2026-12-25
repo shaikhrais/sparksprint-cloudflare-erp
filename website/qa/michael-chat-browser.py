@@ -13,12 +13,13 @@ try:
   browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN','/tmp/chromium' if Path('/tmp/chromium').is_file() else '/usr/bin/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
   for width,height in [(1440,900),(390,844)]:
    context=browser.new_context(viewport={'width':width,'height':height})
-   events=[]; inquiry_posts=[]; stalled=[]
+   events=[]; inquiry_posts=[]; stalled=[]; audio_requests=[]
    def route_handler(route):
     from urllib.parse import urlsplit
     req=route.request;u=urlsplit(req.url)
     if u.scheme!='https' or u.netloc!='sparksprint.ca': return route.abort()
     target=f'http://127.0.0.1:{port}'+u.path+('?' + u.query if u.query else '')
+    if u.path.startswith('/assets/michael-chat-voice/'): audio_requests.append(u.path)
     if u.path=='/api/michael/chat':
      payload=json.loads(req.post_data or '{}');events.append(payload)
      if payload.get('message')=='QA timeout test': stalled.append(route);return
@@ -44,18 +45,36 @@ try:
    page.screenshot(path=f'/tmp/michael-website-candidate/help-{width}.png')
    page.get_by_role('button',name='Close Michael chat').click();launch.click(timeout=8000)
    page.screenshot(path=f'/tmp/michael-website-candidate/menu-{width}.png');assert 'Voice assistant' in page.locator('.ss-michael-mode-unavailable').inner_text()
-   assert page.get_by_text('Not available yet',exact=True).is_visible()
+   assert 'Live voice not available yet' in page.locator('.ss-michael-mode-unavailable').inner_text()
    page.get_by_role('button',name='Text chat',exact=False).click()
    assert page.locator('[data-michael-preconnect]').is_visible();page.screenshot(path=f'/tmp/michael-website-candidate/promo-{width}.png')
-   assert events==[]
-   page.get_by_role('button',name='Skip · Connect now',exact=False).click()
-   assert page.locator('[data-michael-chat]').is_visible()
+   assert events==[] and audio_requests==[]
+   page.locator('[data-michael-play-intro]').click()
+   page.wait_for_timeout(300);assert len(audio_requests)==1 and 'public-wait-slogan-' in audio_requests[0]
+   skip=page.get_by_role('button',name='Skip · Connect now',exact=False)
+   if skip.is_visible():
+    try: skip.click(timeout=750)
+    except Exception: pass
+   page.locator('[data-michael-chat]').wait_for(timeout=5000)
+   assert page.locator('[data-michael-chat]').is_visible() and not page.locator('[data-michael-audio-panel]').is_visible()
+   assert page.locator('[data-michael-audio-panel] audio').get_attribute('src') is None
    question=page.get_by_label('Your question');question.fill('What services does Spark Sprint offer?')
    page.evaluate("""() => { window.fixturePromoObserved=false; let promo=document.querySelector('[data-michael-promo]'); new MutationObserver(()=>{if(!promo.hidden)window.fixturePromoObserved=true}).observe(promo,{attributes:true,attributeFilter:['hidden']}); }""")
    page.locator('#ss-michael-dialog .ss-michael-compose button[type=submit]').click()
    page.get_by_text('Answer received.',exact=True).wait_for(timeout=10000)
    assert len(events)==1 and events[0]=={'message':'What services does Spark Sprint offer?'}
    assert page.locator('.ss-michael-assistant').count()==2
+   play_answer=page.locator('.ss-michael-answer-play');play_answer.wait_for(timeout=4000);assert len(audio_requests)==1
+   play_answer.click();media=page.locator('[data-michael-audio-panel] audio');media.wait_for(state='visible',timeout=8000);assert (media.get_attribute('src') or '').startswith('blob:')
+   assert len(audio_requests)==2 and 'public-services-' in audio_requests[1]
+   for _ in range(40):
+    if media.evaluate('(el)=>el.readyState>=1'): break
+    page.wait_for_timeout(100)
+   assert media.evaluate('(el)=>el.readyState>=1')
+   assert page.locator('[data-michael-audio-panel] audio').evaluate('(el)=>el.duration')>0
+   page.screenshot(path=f'/tmp/michael-website-candidate/audio-{width}.png')
+   page.locator('[data-michael-stop-audio]').click();assert not page.locator('[data-michael-audio-panel]').is_visible()
+   assert page.locator('[data-michael-audio-panel] audio').get_attribute('src') is None
    assert page.evaluate('window.fixturePromoObserved') and not page.locator('[data-michael-promo]').is_visible()
    actual_width=page.evaluate('document.documentElement.scrollWidth')
    assert actual_width<=max(baseline_width,width)+1, (width,baseline_width,actual_width)
@@ -66,8 +85,9 @@ try:
    page.screenshot(path=f'/tmp/michael-website-candidate/chat-{width}.png')
    # Real provider response succeeded above; deliberately hold a second request in this test route only.
    question.fill('QA timeout test');page.locator('#ss-michael-dialog .ss-michael-compose button[type=submit]').click()
-   page.wait_for_timeout(100);assert stalled and len(events)==2
-   page.clock.fast_forward(31000)
+   page.wait_for_timeout(100);assert stalled and len(events)==2 and len(audio_requests)==2
+   page.locator('[data-michael-play-wait]').click();page.wait_for_timeout(250);assert len(audio_requests)==3 and 'public-wait-slogan-' in audio_requests[2]
+   page.clock.fast_forward(31000);assert not page.locator('[data-michael-audio-panel]').is_visible() and page.locator('[data-michael-audio-panel] audio').get_attribute('src') is None
    page.locator('[data-michael-help-callout]').wait_for(timeout=4000)
    assert 'No reply within 30 seconds' in page.locator('[data-michael-status]').inner_text()
    assert question.input_value()=='QA timeout test' and not question.is_disabled()
@@ -107,7 +127,7 @@ try:
    assert not existing.locator('input[name=permission]').is_checked()
    assert inquiry_posts==[] and events==[{'message':'What services does Spark Sprint offer?'},{'message':'QA timeout test'}]
    context.close()
-   print(f'PASS {width}×{height} actual homepage, menu, intro skip/timeout, typed answer, promo, clear, close, 30s idle/timeout Help, stale answer ignored, optional contact prefill/no-send, no additional horizontal overflow')
+   print(f'PASS {width}×{height} actual homepage, menu, intro skip/timeout, typed answer, promo, clear, close, approved Michael MP3 explicit playback/stop/promo cancellation, 30s idle/timeout Help, stale answer ignored, optional contact prefill/no-send, no additional horizontal overflow')
   browser.close()
 finally:
  proc.terminate();proc.wait(timeout=5)

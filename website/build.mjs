@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const read = file => fs.readFileSync(path.join(here, file), 'utf8');
 const manifest = JSON.parse(read('release-manifest.json'));
@@ -33,11 +34,30 @@ const stripExports=source=>source.replace(/^export\s+(?=(?:async\s+)?function\s|
 const kernel=stripExports(read('src/michael-chat.mjs'));
 const publicKnowledge=stripExports(read('src/michael-public-knowledge.mjs'));
 const wrapper=stripExports(read('src/michael-chat-wrapper.mjs'));
+const stockSource=read('src/michael-chat-stock-voice.mjs'),stock=stripExports(stockSource);
+const stockModule=await import('./src/michael-chat-stock-voice.mjs');
+const publicCorpus=(await import('./src/michael-public-knowledge.mjs')).publicKnowledge;
+const voiceManifest=JSON.parse(read('assets/michael-chat-voice/manifest.json'));
+if(voiceManifest.version!==1||voiceManifest.provider!=='pocket-tts'||voiceManifest.voice!=='michael'||voiceManifest.audience!=='public')throw Error('Invalid public-only voice manifest');
+const publicVoiceAssets=Object.create(null);
+for(const [id,entry] of Object.entries(voiceManifest.entries)){
+ const answer=id==='public-wait-slogan'?stockModule.WAIT_SLOGAN:publicCorpus.find(x=>x.id===id&&x.audience==='public')?.answer;
+ if(!answer||createHash('sha256').update(answer).digest('hex')!==entry.answerSha256)throw Error('Public voice answer digest changed: '+id);
+ const url=stockModule.voiceAssetPath('public',id,entry.answerSha256);
+ const bytes=fs.readFileSync(path.join(here,'assets/michael-chat-voice',path.basename(url)));
+ if(bytes.length!==entry.bytes||createHash('sha256').update(bytes).digest('hex')!==entry.audioSha256||bytes.length>3*1024*1024)throw Error('Public voice asset digest/size changed: '+id);
+ publicVoiceAssets[url]={base64:bytes.toString('base64'),bytes:bytes.length};
+}
+const waitBody=stockModule.waitSloganReply('public');
+const waitVoice=await stockModule.selectMichaelStockVoice(waitBody,'public',voiceManifest);
+const waitReply=waitVoice?{...waitBody,voice:waitVoice}:null;
+const clientSource='const MICHAEL_WAIT_REPLY='+JSON.stringify(waitReply)+';\n'+read('src/michael-chat-client.mjs');
 const finalEntry='export default withCanadianEmblem(';
 if(baseArtifact.split(finalEntry).length!==2)throw Error('Reviewed final wrapper entry changed');
 const artifact=baseArtifact.replace(finalEntry,'const MICHAEL_BASE_WEBSITE = withCanadianEmblem(')
  + '\nconst MICHAEL_PUBLIC_ENGINE=(()=>{\n'+kernel+'\n'+publicKnowledge+'\nreturn {handleMichaelChat,createCloudflareRateLimiter,publicKnowledge};\n})();\n'
- + wrapper+'\nexport default withMichaelWebsiteChat(MICHAEL_BASE_WEBSITE,{handle:MICHAEL_PUBLIC_ENGINE.handleMichaelChat,createLimiter:MICHAEL_PUBLIC_ENGINE.createCloudflareRateLimiter,knowledge:MICHAEL_PUBLIC_ENGINE.publicKnowledge,client:'+JSON.stringify(read('src/michael-chat-client.mjs'))+',stylesheet:'+JSON.stringify(read('src/michael-chat.css'))+',publicPaths:'+JSON.stringify(brandPaths)+'});\n'+manifest.provenanceComment+'\n';
+ + '\nconst MICHAEL_VOICE_ENGINE=(()=>{\n'+stock+'\nreturn {selectMichaelStockVoice};\n})();\n'+ wrapper+'\nexport default withMichaelWebsiteChat(MICHAEL_BASE_WEBSITE,{handle:MICHAEL_PUBLIC_ENGINE.handleMichaelChat,createLimiter:MICHAEL_PUBLIC_ENGINE.createCloudflareRateLimiter,knowledge:MICHAEL_PUBLIC_ENGINE.publicKnowledge,client:'+JSON.stringify(clientSource)+',stylesheet:'+JSON.stringify(read('src/michael-chat.css'))+',publicPaths:'+JSON.stringify(brandPaths)+',voiceManifest:'+JSON.stringify(voiceManifest)+',voiceAssets:'+JSON.stringify(publicVoiceAssets)+',stockClient:'+JSON.stringify(stockSource)+',selectVoice:MICHAEL_VOICE_ENGINE.selectMichaelStockVoice});\n'+manifest.provenanceComment+'\n';
+if(gzipSync(artifact).length>3*1024*1024)throw Error('Candidate exceeds reviewed 3 MiB compressed build budget');
 const sha256 = createHash('sha256').update(artifact).digest('hex');
 if (sha256 !== manifest.candidateSha256) throw Error('Release artifact digest differs from manifest. Computed '+sha256+'. Review changes and update candidateSha256 before release.');
 fs.mkdirSync(path.join(here, 'dist'), { recursive: true });

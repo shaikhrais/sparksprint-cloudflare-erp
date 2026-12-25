@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {withMichaelWebsiteChat} from '../src/michael-chat-wrapper.mjs';
 const calls=[];
 globalThis.fetch=async input=>{calls.push(input.url);return new Response('fixture origin',{status:404,headers:{'X-Robots-Tag':'noindex'}})};
@@ -38,4 +39,18 @@ test('wrapper keeps private/noncanonical and incompatible CSP pages unchanged, a
  let wrapped=withMichaelWebsiteChat(base,{handle:()=>{provider++;return new Response('never')},createLimiter:()=>{},knowledge:[],client:'',stylesheet:'',publicPaths:['/']});
  let r=await wrapped.fetch(new Request('https://sparksprint.ca/'),allowed,{});assert.equal(r.headers.get('etag'),'original');assert.doesNotMatch(await r.text(),/ss-michael-dialog/);
  r=await wrapped.fetch(new Request('https://sparksprint.ca/api/michael/chat'),{},{});assert.equal(r.status,503);assert.equal(provider,0);
+});
+
+test('actual public approved Pocket TTS bytes are exact-source matched, gated, and private paths denied',async()=>{
+ const reply=await(await api()).json();assert.equal(reply.sourceIds.length,1);assert.equal(reply.voice.provider,'pocket-tts');assert.equal(reply.voice.voice,'michael');assert.equal(reply.voice.audience,'public');
+ assert.equal(reply.voice.answerSha256,createHash('sha256').update(reply.answer).digest('hex'));
+ const r=await request(reply.voice.path,allowed);assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'audio/mpeg');assert.equal(Number(r.headers.get('content-length')),reply.voice.bytes);
+ const bytes=Buffer.from(await r.arrayBuffer());assert.equal(bytes.length,reply.voice.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),reply.voice.audioSha256);
+ const head=await request(reply.voice.path,allowed,{method:'HEAD'});assert.equal(head.status,200);assert.equal(await head.text(),'');
+ assert.equal((await request(reply.voice.path,{})).status,404);
+ assert.equal((await request(reply.voice.path,allowed,{},'https://campaign.sparksprint.ca')).status,404);
+ assert.equal((await request(reply.voice.path+'?x=1',allowed)).status,404);
+ assert.equal((await request('/assets/michael-chat-voice/ssm-private-'+reply.voice.answerSha256+'.mp3',allowed)).status,404);
+ const unknown=await(await api('Quantum penguin wallpaper zebra unrelated topic')).json();assert.equal(unknown.voice,undefined);
+ const home=await(await request('/',allowed)).text();assert.match(home,/media-src 'self' blob:/);assert.match(home,/data-michael-play-intro hidden/);
 });
