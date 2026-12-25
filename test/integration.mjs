@@ -9,6 +9,7 @@ sqlite.exec(readFileSync(new URL('../migrations/0001_inquiries.sql',import.meta.
 sqlite.exec(readFileSync(new URL('../migrations/0002_notification_settings.sql',import.meta.url),'utf8'));
 sqlite.exec(readFileSync(new URL('../migrations/0003_followup_history.sql',import.meta.url),'utf8'));
 sqlite.exec(readFileSync(new URL('../migrations/0004_atomic_followup_status.sql',import.meta.url),'utf8'));
+sqlite.exec(readFileSync(new URL('../migrations/0005_inquiry_audit.sql',import.meta.url),'utf8'));
 const DB={prepare(sql){const st=sqlite.prepare(sql);const wrap=(args=[])=>({bind:(...v)=>wrap(v),run:async()=>({meta:{changes:st.run(...args).changes}}),first:async()=>st.get(...args),all:async()=>({results:st.all(...args)})});return wrap()}};
 const env={DB,ADMIN_SECRET:'a'.repeat(40),VAPI_SECRET:'b'.repeat(40)};
 const auth={'Authorization':'Bearer '+env.ADMIN_SECRET};

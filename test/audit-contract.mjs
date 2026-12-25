@@ -1,0 +1,171 @@
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync,readdirSync} from 'node:fs';
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import worker from '../src/worker.mjs';
+const migrations=new URL('../migrations/',import.meta.url);
+function fixtureEnv({beforeAudit=false}={}){
+ const sqlite=new DatabaseSync(':memory:');
+ for(const file of readdirSync(migrations).filter(x=>x.endsWith('.sql')&&(!beforeAudit||!x.startsWith('0005'))).sort())sqlite.exec(readFileSync(new URL(file,migrations),'utf8'));
+ const DB={prepare(sql){const st=sqlite.prepare(sql);const wrap=(args=[])=>({bind:(...v)=>wrap(v),run:async()=>({meta:{changes:st.run(...args).changes}}),first:async()=>st.get(...args),all:async()=>({results:st.all(...args)})});return wrap()}};
+ return {sqlite,DB,ADMIN_SECRET:'a'.repeat(40),VAPI_SECRET:'b'.repeat(40)};
+}
+const fixture={consent:true,callerName:'QA Test Caller',inquiryType:'new_service',inquirySummary:'Synthetic QA inquiry',callbackPermission:false};
+const send=(env,path,method='GET',body,requestId,auth=true)=>worker.fetch(new Request('https://qa.example.invalid'+path,{method,headers:{...(auth?{'Authorization':'Bearer '+env.ADMIN_SECRET}:{}),...(requestId?{'Idempotency-Key':requestId}:{}),'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)}),env);
+test('idempotency retries return original reference only for equivalent canonical payload',async()=>{
+ const env=fixtureEnv();
+ const first=await send(env,'/api/inquiries','POST',fixture,'fixture-replay');assert.equal(first.status,201);
+ const original=(await first.json()).row;
+ const repeat=await send(env,'/api/inquiries','POST',{...fixture,urgency:'unknown'},'fixture-replay');
+ assert.equal(repeat.status,201);assert.equal((await repeat.json()).row.id,original.id);
+ const conflict=await send(env,'/api/inquiries','POST',{...fixture,inquiryType:'quote_pricing'},'fixture-replay');
+ assert.equal(conflict.status,409);
+ assert.equal(env.sqlite.prepare('SELECT COUNT(*) n FROM inquiries').get().n,1);
+});
+test('unknown status target, malformed and unknown status fields cannot be reported as success',async()=>{
+ const env=fixtureEnv();
+ assert.equal((await send(env,'/api/inquiries/missing','PATCH',{status:'resolved'})).status,404);
+ const first=await send(env,'/api/inquiries','POST',fixture,'fixture-status');const id=(await first.json()).row.id;
+ assert.equal((await send(env,'/api/inquiries/'+id,'PATCH',{status:'resolved',actor:'spoof'})).status,400);
+ assert.equal((await send(env,'/api/inquiries/'+id+'/unknown','PATCH',{status:'resolved'})).status,404);
+});
+test('audit and OpenAPI contracts are protected and reachable',async()=>{
+ const env=fixtureEnv();
+ assert.equal((await send(env,'/api/audit','GET',undefined,undefined,false)).status,401);
+ const a=await send(env,'/api/audit');assert.equal(a.status,200);assert.deepEqual((await a.json()).rows,[]);
+ const o=await send(env,'/api/openapi');assert.equal(o.status,200);const doc=await o.json();assert.ok(doc.paths['/api/audit']);
+});
+const assistant='00000000-0000-4000-8000-000000000002';
+const envelope=(input,call='call-audit',toolId='tool-audit',id=assistant)=>({message:{type:'tool-calls',assistant:{id},call:{id:call},toolCallList:[{id:toolId,function:{name:'sparksprint_save_inquiry_v3',arguments:input}}]}});
+const vapiRequest=(env,input)=>worker.fetch(new Request('https://qa.example.invalid/vapi',{method:'POST',headers:{'X-Vapi-Secret':env.VAPI_SECRET},body:JSON.stringify(input)}),env);
+const callbackFixture={...fixture,callbackPermission:true,numberConfirmed:true,preferredCallbackNumber:'+12895550100'};
+const settings={ownerEmail:'fixture@example.invalid',ownerWhatsapp:'+12895550100',emailRequested:true,ownerWhatsappRequested:true,clientWhatsappRequested:false};
+function validate(value,schema,doc,label='payload'){
+ if(schema.$ref)return validate(value,doc.components.schemas[schema.$ref.split('/').at(-1)],doc,label);
+ if(Object.hasOwn(schema,'const'))assert.deepEqual(value,schema.const,label);
+ if(schema.enum)assert.ok(schema.enum.includes(value),label+' enum');
+ if(schema.anyOf){assert.ok(schema.anyOf.some(x=>{try{validate(value,x,doc,label);return true}catch{return false}}),label+' anyOf');return;}
+ if(schema.type){
+  const types=Array.isArray(schema.type)?schema.type:[schema.type];
+  const type=value===null?'null':Array.isArray(value)?'array':typeof value;
+  assert.ok(types.includes(type)||(types.includes('integer')&&Number.isInteger(value)),label+' type '+type);
+ }
+ if(value!==null&&typeof value==='object'&&!Array.isArray(value)){
+  for(const key of schema.required||[])assert.ok(Object.hasOwn(value,key),label+' required '+key);
+  for(const [key,child] of Object.entries(value)){if(schema.properties?.[key])validate(child,schema.properties[key],doc,label+'.'+key);else assert.notEqual(schema.additionalProperties,false,label+' unexpected '+key)}
+ }
+ if(Array.isArray(value)){if(schema.minItems!=null)assert.ok(value.length>=schema.minItems,label);if(schema.maxItems!=null)assert.ok(value.length<=schema.maxItems,label);if(schema.items)value.forEach((v,i)=>validate(v,schema.items,doc,label+'['+i+']'))}
+ if(typeof value==='string'){if(schema.minLength!=null)assert.ok(value.length>=schema.minLength,label);if(schema.maxLength!=null)assert.ok(value.length<=schema.maxLength,label);}
+ if(typeof value==='number'){if(schema.minimum!=null)assert.ok(value>=schema.minimum,label);if(schema.maximum!=null)assert.ok(value<=schema.maximum,label);}
+}
+test('all 17 OpenAPI operations execute on actual Worker and compose end-to-end with schema-conforming I/O',async()=>{
+ const env=fixtureEnv();
+ const doc=await (await send(env,'/api/openapi')).json();
+ assert.equal(doc.openapi,'3.1.0');
+ const seen=new Set();
+ async function check(template,path,method='GET',input,requestId,status=200,isVapi=false,auth=true){
+  const op=doc.paths[template]?.[method.toLowerCase()];assert.ok(op,method+' '+template);
+  if(input!==undefined&&status<400&&op.requestBody)validate(input,op.requestBody.content['application/json'].schema,doc,'request '+op.operationId);
+  const r=isVapi?await vapiRequest(env,input):await send(env,path,method,input,requestId,auth);
+  assert.equal(r.status,status,op.operationId);assert.equal(r.headers.get('Cache-Control'),'no-store');
+  const response=op.responses[String(status)];assert.ok(response,op.operationId+' undocumented response');
+  const mime=Object.keys(response.content)[0];assert.ok(r.headers.get('Content-Type').startsWith(mime),mime);
+  seen.add(op.operationId);const b=mime==='text/html'?await r.text():await r.json();validate(b,response.content[mime].schema,doc,'response '+op.operationId);
+  return b;
+ }
+ const home=await check('/','/');assert.match(home,/Lifecycle audit/);assert.match(home,/Read API contract/);
+ await check('/inquiries','/inquiries');assert.equal((await check('/health','/health')).configured,true);
+ await check('/api/schema','/api/schema');await check('/api/openapi','/api/openapi');
+ const inbound=await check('/vapi','/vapi','POST',envelope(callbackFixture),undefined,200,true);
+ const accepted=JSON.parse(inbound.results[0].result);assert.equal(accepted.status,'SAVED_QA');assert.equal(accepted.confirmed,false);
+ const manual=await check('/api/inquiries','/api/inquiries','POST',fixture,'manual-audit',201);
+ assert.notEqual(manual.row.id,accepted.reference);
+ assert.equal((await check('/api/inquiries','/api/inquiries?offset=0')).total,2);
+ const path='/api/inquiries/'+manual.row.id;
+ assert.equal((await check('/api/inquiries/{id}',path)).row.id,manual.row.id);
+ assert.equal((await check('/api/inquiries/{id}',path,'PATCH',{status:'resolved'})).updated,1);
+ const follow='/api/inquiries/'+accepted.reference+'/followups';
+ await check('/api/inquiries/{id}/followups',follow);
+ const one=await check('/api/inquiries/{id}/followups',follow,'POST',{outcome:'resolved'},'follow-audit',201);
+ const repeat=await check('/api/inquiries/{id}/followups',follow,'POST',{outcome:'resolved'},'follow-audit',201);
+ assert.equal(one.row.id,repeat.row.id);
+ assert.equal((await check('/api/dashboard','/api/dashboard')).summary.completed,2);
+ assert.equal((await check('/api/reports','/api/reports')).total,2);
+ await check('/api/notification-settings','/api/notification-settings');
+ assert.equal((await check('/api/notification-settings','/api/notification-settings','PUT',settings)).deliveryEnabled,false);
+ await check('/api/notification-settings','/api/notification-settings','PUT',settings);
+ const changed={...settings,ownerEmail:'changed@example.invalid'};
+ await check('/api/notification-settings','/api/notification-settings','PUT',changed);
+ const audit=await check('/api/audit','/api/audit');
+ assert.equal(audit.rows.filter(x=>x.action==='created').length,2);
+ assert.equal(audit.rows.filter(x=>x.action==='status_changed').length,2);
+ assert.equal(audit.rows.filter(x=>x.action==='followup_recorded').length,1);
+ assert.equal(audit.rows.filter(x=>x.action==='settings_changed').length,2);
+ const inboundAudit=audit.rows.filter(x=>x.entity_id===accepted.reference);
+ assert.deepEqual(new Set(inboundAudit.map(x=>x.actor_scope)),new Set(['qa_vapi','qa_admin']));
+ assert.equal(inboundAudit.find(x=>x.action==='followup_recorded').related_id,one.row.id);
+ for(const value of ['QA Test Caller','Synthetic QA inquiry','+12895550100','fixture@example.invalid','changed@example.invalid','call-audit','tool-audit','manual-audit','follow-audit',env.ADMIN_SECRET,env.VAPI_SECRET])assert.ok(!JSON.stringify(audit).includes(value),value+' leaked');
+ const first=await check('/api/audit','/api/audit?limit=2');assert.equal(first.rows.length,2);assert.notEqual(first.nextBefore,null);
+ const second=await check('/api/audit','/api/audit?before='+first.nextBefore+'&limit=2');
+ assert.ok(second.rows.every(x=>x.seq<first.nextBefore));
+ const focused=await check('/api/audit','/api/audit?entityType=inquiry&entityId='+accepted.reference);
+ assert.ok(focused.rows.every(x=>x.entity_id===accepted.reference));
+ const declared=Object.values(doc.paths).flatMap(x=>Object.values(x)).map(x=>x.operationId).sort();
+ assert.equal(declared.length,17);assert.deepEqual([...seen].sort(),declared);
+ for(const [template,methods] of Object.entries(doc.paths))for(const [method,op] of Object.entries(methods)){
+  if(!op.security.some(s=>Object.hasOwn(s,'AdminBearer')))continue;
+  await check(template,template.replace('{id}',manual.row.id),method.toUpperCase(),undefined,undefined,401,false,false);
+ }
+});
+test('historical baseline does not fabricate old actor or events; audit mutations are append-only',async()=>{
+ const env=fixtureEnv({beforeAudit:true});
+ const first=await send(env,'/api/inquiries','POST',fixture,'prior-record');const id=(await first.json()).row.id;
+ await send(env,'/api/inquiries/'+id,'PATCH',{status:'in_progress'});
+ env.sqlite.exec(readFileSync(new URL('0005_inquiry_audit.sql',migrations),'utf8'));
+ env.sqlite.exec(readFileSync(new URL('0005_inquiry_audit.sql',migrations),'utf8'));
+ const audit=await (await send(env,'/api/audit')).json();
+ assert.equal(audit.rows.length,1);assert.equal(audit.rows[0].action,'baseline');assert.equal(audit.rows[0].actor_scope,'migration_snapshot');assert.equal(audit.rows[0].status,'in_progress');
+ assert.throws(()=>env.sqlite.exec("UPDATE inquiry_audit SET action='created'"),/append-only/);
+ assert.throws(()=>env.sqlite.exec('DELETE FROM inquiry_audit'),/append-only/);
+ const noOp=await send(env,'/api/inquiries/'+id,'PATCH',{status:'in_progress'});
+ assert.equal((await noOp.json()).updated,0);
+ assert.equal(env.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiry_audit').get().n,1);
+});
+test('status and follow-up audit failures roll back their writes and hide raw DB errors',async()=>{
+ const env=fixtureEnv();
+ const id=(await (await send(env,'/api/inquiries','POST',callbackFixture,'atomic-audit')).json()).row.id;
+ env.sqlite.exec("CREATE TRIGGER fixture_fail_audit BEFORE INSERT ON inquiry_audit WHEN NEW.action IN ('status_changed','followup_recorded') BEGIN SELECT RAISE(ABORT,'fixture-internal-db-marker'); END");
+ for(const r of [await send(env,'/api/inquiries/'+id,'PATCH',{status:'resolved'}),await send(env,'/api/inquiries/'+id+'/followups','POST',{outcome:'resolved'},'atomic-followup')]){
+  assert.equal(r.status,500);assert.ok(!(await r.text()).includes('fixture-internal-db-marker'));
+ }
+ assert.equal(env.sqlite.prepare('SELECT status FROM inquiries WHERE id=?').get(id).status,'pending');
+ assert.equal(env.sqlite.prepare('SELECT COUNT(*) n FROM inquiry_followups').get().n,0);
+ assert.equal(env.sqlite.prepare('SELECT COUNT(*) n FROM inquiry_audit').get().n,1);
+});
+test('historical same callback-date replay succeeds while new past-date request fails',async()=>{
+ const env=fixtureEnv();
+ const currentDate=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'}).format();
+ const past='2020-01-01';const id=(await(await send(env,'/api/inquiries','POST',{...callbackFixture,preferredCallbackDate:currentDate},'historic')).json()).row.id;
+ env.sqlite.prepare("UPDATE inquiries SET preferredCallbackDate=?, receivedAtUtc=? WHERE id=?").run(past,'2020-01-01T16:00:00.000Z',id);
+ const replay=await send(env,'/api/inquiries','POST',{...callbackFixture,preferredCallbackDate:past},'historic');
+ assert.equal(replay.status,201);assert.equal((await replay.json()).row.id,id);
+ assert.equal((await send(env,'/api/inquiries','POST',{...callbackFixture,preferredCallbackDate:past},'new')).status,400);
+});
+test('malformed and wrong-scope webhooks, invalid filters/settings and unconfigured credentials fail closed',async()=>{
+ const env=fixtureEnv();
+ const malformed=await worker.fetch(new Request('https://qa.example.invalid/api/inquiries',{method:'POST',headers:{Authorization:'Bearer '+env.ADMIN_SECRET},body:'{"fixture-secret-marker":'}),env);
+ assert.equal(malformed.status,400);assert.ok(!(await malformed.text()).includes('fixture-secret-marker'));
+ const huge=await worker.fetch(new Request('https://qa.example.invalid/api/inquiries',{method:'POST',headers:{Authorization:'Bearer '+env.ADMIN_SECRET},body:'x'.repeat(32001)}),env);assert.equal(huge.status,413);
+ for(const input of [envelope(fixture,'call','tool','toString'),envelope(fixture,'manual-qa'),{message:{type:'tool-calls',assistant:{id:assistant},call:{id:'call'},toolCallList:[null]}},{message:{type:'tool-calls',assistant:{id:assistant},call:{id:'call',assistantId:'00000000-0000-4000-8000-000000000001'},toolCallList:envelope(fixture).message.toolCallList}}]){
+  assert.equal((await vapiRequest(env,input)).status,400);
+ }
+ const accepted=await vapiRequest(env,envelope(fixture));assert.equal(JSON.parse((await accepted.json()).results[0].result).status,'SAVED_QA');
+ const replay=await vapiRequest(env,envelope({...fixture,inquiryType:'quote_pricing'}));assert.equal(JSON.parse((await replay.json()).results[0].result).status,'REJECTED');
+ assert.equal(env.sqlite.prepare('SELECT COUNT(*) n FROM inquiries').get().n,1);
+ for(const url of ['/api/inquiries?offset=-2','/api/inquiries?offset=2m','/api/inquiries?status=pending&status=resolved','/api/audit?limit=0','/api/audit?before=nonsense','/api/audit?entityId=anything'])assert.equal((await send(env,url)).status,400,url);
+ assert.equal((await send(env,'/api/notification-settings','PUT',{...settings,ownerEmail:7})).status,400);
+ for(const bad of [{...env,ADMIN_SECRET:'short'},{...env,VAPI_SECRET:env.ADMIN_SECRET}]){
+  assert.equal((await(await send(bad,'/health')).json()).configured,false);
+  assert.equal((await send(bad,'/api/inquiries')).status,503);
+ }
+});
