@@ -8,7 +8,7 @@
   "compatibilityFlags": [],
   "publicSitemapCount": 36,
   "recoveredSha256": "0386b7f4533c5afa5ba2dc4aacd76de97e7e7f1f3209c98d1fcccfd47233c377",
-  "candidateSha256": "5ae56435e2bdf17b5286f3fbb33c52c16651d95fbe2d4fdd745bd3b03b6b81a2",
+  "candidateSha256": "eb6dde5e0da1b845d6af53edf7037128d746312debbbb74825c64a9124a165ed",
   "provenanceComment": "// MICHAEL-WEBSITE-CHAT-V1 gated candidate (2026-12-25 Toronto).",
   "artifact": "website/dist/worker.mjs",
   "brandRollbackVersion": "c9d5a71b",
