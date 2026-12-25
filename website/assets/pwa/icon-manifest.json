@@ -1,0 +1,42 @@
+{
+  "apple-touch-icon-v1.png": {
+    "sha256": "dc00de0eb6d1994e760170618391b816b5231826f24f995b5d9d8beb01c73b5b",
+    "bytes": 8181
+  },
+  "favicon-v1.ico": {
+    "sha256": "139f4548cf83e3e2eb6ac5b044310c2014fcce948be9858ae7b42ff4b65315d6",
+    "bytes": 4500
+  },
+  "icon-1024-v1.png": {
+    "sha256": "3e3cc33b2a1c493d6b765104905499ca8923c63787a9934f18f39c3a9fefe74d",
+    "bytes": 403496
+  },
+  "icon-192-v1.png": {
+    "sha256": "db599ff1adacc3803c9a8524e15010c91d5fac3432a53a979ff759dd0259c65f",
+    "bytes": 7290
+  },
+  "icon-32-v1.png": {
+    "sha256": "b53de2400aed03eb07f338ee19aa8579ad1df7fb9335d6d3d7e9b686e863da23",
+    "bytes": 1468
+  },
+  "icon-512-v1.png": {
+    "sha256": "0fe71806f73934b56da5dc36106625950144c2daa3838fe5c95cae53ab0d5a3a",
+    "bytes": 38202
+  },
+  "maskable-192-v1.png": {
+    "sha256": "55038a9b20c54c3fdf39de4821bd1044ea468c9cc35bd5ebd0968c261c6a414a",
+    "bytes": 6466
+  },
+  "maskable-512-v1.png": {
+    "sha256": "019aa746bf4b85915122b4349916af854d057a7ef500d88694271f513de83e80",
+    "bytes": 33706
+  },
+  "spark-icon-maskable-v1.svg": {
+    "sha256": "09be9932199a5584e177064b5fedbd446107de23c03dcb2d0e925e450fcdbd5b",
+    "bytes": 1099
+  },
+  "spark-icon-v1.svg": {
+    "sha256": "480846054f2281305685a0d8518eb85770a81ca67be3554e2d85dbcd30b5cea6",
+    "bytes": 1025
+  }
+}

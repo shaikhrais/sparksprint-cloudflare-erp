@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Spark Sprint app icon">
+ <defs><linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142343"/><stop offset="1" stop-color="#304b77"/></linearGradient><linearGradient id="letter" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dceeff"/></linearGradient></defs>
+ <path fill="url(#navy)" d="M0 0h512v512H0z"/>
+ <path d="M291 181c-19-25-49-34-79-28-35 7-58 30-58 61 0 39 36 56 78 66 43 10 70 23 70 50 0 31-31 52-69 52-31 0-59-13-79-34" fill="none" stroke="url(#letter)" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="339" cy="166" r="11" fill="#ff665e"/>
+ <g fill="none" stroke-linecap="round" stroke-width="10">
+  <path d="m339 142 0-40m23 41 28-28" stroke="#79db72"/>
+  <path d="m370 166 37 0m-42 22 29 28" stroke="#f5c458"/>
+  <path d="m339 191 0 34m-24-41-24 22" stroke="#55b9eb"/>
+  <path d="m315 166-30 0m31-22-22-26" stroke="#ff665e"/>
+ </g>
+</svg>
