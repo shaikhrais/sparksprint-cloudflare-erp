@@ -26,9 +26,20 @@ if (goldHash !== '4320f0764eb2c5c9551662af0e38bd54e7b288dcca10255a6d62c4d14b880f
 const brandCSS = read('assets/brand/emblem-v1.css');
 const brandPaths = JSON.parse(read('assets/brand/public-paths.json'));
 if (brandPaths.length !== manifest.publicSitemapCount || new Set(brandPaths).size !== brandPaths.length) throw Error('Approved public path set changed');
-const artifact = formerArtifact.replace(entry,'const PUBLIC_WEBSITE = withConsultationPopup(') + '\n' + read('src/canadian-emblem.mjs') + '\nexport default withCanadianEmblem(PUBLIC_WEBSITE, ' + JSON.stringify(gold.toString('base64')) + ', ' + JSON.stringify(brandCSS) + ', ' + JSON.stringify(brandPaths) + ');\n' + manifest.provenanceComment + '\n';
+const baseArtifact = formerArtifact.replace(entry,'const PUBLIC_WEBSITE = withConsultationPopup(') + '\n' + read('src/canadian-emblem.mjs') + '\nexport default withCanadianEmblem(PUBLIC_WEBSITE, ' + JSON.stringify(gold.toString('base64')) + ', ' + JSON.stringify(brandCSS) + ', ' + JSON.stringify(brandPaths) + ');\n' + manifest.baseProvenanceComment + '\n';
+const baseHash = createHash('sha256').update(baseArtifact).digest('hex');
+if(baseHash!==manifest.baseCandidateSha256)throw Error('Reviewed pre-chat website artifact changed');
+const stripExports=source=>source.replace(/^export\s+(?=(?:async\s+)?function\s|const\s)/gm,'');
+const kernel=stripExports(read('src/michael-chat.mjs'));
+const publicKnowledge=stripExports(read('src/michael-public-knowledge.mjs'));
+const wrapper=stripExports(read('src/michael-chat-wrapper.mjs'));
+const finalEntry='export default withCanadianEmblem(';
+if(baseArtifact.split(finalEntry).length!==2)throw Error('Reviewed final wrapper entry changed');
+const artifact=baseArtifact.replace(finalEntry,'const MICHAEL_BASE_WEBSITE = withCanadianEmblem(')
+ + '\nconst MICHAEL_PUBLIC_ENGINE=(()=>{\n'+kernel+'\n'+publicKnowledge+'\nreturn {handleMichaelChat,createCloudflareRateLimiter,publicKnowledge};\n})();\n'
+ + wrapper+'\nexport default withMichaelWebsiteChat(MICHAEL_BASE_WEBSITE,{handle:MICHAEL_PUBLIC_ENGINE.handleMichaelChat,createLimiter:MICHAEL_PUBLIC_ENGINE.createCloudflareRateLimiter,knowledge:MICHAEL_PUBLIC_ENGINE.publicKnowledge,client:'+JSON.stringify(read('src/michael-chat-client.mjs'))+',stylesheet:'+JSON.stringify(read('src/michael-chat.css'))+',publicPaths:'+JSON.stringify(brandPaths)+'});\n'+manifest.provenanceComment+'\n';
 const sha256 = createHash('sha256').update(artifact).digest('hex');
-if (sha256 !== manifest.candidateSha256) throw Error('Release artifact digest differs from manifest. Review changes and update candidateSha256 before release.');
+if (sha256 !== manifest.candidateSha256) throw Error('Release artifact digest differs from manifest. Computed '+sha256+'. Review changes and update candidateSha256 before release.');
 fs.mkdirSync(path.join(here, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(here, 'dist/worker.mjs'), artifact);
 console.log('Built production Worker from ' + Object.keys(JSON.parse(assets)).length + ' base assets and all recovered live wrappers; SHA256 ' + sha256);

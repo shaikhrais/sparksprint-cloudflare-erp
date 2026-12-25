@@ -1,0 +1,85 @@
+"""Actual candidate worker + local Chromium; all browser network requests intercepted."""
+import json,os,subprocess,urllib.request,urllib.error
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+server=Path(__file__).with_name('michael-chat-browser-server.mjs')
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+ def redirect_request(self,*args,**kwargs): return None
+opener=urllib.request.build_opener(NoRedirect())
+proc=subprocess.Popen(['node',str(server)],stdout=subprocess.PIPE,text=True)
+port=int(proc.stdout.readline().strip())
+try:
+ with sync_playwright() as p:
+  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN','/tmp/chromium' if Path('/tmp/chromium').is_file() else '/usr/bin/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+  for width,height in [(1440,900),(390,844)]:
+   context=browser.new_context(viewport={'width':width,'height':height})
+   events=[]; inquiry_posts=[]
+   def route_handler(route):
+    from urllib.parse import urlsplit
+    req=route.request;u=urlsplit(req.url)
+    if u.scheme!='https' or u.netloc!='sparksprint.ca': return route.abort()
+    target=f'http://127.0.0.1:{port}'+u.path+('?' + u.query if u.query else '')
+    if u.path=='/api/michael/chat': events.append(json.loads(req.post_data or '{}'))
+    if u.path.endswith('/api/public/inquiries') and req.method=='POST': inquiry_posts.append(req.post_data);return route.abort()
+    try:
+     r=opener.open(urllib.request.Request(target,method=req.method,data=req.post_data_buffer,headers={k:v for k,v in req.headers.items() if k.lower() in ['content-type','accept','origin']}),timeout=5)
+    except urllib.error.HTTPError as e:r=e
+    body=r.read();heads={k:v for k,v in r.headers.items() if k.lower() not in ['content-length','transfer-encoding','connection','content-encoding']}
+    route.fulfill(status=r.status,body=body,headers=heads)
+   context.route('**/*',route_handler)
+   page=context.new_page();page.goto('https://sparksprint.ca/',wait_until='domcontentloaded')
+   baseline_width=page.evaluate('document.documentElement.scrollWidth')
+   launch=page.get_by_role('button',name='Ask Michael',exact=False);page.locator('#ss-privacy-banner').wait_for(state='attached');launch.click(timeout=8000)
+   assert 'Voice assistant' in page.locator('.ss-michael-mode-unavailable').inner_text()
+   assert page.get_by_text('Not available yet',exact=True).is_visible()
+   page.get_by_role('button',name='Text chat',exact=False).click()
+   assert page.locator('[data-michael-preconnect]').is_visible()
+   assert events==[]
+   page.get_by_role('button',name='Skip · Connect now',exact=False).click()
+   assert page.locator('[data-michael-chat]').is_visible()
+   question=page.get_by_label('Your question');question.fill('What services does Spark Sprint offer?')
+   page.evaluate("""() => { window.fixturePromoObserved=false; let promo=document.querySelector('[data-michael-promo]'); new MutationObserver(()=>{if(!promo.hidden)window.fixturePromoObserved=true}).observe(promo,{attributes:true,attributeFilter:['hidden']}); }""")
+   page.locator('#ss-michael-dialog .ss-michael-compose button[type=submit]').click()
+   page.get_by_text('Answer received.',exact=True).wait_for(timeout=10000)
+   assert len(events)==1 and events[0]=={'message':'What services does Spark Sprint offer?'}
+   assert page.locator('.ss-michael-assistant').count()==2
+   assert page.evaluate('window.fixturePromoObserved') and not page.locator('[data-michael-promo]').is_visible()
+   actual_width=page.evaluate('document.documentElement.scrollWidth')
+   assert actual_width<=max(baseline_width,width)+1, (width,baseline_width,actual_width)
+   assert page.locator('#ss-michael-dialog').evaluate('(el)=>el.scrollWidth <= el.clientWidth+1')
+   box=page.locator('#ss-michael-dialog').bounding_box()
+   assert box and box['x']>=0 and box['x']+box['width']<=width+1 and box['y']>=0 and box['height']<=height
+   assert page.locator('#ss-michael-dialog .ss-michael-compose button').is_visible()
+   page.screenshot(path=f'/tmp/michael-website-candidate/chat-{width}.png')
+   page.get_by_role('button',name='All modes',exact=False).click()
+   page.get_by_role('button',name='Text chat',exact=False).click()
+   assert page.locator('[data-michael-chat]').is_visible()
+   page.get_by_role('button',name='All modes',exact=False).click()
+   page.get_by_role('button',name='Text chat',exact=False).click()
+   page.locator('[data-michael-chat]').wait_for(timeout=5000)
+   assert len(events)==1
+   page.get_by_role('button',name='Clear chat').click()
+   assert page.locator('.ss-michael-message').count()==1
+   page.get_by_role('button',name='Close Michael chat').click()
+   assert launch.is_visible()
+   launch.click();page.get_by_role('button',name='Request a follow-up',exact=False).click()
+   contact=page.locator('[data-michael-contact-form]')
+   contact.get_by_label('First name').fill('QA');contact.get_by_label('Last name').fill('Fixture')
+   contact.get_by_label('Mobile (10 digits)').fill('123')
+   contact.get_by_label('Email').fill('qa@example.invalid')
+   contact.get_by_role('button',name='Review and continue',exact=False).click()
+   assert contact.is_visible() and not contact.get_by_label('Mobile (10 digits)').evaluate('(el)=>el.validity.valid')
+   contact.get_by_label('Mobile (10 digits)').fill('2895550100')
+   contact.get_by_role('button',name='Review and continue',exact=False).click()
+   existing=page.locator('#ss-consultation-dialog')
+   existing.wait_for(timeout=5000)
+   assert existing.locator('input[name=name]').input_value()=='QA Fixture'
+   assert existing.locator('input[name=phone]').input_value()=='2895550100'
+   assert existing.locator('input[name=email]').input_value()=='qa@example.invalid'
+   assert not existing.locator('input[name=permission]').is_checked()
+   assert inquiry_posts==[] and events==[{'message':'What services does Spark Sprint offer?'}]
+   context.close()
+   print(f'PASS {width}×{height} actual homepage, menu, intro skip/timeout, typed answer, promo, clear, close, optional contact prefill/no-send, no additional horizontal overflow')
+  browser.close()
+finally:
+ proc.terminate();proc.wait(timeout=5)
