@@ -8,14 +8,14 @@
   "compatibilityFlags": [],
   "publicSitemapCount": 36,
   "recoveredSha256": "0386b7f4533c5afa5ba2dc4aacd76de97e7e7f1f3209c98d1fcccfd47233c377",
-  "candidateSha256": "21e898fc7daeecd351d6ec73d86ac785c0b37c7ff37e1512c506178fd362060b",
+  "candidateSha256": "368d666740912bf671d803cba8d48286277e4240f065d04b8b6e15577238f772",
   "provenanceComment": "// MICHAEL-WEBSITE-CHAT-V1 gated candidate (2026-12-25 Toronto).",
   "artifact": "website/dist/worker.mjs",
   "brandRollbackVersion": "c9d5a71b",
   "brandActiveVersion": "622b759a",
   "baseCandidateSha256": "50ba296d061386584a29a66bb3aa9f4600907634c8c7891767d2ae7731e42b72",
   "baseProvenanceComment": "// SSM-COMMUNITY-E06-WEB-R2 editorial candidate (2026-12-22 Toronto).",
-  "chatFeatureGate": "MICHAEL_CHAT_ENABLED=true plus MICHAEL_CHAT_RATE_LIMIT binding; disabled by default",
+  "chatFeatureGate": "MICHAEL_CHAT_ENABLED=true plus native MICHAEL_CHAT_RATE_LIMIT or private MICHAEL_CHAT_RATE_LIMIT_SERVICE service binding; disabled by default",
   "publicChatProviderCommit": "38f8a6e32e8a2c52bdc6d29b6ca2f048af2fb0fb",
   "publicChatVoiceSourceCommit": "b06974c18b55a973005d4cd0c3d244e1099cf063"
 }

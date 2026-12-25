@@ -54,3 +54,19 @@ test('actual public approved Pocket TTS bytes are exact-source matched, gated, a
  const unknown=await(await api('Quantum penguin wallpaper zebra unrelated topic')).json();assert.equal(unknown.voice,undefined);
  const home=await(await request('/',allowed)).text();assert.match(home,/media-src 'self' blob:/);assert.match(home,/data-michael-play-intro hidden/);
 });
+
+test('private rate-limit service binding uses actual shared service contract; missing or failed binding fails closed',async()=>{
+ let observed=[];
+ const service={fetch:async req=>{observed.push({url:req.url,method:req.method,body:await req.json()});return new Response(JSON.stringify({allowed:true,retryAfter:60}),{headers:{'content-type':'application/json'}})}};
+ const env={MICHAEL_CHAT_ENABLED:'true',MICHAEL_CHAT_RATE_LIMIT_SERVICE:service};
+ const reply=await api('What services does Spark Sprint offer?',env);assert.equal(reply.status,200);const d=await reply.json();assert.equal(d.voice.audience,'public');
+ assert.equal(observed.length,1);assert.equal(observed[0].url,'https://michael-chat-limit.internal/v1/limit/public');assert.equal(observed[0].method,'POST');
+ assert.deepEqual(Object.keys(observed[0].body),['principalKey']);assert.match(observed[0].body.principalKey,/^[a-f0-9]{64}$/);assert.notEqual(observed[0].body.principalKey,'192.0.2.12');
+ assert.match(await(await request('/',env)).text(),/id="ss-michael-dialog"/);assert.equal((await request(d.voice.path,env)).status,200);
+ for(const response of [new Response('bad',{status:500}),new Response('{"allowed":"yes","retryAfter":60}',{status:200,headers:{'content-type':'application/json'}})]){
+  const r=await api('Hello',{...env,MICHAEL_CHAT_RATE_LIMIT_SERVICE:{fetch:async()=>response.clone()}});assert.equal(r.status,503)
+ }
+ const denied=await api('Hello',{...env,MICHAEL_CHAT_RATE_LIMIT_SERVICE:{fetch:async()=>new Response('{"allowed":false,"retryAfter":60}',{status:200,headers:{'content-type':'application/json'}})}});assert.equal(denied.status,429);
+ const nativeBroken=await api('Hello',{...env,MICHAEL_CHAT_RATE_LIMIT:{limit:async()=>{throw Error('fixture')}}});assert.equal(nativeBroken.status,503);assert.equal(observed.length,1);
+ assert.equal((await api('Hello',{MICHAEL_CHAT_ENABLED:'true',MICHAEL_CHAT_RATE_LIMIT_SERVICE:{}})).status,503);
+});
