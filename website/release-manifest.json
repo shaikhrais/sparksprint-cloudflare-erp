@@ -8,8 +8,8 @@
   "compatibilityFlags": [],
   "publicSitemapCount": 36,
   "recoveredSha256": "0386b7f4533c5afa5ba2dc4aacd76de97e7e7f1f3209c98d1fcccfd47233c377",
-  "candidateSha256": "368d666740912bf671d803cba8d48286277e4240f065d04b8b6e15577238f772",
-  "provenanceComment": "// MICHAEL-WEBSITE-CHAT-V1 gated candidate (2026-12-25 Toronto).",
+  "candidateSha256": "0a581e8d143e88a6085d34c43a25b315797bc0e05157505b35fe2092e919dcca",
+  "provenanceComment": "// SPARKSPRINT-PWA-V1 installable static-only candidate (2026-12-25 Toronto).",
   "artifact": "website/dist/worker.mjs",
   "brandRollbackVersion": "c9d5a71b",
   "brandActiveVersion": "622b759a",
@@ -17,5 +17,9 @@
   "baseProvenanceComment": "// SSM-COMMUNITY-E06-WEB-R2 editorial candidate (2026-12-22 Toronto).",
   "chatFeatureGate": "MICHAEL_CHAT_ENABLED=true plus native MICHAEL_CHAT_RATE_LIMIT or private MICHAEL_CHAT_RATE_LIMIT_SERVICE service binding; disabled by default",
   "publicChatProviderCommit": "38f8a6e32e8a2c52bdc6d29b6ca2f048af2fb0fb",
-  "publicChatVoiceSourceCommit": "b06974c18b55a973005d4cd0c3d244e1099cf063"
+  "publicChatVoiceSourceCommit": "b06974c18b55a973005d4cd0c3d244e1099cf063",
+  "pwaBaseCandidateSha256": "368d666740912bf671d803cba8d48286277e4240f065d04b8b6e15577238f772",
+  "pwaBaseProvenanceComment": "// MICHAEL-WEBSITE-CHAT-V1 gated candidate (2026-12-25 Toronto).",
+  "uploadArtifact": "website/dist/worker.js",
+  "pwaCachePolicy": "Static first-party versioned icon/CSS/offline assets only; all dynamic/private/POST/API/chat/contact non-cached; root network-only with static offline fallback"
 }

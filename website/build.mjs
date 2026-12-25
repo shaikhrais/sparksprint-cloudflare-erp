@@ -54,13 +54,29 @@ const waitReply=waitVoice?{...waitBody,voice:waitVoice}:null;
 const clientSource='const MICHAEL_WAIT_REPLY='+JSON.stringify(waitReply)+';\n'+read('src/michael-chat-client.mjs');
 const finalEntry='export default withCanadianEmblem(';
 if(baseArtifact.split(finalEntry).length!==2)throw Error('Reviewed final wrapper entry changed');
-const artifact=baseArtifact.replace(finalEntry,'const MICHAEL_BASE_WEBSITE = withCanadianEmblem(')
+const michaelArtifact=baseArtifact.replace(finalEntry,'const MICHAEL_BASE_WEBSITE = withCanadianEmblem(')
  + '\nconst MICHAEL_PUBLIC_ENGINE=(()=>{\n'+kernel+'\n'+publicKnowledge+'\nreturn {handleMichaelChat,createCloudflareRateLimiter,createServiceRateLimiter,publicKnowledge};\n})();\n'
- + '\nconst MICHAEL_VOICE_ENGINE=(()=>{\n'+stock+'\nreturn {selectMichaelStockVoice};\n})();\n'+ wrapper+'\nexport default withMichaelWebsiteChat(MICHAEL_BASE_WEBSITE,{handle:MICHAEL_PUBLIC_ENGINE.handleMichaelChat,createLimiter:MICHAEL_PUBLIC_ENGINE.createCloudflareRateLimiter,createServiceLimiter:MICHAEL_PUBLIC_ENGINE.createServiceRateLimiter,knowledge:MICHAEL_PUBLIC_ENGINE.publicKnowledge,client:'+JSON.stringify(clientSource)+',stylesheet:'+JSON.stringify(read('src/michael-chat.css'))+',publicPaths:'+JSON.stringify(brandPaths)+',voiceManifest:'+JSON.stringify(voiceManifest)+',voiceAssets:'+JSON.stringify(publicVoiceAssets)+',stockClient:'+JSON.stringify(stockSource)+',selectVoice:MICHAEL_VOICE_ENGINE.selectMichaelStockVoice});\n'+manifest.provenanceComment+'\n';
+ + '\nconst MICHAEL_VOICE_ENGINE=(()=>{\n'+stock+'\nreturn {selectMichaelStockVoice};\n})();\n'+ wrapper+'\nexport default withMichaelWebsiteChat(MICHAEL_BASE_WEBSITE,{handle:MICHAEL_PUBLIC_ENGINE.handleMichaelChat,createLimiter:MICHAEL_PUBLIC_ENGINE.createCloudflareRateLimiter,createServiceLimiter:MICHAEL_PUBLIC_ENGINE.createServiceRateLimiter,knowledge:MICHAEL_PUBLIC_ENGINE.publicKnowledge,client:'+JSON.stringify(clientSource)+',stylesheet:'+JSON.stringify(read('src/michael-chat.css'))+',publicPaths:'+JSON.stringify(brandPaths)+',voiceManifest:'+JSON.stringify(voiceManifest)+',voiceAssets:'+JSON.stringify(publicVoiceAssets)+',stockClient:'+JSON.stringify(stockSource)+',selectVoice:MICHAEL_VOICE_ENGINE.selectMichaelStockVoice});\n'+manifest.pwaBaseProvenanceComment+'\n';
+const prePwaDigest=createHash('sha256').update(michaelArtifact).digest('hex');
+if(prePwaDigest!==manifest.pwaBaseCandidateSha256)throw Error('Verified Michael website candidate changed before PWA wrapping');
+const iconManifest=JSON.parse(read('assets/pwa/icon-manifest.json'));
+const iconFiles={'icon-32-v1.png':'image/png','apple-touch-icon-v1.png':'image/png','icon-192-v1.png':'image/png','icon-512-v1.png':'image/png','maskable-192-v1.png':'image/png','maskable-512-v1.png':'image/png','favicon-v1.ico':'image/x-icon','spark-icon-v1.svg':'image/svg+xml'};
+const pwaAssets=Object.create(null);
+for(const [name,e] of Object.entries(iconManifest)){
+ const bytes=fs.readFileSync(path.join(here,'assets/pwa',name));
+ if(bytes.length!==e.bytes||createHash('sha256').update(bytes).digest('hex')!==e.sha256)throw Error('PWA icon asset digest differs: '+name);
+ if(Object.hasOwn(iconFiles,name))pwaAssets['/pwa/'+name]={body:bytes.toString('base64'),bytes:bytes.length,type:iconFiles[name]};
+}
+if(Object.keys(pwaAssets).length!==Object.keys(iconFiles).length)throw Error('PWA icon asset missing');
+const pwaEntry='export default withMichaelWebsiteChat(';
+if(michaelArtifact.split(pwaEntry).length!==2)throw Error('Reviewed Michael wrapper entry changed');
+const artifact=michaelArtifact.replace(pwaEntry,'const PWA_BASE_WEBSITE=withMichaelWebsiteChat(')
+ + '\n'+read('src/pwa-wrapper.mjs')+'\nexport default withSparkSprintPwa(PWA_BASE_WEBSITE,{publicPaths:'+JSON.stringify(brandPaths)+',assets:'+JSON.stringify(pwaAssets)+',serviceWorker:'+JSON.stringify(read('src/pwa-service-worker.js'))+',manifest:'+JSON.stringify(read('assets/pwa/manifest.webmanifest'))+',client:'+JSON.stringify(read('src/pwa-install.mjs'))+',stylesheet:'+JSON.stringify(read('src/pwa-install.css'))+',offline:'+JSON.stringify(read('assets/pwa/offline-v1.html'))+'});\n'+manifest.provenanceComment+'\n';
 if(gzipSync(artifact).length>3*1024*1024)throw Error('Candidate exceeds reviewed 3 MiB compressed build budget');
 const sha256 = createHash('sha256').update(artifact).digest('hex');
 if (sha256 !== manifest.candidateSha256) throw Error('Release artifact digest differs from manifest. Computed '+sha256+'. Review changes and update candidateSha256 before release.');
 fs.mkdirSync(path.join(here, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(here, 'dist/worker.mjs'), artifact);
+fs.writeFileSync(path.join(here, 'dist/worker.js'), artifact);
 console.log('Built production Worker from ' + Object.keys(JSON.parse(assets)).length + ' base assets and all recovered live wrappers; SHA256 ' + sha256);
 

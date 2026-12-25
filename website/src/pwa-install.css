@@ -1,0 +1,24 @@
+/* Inline footer install affordance; no overlap with floating chat or privacy controls. */
+.ss-pwa-install{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:12px 17px;margin:16px auto 8px;padding:13px 16px;border:1px solid #c5d0e2;border-radius:14px;background:#f2f6fd;color:#1b2e53;font:inherit;max-width:750px;text-align:left}
+.ss-pwa-install img{width:44px;height:44px;flex:none;border-radius:11px}
+.ss-pwa-install h2{font-size:1rem;line-height:1.2;margin:0 0 3px;color:#1b2e53}
+.ss-pwa-install p{font-size:.78rem;line-height:1.35;margin:0;color:#334968}
+.ss-pwa-install .ss-pwa-main{flex:1;min-width:160px}
+.ss-pwa-install button,.ss-pwa-install summary{font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+.ss-pwa-install button{min-height:41px;border:0;border-radius:9px;padding:9px 13px;background:#21365e;color:white}
+.ss-pwa-install details{width:100%;font-size:.78rem;line-height:1.45}
+.ss-pwa-install details p{margin:5px 0}
+.ss-pwa-install [hidden]{display:none!important}
+.ss-pwa-install [data-pwa-status]{width:100%;color:#405573}.ss-pwa-install [data-pwa-status]:empty{display:none}
+.ss-pwa-install :focus-visible{outline:3px solid #ba963f;outline-offset:2px}
+.ss-pwa-offline{display:grid;place-items:center;min-height:100vh;margin:0;background:#142343;color:white;font:16px/1.5 system-ui,sans-serif;padding:22px;box-sizing:border-box}
+.ss-pwa-offline main{max-width:420px;width:100%;border:1px solid #53678a;background:#1d2e50;border-radius:22px;padding:22px;box-sizing:border-box;text-align:center}
+.ss-pwa-offline img{width:96px;height:96px;border-radius:22px}
+.ss-pwa-offline h1{margin:12px 0 8px;font-size:1.6rem}
+.ss-pwa-offline p{color:#e1eaff}
+.ss-pwa-offline a{display:inline-block;border-radius:10px;background:#f2d786;color:#152747;padding:11px 18px;font-weight:800;text-decoration:none}
+@media(max-width:480px){.ss-pwa-install{margin:14px 8px;padding:12px}.ss-pwa-install button{width:100%}}
+
+/* Keep an inline install action reachable above existing fixed privacy/notice overlays. */
+.ss-pwa-install{scroll-margin-block:18vh}
+@media(max-width:640px){body:has(#ss-privacy-banner:not([hidden])) .ss-pwa-install{margin-bottom:min(36vh,260px)}}
