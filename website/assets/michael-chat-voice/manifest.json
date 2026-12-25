@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "provider": "pocket-tts",
+  "voice": "michael",
+  "audience": "public",
+  "entries": {
+    "public-intro": {
+      "answerSha256": "b82c4458facda60d4c15990944f49f542da6b7e025301b684c8c5c145289469b",
+      "audioSha256": "113138917a180c0c4f75caf3b2203875285976998b39fc01917aa790ee47742c",
+      "bytes": 174572
+    },
+    "public-services": {
+      "answerSha256": "f6803c4efd15a2f9dda8d18b0857d5c248e4459b75cde3a602baf1853519d591",
+      "audioSha256": "169467267f4aed85f831e12181183b8b6be4a3a3afcd56863647dfa785e2339e",
+      "bytes": 242540
+    },
+    "public-website": {
+      "answerSha256": "88fde4f0ca2131371561572f3006cb168c24c4c7eaaaec76d712b27d312f2295",
+      "audioSha256": "35289716f1ca4f46863f279fe5924af926d30366a824081b94667c1fedb01f5a",
+      "bytes": 239660
+    },
+    "public-quote": {
+      "answerSha256": "bc531f31ed7a4118c760b40b810a86204fe9e0120f4148f49d1d2123c6061490",
+      "audioSha256": "ab8787009239bc802faf9e760d384e2d5712c38f5e4105e21116675665e5a226",
+      "bytes": 230156
+    },
+    "public-consultation": {
+      "answerSha256": "c0d5d88b0d3fc83a21d94c6132d1d79c007a7b9fb1e94570550fb6b4a7e736ef",
+      "audioSha256": "e65bee08fa3d090bc0df2680e12a92e26b96e81d0332353028887a3fe9ef00ac",
+      "bytes": 258956
+    },
+    "public-wait-slogan": {
+      "answerSha256": "3240a2bc5142981badddf7b92378e730c2c547528e0dca8dac335a8a00a3b76d",
+      "audioSha256": "39d9d2c7850377099611338d8929cf8f6d576a1ebab76dbb965942c764d40537",
+      "bytes": 85292
+    }
+  }
+}
