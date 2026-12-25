@@ -1,0 +1,59 @@
+"""Actual Worker QA staff UI, Chromium with two viewport sizes, no external requests."""
+import os, subprocess
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+for width,height in [(1440,900),(390,844)]:
+    proc=subprocess.Popen(['node',str(Path(__file__).with_name('server.mjs'))],stdout=subprocess.PIPE,text=True)
+    origin='http://127.0.0.1:'+proc.stdout.readline().strip()
+    try:
+        with sync_playwright() as p:
+            executable=os.environ.get('CHROMIUM_BIN')
+            options={'headless':True,'args':['--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1','--no-proxy-server']}
+            if executable:options['executable_path']=executable
+            browser=p.chromium.launch(**options)
+            ctx=browser.new_context(viewport={'width':width,'height':height},service_workers='block')
+            external=[];errors=[]
+            def route_request(route):
+                if route.request.url.startswith(origin+'/'):route.continue_()
+                else:external.append(route.request.url);route.abort()
+            ctx.route('**/*',route_request)
+            page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+            page.goto(origin+'/',wait_until='domcontentloaded')
+            expect(page.locator('#login')).to_be_visible()
+            assert page.locator('#app').is_hidden()
+            page.locator('#token').fill('a'*40);page.locator('#unlock').click()
+            expect(page.locator('#auditStatus')).to_have_text('No events logged')
+            page.locator('#formFields-inquiryType').select_option('new_service')
+            page.locator('#formFields-callbackPermission').select_option('yes')
+            page.locator('#formFields-numberConfirmed').select_option('yes')
+            page.locator('#consent').check()
+            page.get_by_role('button',name='Save test inquiry').click()
+            expect(page.locator('#auditRows')).to_contain_text('created')
+            expect(page.locator('#rows')).to_contain_text('QA Test Caller')
+            expect(page.locator('#followupRows')).to_contain_text('QA Test Caller')
+            page.locator('#followupRows').get_by_role('button',name='Follow up').click()
+            expect(page.locator('#detailAudit')).to_contain_text('created')
+            expect(page.locator('#details')).to_contain_text('QA Test Caller')
+            page.locator('#status').select_option('in_progress');page.locator('#saveStatus').click()
+            expect(page.locator('#auditRows')).to_contain_text('status_changed')
+            page.locator('#rows').get_by_role('button',name='View').click()
+            expect(page.locator('#detailAudit')).to_contain_text('status changed')
+            page.locator('#followupOutcome').select_option('resolved');page.locator('#logFollowup').click()
+            expect(page.locator('#auditRows')).to_contain_text('followup_recorded')
+            expect(page.locator('#rows')).to_contain_text('resolved')
+            page.locator('#ownerEmail').fill('fixture@example.invalid')
+            page.locator('#emailRequested').check();page.get_by_role('button',name='Save notification settings').click()
+            expect(page.locator('#auditRows')).to_contain_text('settings_changed')
+            assert 'fixture@example.invalid' not in page.locator('#auditRows').inner_text()
+            page.locator('#apiContract').click();expect(page.locator('#apiContractJson')).to_contain_text('"/api/audit"')
+            page.locator('#lock').click();expect(page.locator('#login')).to_be_visible()
+            for sel in ['#rows','#auditRows','#detailAudit','#details','#apiContractJson']:
+                expect(page.locator(sel)).to_have_text('')
+            assert page.evaluate("async()=> (await fetch('/api/audit')).status")==401
+            assert page.evaluate("()=>localStorage.length===0 && sessionStorage.length===0")
+            assert not external,external
+            assert not errors,errors
+            print(f'PASS {width}x{height}: actual browser staff sign-in, inquiry+callback queue, full detail, status+follow-up+settings audit, OpenAPI, sign-out and no persistent token/record storage',flush=True)
+            browser.close()
+    finally:
+        proc.terminate();proc.wait(timeout=5)

@@ -1,3 +1,4 @@
+import {RequestError} from './errors.mjs';
 export const outcomes=['attempted','no_answer','reached','resolved'];
 const open="test=1 AND status IN ('pending','in_progress')";
 export const torontoToday=(now=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
@@ -14,16 +15,16 @@ export async function history(db,id){
  return (await db.prepare('SELECT id,outcome,created_at FROM inquiry_followups WHERE inquiry_id=? ORDER BY created_at DESC LIMIT 100').bind(id).all()).results;
 }
 export async function logFollowup(db,id,b,requestId){
- if(typeof requestId!=='string'||!requestId||requestId.length>128||!b||Object.keys(b).some(k=>k!=='outcome')||!outcomes.includes(b.outcome))throw Error('Invalid follow-up action');
- const record=await db.prepare('SELECT id,status,callbackPermission,numberConfirmed FROM inquiries WHERE id=? AND test=1').bind(id).first();
+ if(typeof requestId!=='string'||!requestId.trim()||requestId.length>128||!b||Object.keys(b).some(k=>k!=='outcome')||!outcomes.includes(b.outcome))throw new RequestError('Invalid follow-up action');
+ const record=await db.prepare('SELECT id,status,callbackPermission,numberConfirmed,preferredCallbackNumber FROM inquiries WHERE id=? AND test=1').bind(id).first();
  if(!record)return null;
  const previous=await db.prepare('SELECT id,outcome,created_at FROM inquiry_followups WHERE inquiry_id=? AND request_id=?').bind(id,requestId).first();
- if(previous){if(previous.outcome!==b.outcome)throw Error('Idempotency key already used for a different outcome');return previous;}
- if(!['pending','in_progress'].includes(record.status)||!record.callbackPermission||!record.numberConfirmed)throw Error('Open inquiry and confirmed callback permission required');
+ if(previous){if(previous.outcome!==b.outcome)throw new RequestError('Idempotency key already used for a different outcome');return previous;}
+ if(!['pending','in_progress'].includes(record.status)||!record.callbackPermission||!record.numberConfirmed||!record.preferredCallbackNumber)throw new RequestError('Open inquiry and confirmed callback permission required');
  const row={id:crypto.randomUUID(),outcome:b.outcome,created_at:new Date().toISOString()};
- await db.prepare("INSERT INTO inquiry_followups(id,inquiry_id,request_id,outcome,created_at) SELECT ?,id,?,?,? FROM inquiries WHERE id=? AND test=1 AND status IN ('pending','in_progress') AND callbackPermission=1 AND numberConfirmed=1 ON CONFLICT(inquiry_id,request_id) DO NOTHING").bind(row.id,requestId,row.outcome,row.created_at,id).run();
+ await db.prepare("INSERT INTO inquiry_followups(id,inquiry_id,request_id,outcome,created_at) SELECT ?,id,?,?,? FROM inquiries WHERE id=? AND test=1 AND status IN ('pending','in_progress') AND callbackPermission=1 AND numberConfirmed=1 AND preferredCallbackNumber IS NOT NULL AND preferredCallbackNumber<>'' ON CONFLICT(inquiry_id,request_id) DO NOTHING").bind(row.id,requestId,row.outcome,row.created_at,id).run();
  const saved=await db.prepare('SELECT id,outcome,created_at FROM inquiry_followups WHERE inquiry_id=? AND request_id=?').bind(id,requestId).first();
- if(!saved)throw Error('Inquiry no longer eligible for a follow-up');
- if(saved.outcome!==b.outcome)throw Error('Idempotency key already used for a different outcome');
+ if(!saved)throw new RequestError('Inquiry no longer eligible for a follow-up');
+ if(saved.outcome!==b.outcome)throw new RequestError('Idempotency key already used for a different outcome');
  return saved;
 }
