@@ -10,7 +10,8 @@ export function makeIntakeHandler({origin,persist,authorize}){
   if(typeof persist!=='function'||typeof authorize!=='function'||typeof origin!=='string')return json({error:'Intake unavailable'},503);
   if(req.headers.get('Origin')!==origin)return json({error:'Invalid request origin'},403);
   if(!req.headers.get('Content-Type')?.toLowerCase().startsWith('application/json'))return json({error:'Invalid content type'},415);
-  const requestId=req.headers.get('Idempotency-Key');if(!uuid.test(requestId||''))return json({error:'Invalid request identity'},400);
+  const rawRequestId=req.headers.get('Idempotency-Key');if(!uuid.test(rawRequestId||''))return json({error:'Invalid request identity'},400);
+  const requestId=rawRequestId.toLowerCase();
   try{if(!await authorize(req))return json({error:'Request not accepted'},429)}catch{return json({error:'Intake unavailable'},503)}
   let b;try{
    const reader=req.body?.getReader();if(!reader)return json({error:'Missing body'},400);const decoder=new TextDecoder();let raw='',length=0;
