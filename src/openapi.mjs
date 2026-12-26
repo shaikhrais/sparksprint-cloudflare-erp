@@ -30,8 +30,8 @@ const schemas={
  Followup:obj({id:string,outcome:en(outcomes),created_at:string}),
  FollowupHistory:obj({rows:list(ref('Followup')),outcomes:list(en(outcomes))}),
  FollowupResult:obj({row:ref('Followup')}),
- NotificationInput:obj({ownerEmail:string,ownerWhatsapp:string,emailRequested:bool,ownerWhatsappRequested:bool,clientWhatsappRequested:bool}),
- Notification:obj({ownerEmail:string,ownerWhatsapp:string,emailRequested:bool,ownerWhatsappRequested:bool,clientWhatsappRequested:bool,updatedAt:nullableString,deliveryEnabled:{const:false}}),
+ NotificationInput:obj({ownerEmail:string,ownerWhatsapp:string,emailRequested:bool,ownerWhatsappRequested:bool,clientWhatsappRequested:bool,expectedRevision:{type:'integer',minimum:0,maximum:Number.MAX_SAFE_INTEGER}}),
+ Notification:obj({ownerEmail:string,ownerWhatsapp:string,emailRequested:bool,ownerWhatsappRequested:bool,clientWhatsappRequested:bool,updatedAt:nullableString,deliveryEnabled:{const:false},revision:{type:'integer',minimum:0}}),
  Dashboard:obj({today:string,summary:obj(Object.fromEntries(['total','newInquiries','inProgress','completed','overdue','dueToday','last7Days'].map(k=>[k,integer]))),rows:list(obj({id:string,callerName:nullableString,preferredCallbackNumber:nullableString,preferredCallbackDate:nullableString,preferredCallbackTime:nullableString,callbackTimezone:nullableString,inquiryType:en(types),department:en(dept),urgency:nullableString,status:en(statuses),receivedAtUtc:string})),limit:{const:100},liveIntake:{const:false}}),
  Report:obj({total:integer,callbacks:integer,breakdowns:obj(Object.fromEntries(['inquiryType','customerType','department','status','callerCity','offerInterest','meetingPreference','urgency','preferredCallbackDate'].map(k=>[k,list(obj({label:string,count:integer}))])))}),
  FieldSchema:obj({schemaVersion:{const:schemaVersion},fields:{type:'object'},groups:{type:'object'},statuses:list(en(statuses))}),
@@ -56,7 +56,7 @@ const inputErrors=[400,401,413,503,500];
 const htmlOp=id=>op(id,'html',{security:null,errors:[]});
 export function openapi(){
  return {
-  openapi:'3.1.0',info:{title:'Spark Sprint synthetic QA inquiry API',version:'4.3.0',description:'Standalone QA integration only. No live intake, outbound communication or production ERP replacement. AdminBearer and VapiSecret must be separate configured credentials; actors identify authenticated scope, not an individual staff identity.'},servers:[{url:'/'}],
+  openapi:'3.1.0',info:{title:'Spark Sprint synthetic QA inquiry API',version:'4.4.0',description:'Standalone QA integration only. No live intake, outbound communication or production ERP replacement. AdminBearer and VapiSecret must be separate configured credentials; actors identify authenticated scope, not an individual staff identity.'},servers:[{url:'/'}],
   paths:{
    '/':{get:htmlOp('getQaHome')},
    '/inquiries':{get:htmlOp('getQaInquiries')},
@@ -78,7 +78,7 @@ export function openapi(){
    },
    '/api/notification-settings':{
     get:op('getNotificationSettings','Notification'),
-    put:op('saveNotificationSettings','Notification',{body:'NotificationInput',errors:inputErrors,description:'Destination and preference fields only; deliveryEnabled remains false.'})
+    put:op('saveNotificationSettings','Notification',{body:'NotificationInput',errors:[...inputErrors,409],description:'Destination and preference fields plus expectedRevision from GET. Atomic stale preference request returns 409; reload and explicitly review. Initial revision is 0. Identical current values preserve audit and updatedAt. DeliveryEnabled remains false.'})
    },
    '/api/dashboard':{get:op('getDashboard','Dashboard')},
    '/api/reports':{get:op('getReports','Report')},
