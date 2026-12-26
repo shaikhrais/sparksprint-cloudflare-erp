@@ -22,9 +22,9 @@ const schemas={
  InquiryInput:obj(inputProps,['consent','inquiryType']),
  Inquiry:obj({id:string,schemaVersion:{const:schemaVersion},source:en(['inbound_phone','manual_qa']),callId:string,requestId:string,receivedAtUtc:string,department:en(dept),status:en(statuses),test:{const:1},marketingConsent:{const:0},...recordProps}),
  InquiryResult:obj({status:{const:'SAVED_QA'},row:ref('Inquiry')}),
- InquiryDetail:obj({row:ref('Inquiry')}),
+ InquiryDetail:obj({row:ref('Inquiry'),revision:{type:'integer',minimum:1,description:'Latest durable inquiry audit sequence at the same read snapshot.'}}),
  InquiryList:obj({rows:list(ref('Inquiry')),total:integer,offset:integer,limit:{const:100}}),
- StatusInput:obj({status:en(statuses)}),
+ StatusInput:obj({status:en(statuses),expectedRevision:{type:'integer',minimum:1,maximum:Number.MAX_SAFE_INTEGER}}),
  StatusResult:obj({updated:{enum:[0,1]}}),
  FollowupInput:obj({outcome:en(outcomes)}),
  Followup:obj({id:string,outcome:en(outcomes),created_at:string}),
@@ -43,7 +43,7 @@ const schemas={
 };
 const success=(schema,description='Success')=>({description,content:{'application/json':{schema:typeof schema==='string'?ref(schema):schema}}});
 const html={description:'QA staff shell; no record data or token embedded',content:{'text/html':{schema:string}}};
-const fail={400:'Invalid request',401:'Unauthorized',404:'Not found',409:'Conflicting idempotency key',413:'Payload exceeds 32 KB UTF-8',503:'QA service not configured',500:'Unexpected QA storage error'};
+const fail={400:'Invalid request',401:'Unauthorized',404:'Not found',409:'Conflicting idempotency key or stale inquiry revision',413:'Payload exceeds 32 KB UTF-8',503:'QA service not configured',500:'Unexpected QA storage error'};
 const op=(operationId,schema,{code=200,security='AdminBearer',body,errors=[401,503,500],parameters,description}={})=>{
  const responses={[code]:schema==='html'?html:success(schema)};
  for(const status of errors)responses[status]=success('Error',fail[status]);
@@ -56,7 +56,7 @@ const inputErrors=[400,401,413,503,500];
 const htmlOp=id=>op(id,'html',{security:null,errors:[]});
 export function openapi(){
  return {
-  openapi:'3.1.0',info:{title:'Spark Sprint synthetic QA inquiry API',version:'4.1.0',description:'Standalone QA integration only. No live intake, outbound communication or production ERP replacement. AdminBearer and VapiSecret must be separate configured credentials; actors identify authenticated scope, not an individual staff identity.'},servers:[{url:'/'}],
+  openapi:'3.1.0',info:{title:'Spark Sprint synthetic QA inquiry API',version:'4.2.0',description:'Standalone QA integration only. No live intake, outbound communication or production ERP replacement. AdminBearer and VapiSecret must be separate configured credentials; actors identify authenticated scope, not an individual staff identity.'},servers:[{url:'/'}],
   paths:{
    '/':{get:htmlOp('getQaHome')},
    '/inquiries':{get:htmlOp('getQaInquiries')},
@@ -70,7 +70,7 @@ export function openapi(){
    },
    '/api/inquiries/{id}':{
     get:op('getInquiry','InquiryDetail',{parameters:[pathId],errors:[401,404,503,500]}),
-    patch:op('updateInquiryStatus','StatusResult',{parameters:[pathId],body:'StatusInput',errors:[...inputErrors,404],description:'Any declared status may be set by QA admin. No-op reports updated:0, unknown ID returns 404. Changed status emits atomic audit event.'})
+    patch:op('updateInquiryStatus','StatusResult',{parameters:[pathId],body:'StatusInput',errors:[...inputErrors,404,409],description:'Send expectedRevision from detail GET; stale mutation returns 409 and must be reviewed again. Any declared status may be set by QA admin. No-op reports updated:0, unknown ID returns 404. Changed status emits atomic audit event.'})
    },
    '/api/inquiries/{id}/followups':{
     get:op('getFollowupHistory','FollowupHistory',{parameters:[pathId],errors:[401,404,503,500]}),

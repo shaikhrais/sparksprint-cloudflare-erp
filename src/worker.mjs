@@ -113,15 +113,25 @@ export default {async fetch(req,env){
     }
     const inquiryMatch=path.match(/^\/api\/inquiries\/([^/]+)$/);
     if(inquiryMatch&&req.method==='GET'){
-      const row=await env.DB.prepare('SELECT '+select+' FROM inquiries WHERE id=? AND test=1').bind(inquiryMatch[1]).first();
-      return row?json({row}):json({error:'Inquiry not found'},404);
+      const data=await env.DB.prepare('SELECT '+select+", (SELECT MAX(seq) FROM inquiry_audit WHERE entity_type='inquiry' AND entity_id=inquiries.id) AS revision FROM inquiries WHERE id=? AND test=1").bind(inquiryMatch[1]).first();
+      if(!data)return json({error:'Inquiry not found'},404);
+      const {revision,...row}=data;
+      if(!Number.isSafeInteger(revision)||revision<1)throw Error('Missing inquiry audit revision');
+      return json({row,revision});
     }
     if(inquiryMatch&&req.method==='PATCH'){
       const id=inquiryMatch[1],b=await body(req);
-      if(Object.keys(b).length!==1||!statuses.includes(b.status))throw new RequestError('Invalid status');
-      const changed=await env.DB.prepare('UPDATE inquiries SET status=? WHERE id=? AND test=1 AND status<>?').bind(b.status,id,b.status).run();
-      const row=await env.DB.prepare('SELECT id FROM inquiries WHERE id=? AND test=1').bind(id).first();
-      return row?json({updated:changed.meta?.changes??0}):json({error:'Inquiry not found'},404);
+      if(Object.keys(b).length!==2||!statuses.includes(b.status)||!Number.isSafeInteger(b.expectedRevision)||b.expectedRevision<1)throw new RequestError('Status and current inquiry revision required');
+      // The revision covers status and follow-up audit activity. Compare the durable
+      // value again inside the UPDATE to close the read/write race and ABA window.
+      const before=await env.DB.prepare("SELECT status,(SELECT MAX(seq) FROM inquiry_audit WHERE entity_type='inquiry' AND entity_id=inquiries.id) AS revision FROM inquiries WHERE id=? AND test=1").bind(id).first();
+      if(!before)return json({error:'Inquiry not found'},404);
+      if(!Number.isSafeInteger(before.revision)||before.revision<1)throw Error('Missing inquiry audit revision');
+      if(before.revision!==b.expectedRevision)throw new RequestError('Inquiry changed since review. Close and reopen the detail before saving.',409);
+      if(before.status===b.status)return json({updated:0});
+      const changed=await env.DB.prepare("UPDATE inquiries SET status=? WHERE id=? AND test=1 AND status<>? AND (SELECT MAX(seq) FROM inquiry_audit WHERE entity_type='inquiry' AND entity_id=inquiries.id)=?").bind(b.status,id,b.status,b.expectedRevision).run();
+      if(changed.meta?.changes!==1)throw new RequestError('Inquiry changed since review. Close and reopen the detail before saving.',409);
+      return json({updated:1});
     }
     return json({error:'Not found'},404);
   }catch(e){return e instanceof RequestError?json({error:'Request could not be completed',detail:e.message},e.status):json({error:'QA service could not complete the request'},500)}
