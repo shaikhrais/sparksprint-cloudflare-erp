@@ -5,7 +5,7 @@ import {dashboard,history,logFollowup,outcomes} from './followups.mjs';
 import {RequestError} from './errors.mjs';
 import {readAudit} from './audit.mjs';
 import {openapi} from './openapi.mjs';
-const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'};
+const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','X-Robots-Tag':'noindex, nofollow'};
 const json=(x,status=200)=>Response.json(x,{status,headers});
 const columns=['id','schemaVersion','source','callId','requestId','receivedAtUtc','department','status','test','marketingConsent',...Object.keys(fields)];
 const select=columns.map(x=>'"'+x+'"').join(',');
@@ -54,7 +54,7 @@ async function list(db,url){
   const rawOffset=url.searchParams.get('offset')??'0',offset=Number(rawOffset);
   if(!/^\d+$/.test(rawOffset)||!Number.isSafeInteger(offset)||offset>100000)throw new RequestError('Invalid inquiry offset');
   const count=await db.prepare('SELECT COUNT(*) as total FROM inquiries WHERE '+clauses.join(' AND ')).bind(...v).first();
-  const {results}=await db.prepare('SELECT '+select+' FROM inquiries WHERE '+clauses.join(' AND ')+' ORDER BY receivedAtUtc DESC LIMIT 100 OFFSET ?').bind(...v,offset).all();
+  const {results}=await db.prepare('SELECT '+select+' FROM inquiries WHERE '+clauses.join(' AND ')+' ORDER BY receivedAtUtc DESC,id DESC LIMIT 100 OFFSET ?').bind(...v,offset).all();
   return {rows:results,total:count.total,offset,limit:100};
 }
 async function reports(db){
