@@ -96,11 +96,12 @@ test('all 17 OpenAPI operations execute on actual Worker and compose end-to-end 
  assert.equal(one.row.id,repeat.row.id);
  assert.equal((await check('/api/dashboard','/api/dashboard')).summary.completed,2);
  assert.equal((await check('/api/reports','/api/reports')).total,2);
- await check('/api/notification-settings','/api/notification-settings');
- assert.equal((await check('/api/notification-settings','/api/notification-settings','PUT',settings)).deliveryEnabled,false);
- await check('/api/notification-settings','/api/notification-settings','PUT',settings);
- const changed={...settings,ownerEmail:'changed@example.invalid'};
+ const emptyPrefs=await check('/api/notification-settings','/api/notification-settings');assert.equal(emptyPrefs.revision,0);
+ const savedPrefs=await check('/api/notification-settings','/api/notification-settings','PUT',{...settings,expectedRevision:emptyPrefs.revision});assert.equal(savedPrefs.deliveryEnabled,false);
+ const unchanged=await check('/api/notification-settings','/api/notification-settings','PUT',{...settings,expectedRevision:savedPrefs.revision});assert.equal(unchanged.revision,savedPrefs.revision);assert.equal(unchanged.updatedAt,savedPrefs.updatedAt);
+ const changed={...settings,ownerEmail:'changed@example.invalid',expectedRevision:savedPrefs.revision};
  await check('/api/notification-settings','/api/notification-settings','PUT',changed);
+ await check('/api/notification-settings','/api/notification-settings','PUT',{...settings,expectedRevision:savedPrefs.revision},undefined,409);
  const audit=await check('/api/audit','/api/audit');
  assert.equal(audit.rows.filter(x=>x.action==='created').length,2);
  assert.equal(audit.rows.filter(x=>x.action==='status_changed').length,2);
@@ -171,7 +172,7 @@ test('malformed and wrong-scope webhooks, invalid filters/settings and unconfigu
  const replay=await vapiRequest(env,envelope({...fixture,inquiryType:'quote_pricing'}));assert.equal(JSON.parse((await replay.json()).results[0].result).status,'REJECTED');
  assert.equal(env.sqlite.prepare('SELECT COUNT(*) n FROM inquiries').get().n,1);
  for(const url of ['/api/inquiries?offset=-2','/api/inquiries?offset=2m','/api/inquiries?status=pending&status=resolved','/api/audit?limit=0','/api/audit?before=nonsense','/api/audit?entityId=anything'])assert.equal((await send(env,url)).status,400,url);
- assert.equal((await send(env,'/api/notification-settings','PUT',{...settings,ownerEmail:7})).status,400);
+ assert.equal((await send(env,'/api/notification-settings','PUT',{...settings,ownerEmail:7,expectedRevision:0})).status,400);
  for(const bad of [{...env,ADMIN_SECRET:'short'},{...env,VAPI_SECRET:env.ADMIN_SECRET}]){
   assert.equal((await(await send(bad,'/health')).json()).configured,false);
   assert.equal((await send(bad,'/api/inquiries')).status,503);
@@ -273,4 +274,35 @@ test('follow-up insert rechecks audit revision after a competing write during re
  assert.equal((await send(env,path+'/followups','POST',{outcome:'attempted',expectedRevision:detail.revision},'stale-after-read')).status,409);
  assert.equal(intervened,true);assert.equal(env.sqlite.prepare('SELECT COUNT(*) n FROM inquiry_followups').get().n,0);
  assert.equal(env.sqlite.prepare("SELECT COUNT(*) n FROM inquiry_audit WHERE action='followup_recorded'").get().n,0);
+});
+
+test('notification preference CAS rejects stale tabs and concurrent creation, keeps delivery and no-op audit stable',async()=>{
+ const env=fixtureEnv(),path='/api/notification-settings';
+ const read=async()=>await(await send(env,path)).json();
+ const a=await read(),b=await read();assert.equal(a.revision,0);assert.equal(b.revision,0);
+ assert.equal(a.deliveryEnabled,false);assert.equal(a.updatedAt,null);
+ assert.equal((await send(env,path,'PUT',settings)).status,400);
+ const inputs=[{...settings,expectedRevision:a.revision},{...settings,ownerEmail:'second@example.invalid',expectedRevision:b.revision}];
+ const creations=await Promise.all(inputs.map(input=>send(env,path,'PUT',input)));
+ assert.deepEqual(creations.map(r=>r.status).sort(),[200,409]);
+ const winner=await read(),revision=winner.revision;assert.ok(revision>0);assert.equal(winner.deliveryEnabled,false);
+ assert.equal(env.sqlite.prepare("SELECT COUNT(*) n FROM inquiry_audit WHERE action='settings_changed'").get().n,1);
+ const {updatedAt}=winner;const current={...settings,ownerEmail:winner.ownerEmail,expectedRevision:revision};
+ const noOp=await send(env,path,'PUT',current);assert.equal(noOp.status,200);const same=await noOp.json();assert.equal(same.updatedAt,updatedAt);assert.equal(same.revision,revision);
+ const next=await send(env,path,'PUT',{...current,emailRequested:false,ownerEmail:'third@example.invalid'});assert.equal(next.status,200);
+ const stale=await send(env,path,'PUT',{...current,clientWhatsappRequested:true});assert.equal(stale.status,409);
+ const after=await read();assert.equal(after.ownerEmail,'third@example.invalid');assert.equal(after.emailRequested,false);assert.equal(after.clientWhatsappRequested,false);assert.equal(after.deliveryEnabled,false);assert.ok(after.revision>revision);
+ assert.equal(env.sqlite.prepare("SELECT COUNT(*) n FROM inquiry_audit WHERE action='settings_changed'").get().n,2);
+ // A current explicit fresh review is allowed; no provider action can be enabled.
+ assert.equal((await send(env,path,'PUT',{...current,expectedRevision:after.revision,deliveryEnabled:true})).status,400);
+ const fresh=await send(env,path,'PUT',{...settings,ownerEmail:after.ownerEmail,emailRequested:after.emailRequested,clientWhatsappRequested:true,expectedRevision:after.revision});
+ assert.equal(fresh.status,200);assert.equal((await fresh.json()).deliveryEnabled,false);
+});
+test('notification settings audit write failure rolls back the revision and private preference mutation',async()=>{
+ const env=fixtureEnv(),path='/api/notification-settings';
+ const before=await(await send(env,path)).json();
+ env.sqlite.exec("CREATE TRIGGER notification_fail BEFORE INSERT ON inquiry_audit WHEN NEW.action='settings_changed' BEGIN SELECT RAISE(ABORT,'fixture-settings-error'); END");
+ const r=await send(env,path,'PUT',{...settings,expectedRevision:before.revision});assert.equal(r.status,500);assert.ok(!(await r.text()).includes('fixture-settings-error'));
+ assert.equal(env.sqlite.prepare('SELECT COUNT(*) n FROM notification_settings').get().n,0);
+ assert.deepEqual(await(await send(env,path)).json(),before);
 });
