@@ -12,15 +12,20 @@ for width,height in [(1440,900),(390,844)]:
             if executable:options['executable_path']=executable
             browser=p.chromium.launch(**options)
             ctx=browser.new_context(viewport={'width':width,'height':height},service_workers='block')
-            external=[];errors=[]
+            external=[];errors=[];held=[];delay_status=[False]
             def route_request(route):
-                if route.request.url.startswith(origin+'/'):route.continue_()
+                if route.request.url.startswith(origin+'/'):
+                    if delay_status[0] and route.request.method=='PATCH' and '/api/inquiries/' in route.request.url:
+                        delay_status[0]=False
+                        held.append((route,route.fetch()))
+                    else:route.continue_()
                 else:external.append(route.request.url);route.abort()
             ctx.route('**/*',route_request)
             page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
             page.goto(origin+'/',wait_until='domcontentloaded')
             expect(page.locator('#login')).to_be_visible()
             assert page.locator('#app').is_hidden()
+            assert page.locator('meta[name=robots]').get_attribute('content')=='noindex, nofollow'
             page.locator('#token').fill('a'*40);page.locator('#unlock').click()
             expect(page.locator('#auditStatus')).to_have_text('No events logged')
             page.locator('#formFields-inquiryType').select_option('new_service')
@@ -41,6 +46,38 @@ for width,height in [(1440,900),(390,844)]:
             page.locator('#followupOutcome').select_option('resolved');page.locator('#logFollowup').click()
             expect(page.locator('#auditRows')).to_contain_text('followup_recorded')
             expect(page.locator('#rows')).to_contain_text('resolved')
+            # A real delayed response from the current Worker must not close or overwrite
+            # a newly opened inquiry. The original PATCH reaches SQLite exactly once.
+            page.locator('#formFields-inquiryType').select_option('referral_program')
+            page.locator('#formFields-callbackPermission').select_option('no')
+            page.locator('#consent').check()
+            page.get_by_role('button',name='Save test inquiry').click()
+            expect(page.locator('#rows tr')).to_have_count(2)
+            first=page.locator('#rows tr').filter(has_text='resolved')
+            first.get_by_role('button',name='View').click()
+            expect(page.locator('#saveStatus')).to_be_enabled()
+            page.locator('#status').select_option('closed')
+            delay_status[0]=True
+            page.locator('#saveStatus').click()
+            for _ in range(100):
+                if held:break
+                page.wait_for_timeout(20)
+            assert held, 'actual Worker response was not delayed'
+            expect(page.locator('#saveStatus')).to_be_disabled()
+            expect(page.locator('#logFollowup')).to_be_disabled()
+            page.locator('#close').click()
+            page.locator('#rows tr').filter(has_text='pending').get_by_role('button',name='View').click()
+            expect(page.locator('#saveStatus')).to_be_enabled()
+            expect(page.locator('#status')).to_have_value('pending')
+            route,response=held.pop()
+            assert response.status==200
+            route.fulfill(response=response)
+            page.wait_for_timeout(200)
+            expect(page.locator('#detail')).to_be_visible()
+            expect(page.locator('#status')).to_have_value('pending')
+            page.locator('#close').click()
+            page.locator('#refresh').click()
+            expect(page.locator('#rows tr').filter(has_text='closed')).to_have_count(1)
             page.locator('#ownerEmail').fill('fixture@example.invalid')
             page.locator('#emailRequested').check();page.get_by_role('button',name='Save notification settings').click()
             expect(page.locator('#auditRows')).to_contain_text('settings_changed')
