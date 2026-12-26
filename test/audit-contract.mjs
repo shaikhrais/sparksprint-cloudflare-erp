@@ -24,9 +24,11 @@ test('idempotency retries return original reference only for equivalent canonica
 });
 test('unknown status target, malformed and unknown status fields cannot be reported as success',async()=>{
  const env=fixtureEnv();
- assert.equal((await send(env,'/api/inquiries/missing','PATCH',{status:'resolved'})).status,404);
+ assert.equal((await send(env,'/api/inquiries/missing','PATCH',{status:'resolved',expectedRevision:1})).status,404);
  const first=await send(env,'/api/inquiries','POST',fixture,'fixture-status');const id=(await first.json()).row.id;
- assert.equal((await send(env,'/api/inquiries/'+id,'PATCH',{status:'resolved',actor:'spoof'})).status,400);
+ const detail=await(await send(env,'/api/inquiries/'+id)).json();
+ assert.equal((await send(env,'/api/inquiries/'+id,'PATCH',{status:'resolved',expectedRevision:detail.revision,actor:'spoof'})).status,400);
+ assert.equal((await send(env,'/api/inquiries/'+id,'PATCH',{status:'resolved'})).status,400);
  assert.equal((await send(env,'/api/inquiries/'+id+'/unknown','PATCH',{status:'resolved'})).status,404);
 });
 test('audit and OpenAPI contracts are protected and reachable',async()=>{
@@ -82,8 +84,9 @@ test('all 17 OpenAPI operations execute on actual Worker and compose end-to-end 
  assert.notEqual(manual.row.id,accepted.reference);
  assert.equal((await check('/api/inquiries','/api/inquiries?offset=0')).total,2);
  const path='/api/inquiries/'+manual.row.id;
- assert.equal((await check('/api/inquiries/{id}',path)).row.id,manual.row.id);
- assert.equal((await check('/api/inquiries/{id}',path,'PATCH',{status:'resolved'})).updated,1);
+ const detail=await check('/api/inquiries/{id}',path);assert.equal(detail.row.id,manual.row.id);
+ assert.equal((await check('/api/inquiries/{id}',path,'PATCH',{status:'resolved',expectedRevision:detail.revision})).updated,1);
+ await check('/api/inquiries/{id}',path,'PATCH',{status:'closed',expectedRevision:detail.revision},undefined,409);
  const follow='/api/inquiries/'+accepted.reference+'/followups';
  await check('/api/inquiries/{id}/followups',follow);
  const one=await check('/api/inquiries/{id}/followups',follow,'POST',{outcome:'resolved'},'follow-audit',201);
@@ -120,22 +123,25 @@ test('all 17 OpenAPI operations execute on actual Worker and compose end-to-end 
 test('historical baseline does not fabricate old actor or events; audit mutations are append-only',async()=>{
  const env=fixtureEnv({beforeAudit:true});
  const first=await send(env,'/api/inquiries','POST',fixture,'prior-record');const id=(await first.json()).row.id;
- await send(env,'/api/inquiries/'+id,'PATCH',{status:'in_progress'});
+ // Legacy schema fixture: mimic an existing historical row before the audit migration.
+ env.sqlite.prepare('UPDATE inquiries SET status=? WHERE id=?').run('in_progress',id);
  env.sqlite.exec(readFileSync(new URL('0005_inquiry_audit.sql',migrations),'utf8'));
  env.sqlite.exec(readFileSync(new URL('0005_inquiry_audit.sql',migrations),'utf8'));
  const audit=await (await send(env,'/api/audit')).json();
  assert.equal(audit.rows.length,1);assert.equal(audit.rows[0].action,'baseline');assert.equal(audit.rows[0].actor_scope,'migration_snapshot');assert.equal(audit.rows[0].status,'in_progress');
  assert.throws(()=>env.sqlite.exec("UPDATE inquiry_audit SET action='created'"),/append-only/);
  assert.throws(()=>env.sqlite.exec('DELETE FROM inquiry_audit'),/append-only/);
- const noOp=await send(env,'/api/inquiries/'+id,'PATCH',{status:'in_progress'});
+ const current=await(await send(env,'/api/inquiries/'+id)).json();
+ const noOp=await send(env,'/api/inquiries/'+id,'PATCH',{status:'in_progress',expectedRevision:current.revision});
  assert.equal((await noOp.json()).updated,0);
  assert.equal(env.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiry_audit').get().n,1);
 });
 test('status and follow-up audit failures roll back their writes and hide raw DB errors',async()=>{
  const env=fixtureEnv();
  const id=(await (await send(env,'/api/inquiries','POST',callbackFixture,'atomic-audit')).json()).row.id;
+ const detail=await(await send(env,'/api/inquiries/'+id)).json();
  env.sqlite.exec("CREATE TRIGGER fixture_fail_audit BEFORE INSERT ON inquiry_audit WHEN NEW.action IN ('status_changed','followup_recorded') BEGIN SELECT RAISE(ABORT,'fixture-internal-db-marker'); END");
- for(const r of [await send(env,'/api/inquiries/'+id,'PATCH',{status:'resolved'}),await send(env,'/api/inquiries/'+id+'/followups','POST',{outcome:'resolved'},'atomic-followup')]){
+ for(const r of [await send(env,'/api/inquiries/'+id,'PATCH',{status:'resolved',expectedRevision:detail.revision}),await send(env,'/api/inquiries/'+id+'/followups','POST',{outcome:'resolved'},'atomic-followup')]){
   assert.equal(r.status,500);assert.ok(!(await r.text()).includes('fixture-internal-db-marker'));
  }
  assert.equal(env.sqlite.prepare('SELECT status FROM inquiries WHERE id=?').get(id).status,'pending');
@@ -168,4 +174,52 @@ test('malformed and wrong-scope webhooks, invalid filters/settings and unconfigu
   assert.equal((await(await send(bad,'/health')).json()).configured,false);
   assert.equal((await send(bad,'/api/inquiries')).status,503);
  }
+});
+
+test('concurrent and stale status updates cannot overwrite reviewed history; fresh retry is explicit',async()=>{
+ const env=fixtureEnv();
+ const id=(await(await send(env,'/api/inquiries','POST',callbackFixture,'stale-qa')).json()).row.id;
+ const path='/api/inquiries/'+id;
+ const read=async()=>await(await send(env,path)).json();
+ const a=await read(),b=await read();
+ assert.equal(a.revision,b.revision);
+ const writes=await Promise.all([send(env,path,'PATCH',{status:'closed',expectedRevision:a.revision}),send(env,path,'PATCH',{status:'resolved',expectedRevision:b.revision})]);
+ assert.deepEqual(writes.map(r=>r.status).sort(),[200,409]);
+ const accepted=await read();assert.ok(['resolved','closed'].includes(accepted.row.status));assert.ok(accepted.revision>a.revision);
+ assert.equal(env.sqlite.prepare("SELECT COUNT(*) n FROM inquiry_audit WHERE action='status_changed'").get().n,1);
+ // Return to the original state, but the first review remains stale (ABA).
+ assert.equal((await send(env,path,'PATCH',{status:'pending',expectedRevision:accepted.revision})).status,200);
+ const reopened=await read();assert.equal(reopened.row.status,'pending');
+ assert.equal((await send(env,path,'PATCH',{status:'closed',expectedRevision:a.revision})).status,409);
+ // Follow-up can advance history without changing the current status.
+ assert.equal((await send(env,path+'/followups','POST',{outcome:'attempted'},'attempt-one')).status,201);
+ const progress=await read();assert.equal(progress.row.status,'in_progress');
+ assert.equal((await send(env,path+'/followups','POST',{outcome:'no_answer'},'attempt-two')).status,201);
+ const second=await read();assert.equal(second.row.status,'in_progress');assert.ok(second.revision>progress.revision);
+ assert.equal((await send(env,path,'PATCH',{status:'resolved',expectedRevision:progress.revision})).status,409);
+ assert.equal((await read()).row.status,'in_progress');
+ assert.equal((await send(env,path,'PATCH',{status:'resolved',expectedRevision:second.revision})).status,200);
+ const final=await read();assert.equal(final.row.status,'resolved');
+ assert.equal((await(await send(env,path,'PATCH',{status:'resolved',expectedRevision:final.revision})).json()).updated,0);
+ assert.equal((await read()).revision,final.revision);
+});
+test('atomic revision compare rejects a second staff write inserted between read and update',async()=>{
+ const env=fixtureEnv();
+ const id=(await(await send(env,'/api/inquiries','POST',fixture,'race-qa')).json()).row.id,path='/api/inquiries/'+id;
+ const detail=await(await send(env,path)).json();
+ const origPrepare=env.DB.prepare;let intervened=false;
+ env.DB.prepare=sql=>{
+  const actual=origPrepare(sql);
+  if(!sql.startsWith('UPDATE inquiries SET status='))return actual;
+  const bind=actual.bind;return {...actual,bind:(...args)=>{
+   const stmt=bind(...args);return {...stmt,run:async()=>{
+    if(!intervened){intervened=true;const winner=await send(env,path,'PATCH',{status:'closed',expectedRevision:detail.revision});assert.equal(winner.status,200)}
+    return stmt.run();
+   }};
+  }};
+ };
+ const loser=await send(env,path,'PATCH',{status:'resolved',expectedRevision:detail.revision});
+ assert.equal(intervened,true);assert.equal(loser.status,409);
+ assert.equal((await(await send(env,path)).json()).row.status,'closed');
+ assert.equal(env.sqlite.prepare("SELECT COUNT(*) n FROM inquiry_audit WHERE action='status_changed'").get().n,1);
 });

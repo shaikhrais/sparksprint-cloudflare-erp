@@ -31,7 +31,8 @@ Copy wrangler.example.toml to an ignored local wrangler.toml and supply a new te
 - GET /api/schema: contract; Authorization Bearer ADMIN_SECRET
 - GET /api/inquiries: paginated list; optional customerType, inquiryType, department, status, callerCity, offerInterest
 - POST /api/inquiries: manual synthetic record; requires Idempotency-Key and consent:true
-- PATCH /api/inquiries/:id: status (pending/in_progress/resolved/closed)
+- GET /api/inquiries/:id: inquiry detail and current durable audit revision.
+- PATCH /api/inquiries/:id: requires `{status, expectedRevision}` from the most recent detail review (pending/in_progress/resolved/closed). Stale status/follow-up revision returns 409; reopen and review before submitting a new status. This is a deliberate standalone QA contract tightening, not a live ERP change.
 - GET /api/reports: grouped counts of type, customer, department, status, city, offer, meeting preference, urgency, callback date
 - POST /vapi: authenticated Vapi tool-calls envelope; restricted to known assistant IDs and routing. X-Vapi-Secret. 
 
