@@ -15,16 +15,18 @@ export async function history(db,id){
  return (await db.prepare('SELECT id,outcome,created_at FROM inquiry_followups WHERE inquiry_id=? ORDER BY created_at DESC LIMIT 100').bind(id).all()).results;
 }
 export async function logFollowup(db,id,b,requestId){
- if(typeof requestId!=='string'||!requestId.trim()||requestId.length>128||!b||Object.keys(b).some(k=>k!=='outcome')||!outcomes.includes(b.outcome))throw new RequestError('Invalid follow-up action');
- const record=await db.prepare('SELECT id,status,callbackPermission,numberConfirmed,preferredCallbackNumber FROM inquiries WHERE id=? AND test=1').bind(id).first();
+ if(typeof requestId!=='string'||!requestId.trim()||requestId.length>128||!b||Object.keys(b).length!==2||!outcomes.includes(b.outcome)||!Number.isSafeInteger(b.expectedRevision)||b.expectedRevision<1)throw new RequestError('Invalid follow-up action');
+ const record=await db.prepare("SELECT id,status,callbackPermission,numberConfirmed,preferredCallbackNumber,(SELECT MAX(seq) FROM inquiry_audit WHERE entity_type='inquiry' AND entity_id=inquiries.id) AS revision FROM inquiries WHERE id=? AND test=1").bind(id).first();
  if(!record)return null;
  const previous=await db.prepare('SELECT id,outcome,created_at FROM inquiry_followups WHERE inquiry_id=? AND request_id=?').bind(id,requestId).first();
  if(previous){if(previous.outcome!==b.outcome)throw new RequestError('Idempotency key already used for a different outcome');return previous;}
+ if(!Number.isSafeInteger(record.revision)||record.revision<1)throw Error('Missing inquiry audit revision');
+ if(record.revision!==b.expectedRevision)throw new RequestError('Inquiry changed since review. Close and reopen the detail before saving.',409);
  if(!['pending','in_progress'].includes(record.status)||!record.callbackPermission||!record.numberConfirmed||!record.preferredCallbackNumber)throw new RequestError('Open inquiry and confirmed callback permission required');
  const row={id:crypto.randomUUID(),outcome:b.outcome,created_at:new Date().toISOString()};
- await db.prepare("INSERT INTO inquiry_followups(id,inquiry_id,request_id,outcome,created_at) SELECT ?,id,?,?,? FROM inquiries WHERE id=? AND test=1 AND status IN ('pending','in_progress') AND callbackPermission=1 AND numberConfirmed=1 AND preferredCallbackNumber IS NOT NULL AND preferredCallbackNumber<>'' ON CONFLICT(inquiry_id,request_id) DO NOTHING").bind(row.id,requestId,row.outcome,row.created_at,id).run();
+ await db.prepare("INSERT INTO inquiry_followups(id,inquiry_id,request_id,outcome,created_at) SELECT ?,id,?,?,? FROM inquiries WHERE id=? AND test=1 AND status IN ('pending','in_progress') AND callbackPermission=1 AND numberConfirmed=1 AND preferredCallbackNumber IS NOT NULL AND preferredCallbackNumber<>'' AND (SELECT MAX(seq) FROM inquiry_audit WHERE entity_type='inquiry' AND entity_id=inquiries.id)=? ON CONFLICT(inquiry_id,request_id) DO NOTHING").bind(row.id,requestId,row.outcome,row.created_at,id,b.expectedRevision).run();
  const saved=await db.prepare('SELECT id,outcome,created_at FROM inquiry_followups WHERE inquiry_id=? AND request_id=?').bind(id,requestId).first();
- if(!saved)throw new RequestError('Inquiry no longer eligible for a follow-up');
+ if(!saved)throw new RequestError('Inquiry changed since review. Close and reopen the detail before saving.',409);
  if(saved.outcome!==b.outcome)throw new RequestError('Idempotency key already used for a different outcome');
  return saved;
 }

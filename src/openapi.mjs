@@ -26,7 +26,7 @@ const schemas={
  InquiryList:obj({rows:list(ref('Inquiry')),total:integer,offset:integer,limit:{const:100}}),
  StatusInput:obj({status:en(statuses),expectedRevision:{type:'integer',minimum:1,maximum:Number.MAX_SAFE_INTEGER}}),
  StatusResult:obj({updated:{enum:[0,1]}}),
- FollowupInput:obj({outcome:en(outcomes)}),
+ FollowupInput:obj({outcome:en(outcomes),expectedRevision:{type:'integer',minimum:1,maximum:Number.MAX_SAFE_INTEGER}}),
  Followup:obj({id:string,outcome:en(outcomes),created_at:string}),
  FollowupHistory:obj({rows:list(ref('Followup')),outcomes:list(en(outcomes))}),
  FollowupResult:obj({row:ref('Followup')}),
@@ -56,7 +56,7 @@ const inputErrors=[400,401,413,503,500];
 const htmlOp=id=>op(id,'html',{security:null,errors:[]});
 export function openapi(){
  return {
-  openapi:'3.1.0',info:{title:'Spark Sprint synthetic QA inquiry API',version:'4.2.0',description:'Standalone QA integration only. No live intake, outbound communication or production ERP replacement. AdminBearer and VapiSecret must be separate configured credentials; actors identify authenticated scope, not an individual staff identity.'},servers:[{url:'/'}],
+  openapi:'3.1.0',info:{title:'Spark Sprint synthetic QA inquiry API',version:'4.3.0',description:'Standalone QA integration only. No live intake, outbound communication or production ERP replacement. AdminBearer and VapiSecret must be separate configured credentials; actors identify authenticated scope, not an individual staff identity.'},servers:[{url:'/'}],
   paths:{
    '/':{get:htmlOp('getQaHome')},
    '/inquiries':{get:htmlOp('getQaInquiries')},
@@ -74,7 +74,7 @@ export function openapi(){
    },
    '/api/inquiries/{id}/followups':{
     get:op('getFollowupHistory','FollowupHistory',{parameters:[pathId],errors:[401,404,503,500]}),
-    post:op('recordFollowup','FollowupResult',{code:201,parameters:[pathId,idem],body:'FollowupInput',errors:[...inputErrors,404],description:'Only open consented confirmed callback inquiries are eligible. An identical retry returns original outcome. Different replay outcome is 400. No call or email is sent.'})
+    post:op('recordFollowup','FollowupResult',{code:201,parameters:[pathId,idem],body:'FollowupInput',errors:[...inputErrors,404,409],description:'New outcomes require expectedRevision from detail GET, open consented confirmed callback inquiry, and atomic revision match. A stale action returns 409. Same inquiry/key/outcome receipt replay returns the original outcome even after later changes; no additional write. Different replay outcome is 400. No call or email is sent.'})
    },
    '/api/notification-settings':{
     get:op('getNotificationSettings','Notification'),

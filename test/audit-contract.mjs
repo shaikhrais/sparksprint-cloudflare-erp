@@ -89,8 +89,10 @@ test('all 17 OpenAPI operations execute on actual Worker and compose end-to-end 
  await check('/api/inquiries/{id}',path,'PATCH',{status:'closed',expectedRevision:detail.revision},undefined,409);
  const follow='/api/inquiries/'+accepted.reference+'/followups';
  await check('/api/inquiries/{id}/followups',follow);
- const one=await check('/api/inquiries/{id}/followups',follow,'POST',{outcome:'resolved'},'follow-audit',201);
- const repeat=await check('/api/inquiries/{id}/followups',follow,'POST',{outcome:'resolved'},'follow-audit',201);
+ const followRevision=(await check('/api/inquiries/{id}','/api/inquiries/'+accepted.reference)).revision;
+ const one=await check('/api/inquiries/{id}/followups',follow,'POST',{outcome:'resolved',expectedRevision:followRevision},'follow-audit',201);
+ const repeat=await check('/api/inquiries/{id}/followups',follow,'POST',{outcome:'resolved',expectedRevision:followRevision},'follow-audit',201);
+ await check('/api/inquiries/{id}/followups',follow,'POST',{outcome:'reached',expectedRevision:followRevision},'stale-follow',409);
  assert.equal(one.row.id,repeat.row.id);
  assert.equal((await check('/api/dashboard','/api/dashboard')).summary.completed,2);
  assert.equal((await check('/api/reports','/api/reports')).total,2);
@@ -141,7 +143,7 @@ test('status and follow-up audit failures roll back their writes and hide raw DB
  const id=(await (await send(env,'/api/inquiries','POST',callbackFixture,'atomic-audit')).json()).row.id;
  const detail=await(await send(env,'/api/inquiries/'+id)).json();
  env.sqlite.exec("CREATE TRIGGER fixture_fail_audit BEFORE INSERT ON inquiry_audit WHEN NEW.action IN ('status_changed','followup_recorded') BEGIN SELECT RAISE(ABORT,'fixture-internal-db-marker'); END");
- for(const r of [await send(env,'/api/inquiries/'+id,'PATCH',{status:'resolved',expectedRevision:detail.revision}),await send(env,'/api/inquiries/'+id+'/followups','POST',{outcome:'resolved'},'atomic-followup')]){
+ for(const r of [await send(env,'/api/inquiries/'+id,'PATCH',{status:'resolved',expectedRevision:detail.revision}),await send(env,'/api/inquiries/'+id+'/followups','POST',{outcome:'resolved',expectedRevision:detail.revision},'atomic-followup')]){
   assert.equal(r.status,500);assert.ok(!(await r.text()).includes('fixture-internal-db-marker'));
  }
  assert.equal(env.sqlite.prepare('SELECT status FROM inquiries WHERE id=?').get(id).status,'pending');
@@ -192,9 +194,9 @@ test('concurrent and stale status updates cannot overwrite reviewed history; fre
  const reopened=await read();assert.equal(reopened.row.status,'pending');
  assert.equal((await send(env,path,'PATCH',{status:'closed',expectedRevision:a.revision})).status,409);
  // Follow-up can advance history without changing the current status.
- assert.equal((await send(env,path+'/followups','POST',{outcome:'attempted'},'attempt-one')).status,201);
+ assert.equal((await send(env,path+'/followups','POST',{outcome:'attempted',expectedRevision:reopened.revision},'attempt-one')).status,201);
  const progress=await read();assert.equal(progress.row.status,'in_progress');
- assert.equal((await send(env,path+'/followups','POST',{outcome:'no_answer'},'attempt-two')).status,201);
+ assert.equal((await send(env,path+'/followups','POST',{outcome:'no_answer',expectedRevision:progress.revision},'attempt-two')).status,201);
  const second=await read();assert.equal(second.row.status,'in_progress');assert.ok(second.revision>progress.revision);
  assert.equal((await send(env,path,'PATCH',{status:'resolved',expectedRevision:progress.revision})).status,409);
  assert.equal((await read()).row.status,'in_progress');
@@ -222,4 +224,53 @@ test('atomic revision compare rejects a second staff write inserted between read
  assert.equal(intervened,true);assert.equal(loser.status,409);
  assert.equal((await(await send(env,path)).json()).row.status,'closed');
  assert.equal(env.sqlite.prepare("SELECT COUNT(*) n FROM inquiry_audit WHERE action='status_changed'").get().n,1);
+});
+
+test('follow-up revision CAS: distinct keys conflict, same-key replay never appends, fresh review permits progress',async()=>{
+ const env=fixtureEnv();
+ const id=(await(await send(env,'/api/inquiries','POST',callbackFixture,'review-race')).json()).row.id,path='/api/inquiries/'+id;
+ const read=async()=>await(await send(env,path)).json(),follow=path+'/followups';
+ const detail=await read(),revision=detail.revision;
+ const a={outcome:'no_answer',expectedRevision:revision},b={outcome:'attempted',expectedRevision:revision};
+ assert.equal((await send(env,follow,'POST',{outcome:'no_answer'},'missing-revision')).status,400);
+ const results=await Promise.all([send(env,follow,'POST',a,'review-a'),send(env,follow,'POST',b,'review-b')]);
+ assert.deepEqual(results.map(r=>r.status).sort(),[201,409]);
+ const winner=results[0].status===201?0:1,key=winner===0?'review-a':'review-b',body=winner===0?a:b,loser=winner===0?b:a;
+ const saved=(await results[winner].json()).row;
+ const replay=await send(env,follow,'POST',body,key);
+ assert.equal(replay.status,201);assert.equal((await replay.json()).row.id,saved.id);
+ assert.equal((await send(env,follow,'POST',{...body,outcome:'resolved'},key)).status,400);
+ assert.equal((await send(env,follow,'POST',loser,'new-stale-key')).status,409);
+ assert.equal(env.sqlite.prepare('SELECT COUNT(*) n FROM inquiry_followups').get().n,1);
+ assert.equal(env.sqlite.prepare("SELECT COUNT(*) n FROM inquiry_audit WHERE action='followup_recorded'").get().n,1);
+ const fresh=await read();assert.equal(fresh.row.status,'in_progress');
+ const next={outcome:'resolved',expectedRevision:fresh.revision};
+ const same=await Promise.all([send(env,follow,'POST',next,'review-final'),send(env,follow,'POST',next,'review-final')]);
+ assert.deepEqual(same.map(r=>r.status),[201,201]);assert.equal((await same[0].json()).row.id,(await same[1].json()).row.id);
+ assert.equal((await read()).row.status,'resolved');
+ assert.equal(env.sqlite.prepare('SELECT COUNT(*) n FROM inquiry_followups').get().n,2);
+ assert.equal(env.sqlite.prepare("SELECT COUNT(*) n FROM inquiry_audit WHERE action='followup_recorded'").get().n,2);
+ // Exact old receipt is safe after closure and does not reopen or create audit.
+ assert.equal((await send(env,follow,'POST',body,key)).status,201);
+ assert.equal((await read()).row.status,'resolved');
+ assert.equal(env.sqlite.prepare('SELECT COUNT(*) n FROM inquiry_followups').get().n,2);
+});
+test('follow-up insert rechecks audit revision after a competing write during read/insert window',async()=>{
+ const env=fixtureEnv();
+ const id=(await(await send(env,'/api/inquiries','POST',callbackFixture,'followup-insert-race')).json()).row.id,path='/api/inquiries/'+id;
+ const detail=await(await send(env,path)).json();
+ const orig=env.DB.prepare;let intervened=false;
+ env.DB.prepare=sql=>{
+  const actual=orig(sql);
+  if(!sql.startsWith('INSERT INTO inquiry_followups'))return actual;
+  const bind=actual.bind;return {...actual,bind:(...args)=>{
+   const stmt=bind(...args);return {...stmt,run:async()=>{
+    if(!intervened){intervened=true;const winner=await send(env,path,'PATCH',{status:'in_progress',expectedRevision:detail.revision});assert.equal(winner.status,200)}
+    return stmt.run();
+   }};
+  }};
+ };
+ assert.equal((await send(env,path+'/followups','POST',{outcome:'attempted',expectedRevision:detail.revision},'stale-after-read')).status,409);
+ assert.equal(intervened,true);assert.equal(env.sqlite.prepare('SELECT COUNT(*) n FROM inquiry_followups').get().n,0);
+ assert.equal(env.sqlite.prepare("SELECT COUNT(*) n FROM inquiry_audit WHERE action='followup_recorded'").get().n,0);
 });
