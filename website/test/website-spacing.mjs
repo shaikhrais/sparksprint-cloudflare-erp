@@ -6,10 +6,10 @@ const worker=(await import('../dist/worker.mjs')).default;
 const root='https://sparksprint.ca', preview='https://sparksprint-public-website.itpro-mohammed.workers.dev';
 const asset='/assets/ss-website-spacing-v1.css', tag='<link rel="stylesheet" href="'+asset+'">';
 const req=(p,method='GET',host=root)=>worker.fetch(new Request(host+p,{method}),{},{});
-test('all 38 reviewed canonical pages include the spacing sheet once and remain canonical/indexable',async()=>{
+test('all 39 reviewed canonical pages include the spacing sheet once and remain canonical/indexable',async()=>{
  const sitemap=await(await req('/sitemap-public.xml')).text();
  const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
- assert.equal(urls.length,38);assert.equal(new Set(urls).size,38);
+ assert.equal(urls.length,39);assert.equal(new Set(urls).size,39);
  for(const url of urls){
   const res=await req(new URL(url).pathname); const html=await res.text();
   assert.equal(res.status,200,url);assert.equal(html.split(tag).length-1,1,url);
