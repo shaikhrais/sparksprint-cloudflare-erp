@@ -74,8 +74,14 @@ for(const [name,e] of Object.entries(iconManifest)){
 if(Object.keys(pwaAssets).length!==Object.keys(iconFiles).length)throw Error('PWA icon asset missing');
 const pwaEntry='export default withMichaelWebsiteChat(';
 if(michaelArtifact.split(pwaEntry).length!==2)throw Error('Reviewed Michael wrapper entry changed');
-const artifact=michaelArtifact.replace(pwaEntry,'const PWA_BASE_WEBSITE=withMichaelWebsiteChat(')
- + '\n'+read('src/pwa-wrapper.mjs')+'\nexport default withSparkSprintPwa(PWA_BASE_WEBSITE,{publicPaths:'+JSON.stringify(brandPaths)+',assets:'+JSON.stringify(pwaAssets)+',serviceWorker:'+JSON.stringify(read('src/pwa-service-worker.js'))+',manifest:'+JSON.stringify(read('assets/pwa/manifest.webmanifest'))+',client:'+JSON.stringify(read('src/pwa-install.mjs'))+',stylesheet:'+JSON.stringify(read('src/pwa-install.css'))+',offline:'+JSON.stringify(read('assets/pwa/offline-v1.html'))+'});\n'+manifest.provenanceComment+'\n';
+const layoutBaseArtifact=michaelArtifact.replace(pwaEntry,'const PWA_BASE_WEBSITE=withMichaelWebsiteChat(')
+ + '\n'+read('src/pwa-wrapper.mjs')+'\nexport default withSparkSprintPwa(PWA_BASE_WEBSITE,{publicPaths:'+JSON.stringify(brandPaths)+',assets:'+JSON.stringify(pwaAssets)+',serviceWorker:'+JSON.stringify(read('src/pwa-service-worker.js'))+',manifest:'+JSON.stringify(read('assets/pwa/manifest.webmanifest'))+',client:'+JSON.stringify(read('src/pwa-install.mjs'))+',stylesheet:'+JSON.stringify(read('src/pwa-install.css'))+',offline:'+JSON.stringify(read('assets/pwa/offline-v1.html'))+'});\n'+manifest.layoutBaseProvenanceComment+'\n';
+const layoutBaseDigest=createHash('sha256').update(layoutBaseArtifact).digest('hex');
+if(layoutBaseDigest!==manifest.layoutBaseCandidateSha256)throw Error('Reviewed pre-spacing website artifact changed: '+layoutBaseDigest);
+const spacingEntry='export default withSparkSprintPwa(';
+if(layoutBaseArtifact.split(spacingEntry).length!==2)throw Error('Reviewed spacing wrapper entry changed');
+const artifact=layoutBaseArtifact.replace(spacingEntry,'const SPACING_BASE_WEBSITE=withSparkSprintPwa(')
+ + '\n'+read('src/website-spacing.mjs')+'\nexport default withWebsiteSpacing(SPACING_BASE_WEBSITE,{publicPaths:'+JSON.stringify(brandPaths)+',stylesheet:'+JSON.stringify(read('src/website-spacing.css'))+'});\n'+manifest.provenanceComment+'\n';
 if(gzipSync(artifact).length>3*1024*1024)throw Error('Candidate exceeds reviewed 3 MiB compressed build budget');
 const sha256 = createHash('sha256').update(artifact).digest('hex');
 if (sha256 !== manifest.candidateSha256) throw Error('Release artifact digest differs from manifest. Computed '+sha256+'. Review changes and update candidateSha256 before release.');
