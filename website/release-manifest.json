@@ -8,7 +8,7 @@
   "compatibilityFlags": [],
   "publicSitemapCount": 38,
   "recoveredSha256": "0386b7f4533c5afa5ba2dc4aacd76de97e7e7f1f3209c98d1fcccfd47233c377",
-  "candidateSha256": "64a971542bf76bf9c0cd056b5606d37fc2a75ef2bf8e03e68e8b5de689c3426d",
+  "candidateSha256": "21805b25716df08a77504780412269916963205c3c9531a3c99df9595df788d5",
   "provenanceComment": "// SSM-WEBSITE-SPACING-V1 content-preserving layout candidate (2026-12-26 Toronto).",
   "artifact": "website/dist/worker.mjs",
   "brandRollbackVersion": "c9d5a71b",
