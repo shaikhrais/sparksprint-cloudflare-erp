@@ -31,6 +31,9 @@ body.public-home #main .elementor-element-3bb6a340 > .elementor-widget-container
   min-height: 0 !important;
   height: auto !important;
 }
+body.public-home #main .elementor-element-3bb6a340 > .elementor-widget-container {
+  margin: 0 !important;
+}
 body.public-home #main .elementor-element-3bb6a340 img {
   display: block;
   width: min(100%, 450px) !important;
@@ -60,6 +63,7 @@ body.public-home #main .elementor-element-4fdaba14 > .e-con-inner {
 body.public-home #main .elementor-element-2cb10d04 {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: 0 !important;
   gap: var(--ss-space-md) !important;
   padding: 0 !important;
   align-items: stretch;
@@ -81,7 +85,19 @@ body.public-home #main .elementor-element-563e638d {
   margin-block: var(--ss-space-section) !important;
 }
 body.public-home #main .elementor-element-249080e > .e-con-inner {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--ss-space-md) !important;
+}
+body.public-home #main .elementor-element-249080e > .e-con-inner > .e-con {
+  min-width: 0;
+  width: auto !important;
+  max-width: 100%;
+}
+@media (max-width: 900px) {
+  body.public-home #main .elementor-element-249080e > .e-con-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 /* Existing reusable service and editorial layouts. */
 #main :is(.ss-business-section,.ss-service-detail) {
