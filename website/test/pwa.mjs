@@ -15,7 +15,7 @@ test('installable first-party manifest, exact HD icon sizes and identical upload
  const high=readFileSync(new URL('../assets/pwa/icon-1024-v1.png',import.meta.url));assert.equal(high.readUInt32BE(16),1024);assert.equal(high.readUInt32BE(20),1024);
  const apple=Buffer.from(await(await req('/pwa/apple-touch-icon-v1.png')).arrayBuffer());assert.equal(apple.readUInt32BE(16),180);
  const ico=Buffer.from(await(await req('/pwa/favicon-v1.ico')).arrayBuffer());assert.equal(ico.readUInt16LE(2),1);assert.ok(ico.readUInt16LE(4)>=3);
- const release=JSON.parse(readFileSync(new URL('../release-manifest.json',import.meta.url)));const upload=readFileSync(new URL('../dist/worker.js',import.meta.url));assert.equal(createHash('sha256').update(upload).digest('hex'),release.candidateSha256);assert.deepEqual(upload,readFileSync(new URL('../dist/worker.mjs',import.meta.url)));assert.equal(release.pwaBaseCandidateSha256,'0ea37f55f77565e1c5a34858160cb26851c866130628aae6530379c2fc2f22b8');
+ const release=JSON.parse(readFileSync(new URL('../release-manifest.json',import.meta.url)));const upload=readFileSync(new URL('../dist/worker.js',import.meta.url));assert.equal(createHash('sha256').update(upload).digest('hex'),release.candidateSha256);assert.deepEqual(upload,readFileSync(new URL('../dist/worker.mjs',import.meta.url)));assert.equal(release.pwaBaseCandidateSha256,'612960dfefbe34610a5c7eb230bf6f0bb67b478c651c7a0fe14984f82f0fb39d');
 });
 test('all 39 canonical pages retain SEO and receive one PWA discovery set; private/campaign unaffected',async()=>{
  const xml=await(await req('/sitemap-public.xml')).text();const urls=[...xml.matchAll(/<loc>(https:\/\/sparksprint\.ca[^<]*)<\/loc>/g)].map(x=>x[1]);assert.equal(urls.length,39);
