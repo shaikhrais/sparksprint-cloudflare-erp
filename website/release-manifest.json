@@ -2,14 +2,14 @@
   "worker": "sparksprint-public-website",
   "route": "sparksprint.ca/*",
   "sourceVersion": "d2f5fc89",
-  "rollbackVersion": "0cd7ac9b",
+  "rollbackVersion": "e4009363",
   "previousVersion": "cb330312",
   "compatibilityDate": "2026-12-08",
   "compatibilityFlags": [],
   "publicSitemapCount": 38,
   "recoveredSha256": "0386b7f4533c5afa5ba2dc4aacd76de97e7e7f1f3209c98d1fcccfd47233c377",
-  "candidateSha256": "c177a689cdd5d4ebe9188039cf3c2e1f5f6d8bd095313adabd1cde54a281c3b6",
-  "provenanceComment": "// SSM-COMMUNITY-E10-WEB-R2 editorial candidate (2026-12-26 Toronto); preserves Michael/PWA.",
+  "candidateSha256": "21805b25716df08a77504780412269916963205c3c9531a3c99df9595df788d5",
+  "provenanceComment": "// SSM-WEBSITE-SPACING-V1 content-preserving layout candidate (2026-12-26 Toronto).",
   "artifact": "website/dist/worker.mjs",
   "brandRollbackVersion": "c9d5a71b",
   "brandActiveVersion": "622b759a",
@@ -21,5 +21,7 @@
   "pwaBaseCandidateSha256": "28a9635152764e6982f88d7bebfa0cfea3b909c1bbaaf30e33c5eefacf5306a3",
   "pwaBaseProvenanceComment": "// MICHAEL-WEBSITE-CHAT-V1 gated candidate (2026-12-25 Toronto).",
   "uploadArtifact": "website/dist/worker.js",
-  "pwaCachePolicy": "Static first-party versioned icon/CSS/offline assets only; all dynamic/private/POST/API/chat/contact non-cached; root network-only with static offline fallback"
+  "pwaCachePolicy": "Static first-party versioned icon/CSS/offline assets only; all dynamic/private/POST/API/chat/contact non-cached; root network-only with static offline fallback",
+  "layoutBaseCandidateSha256": "c177a689cdd5d4ebe9188039cf3c2e1f5f6d8bd095313adabd1cde54a281c3b6",
+  "layoutBaseProvenanceComment": "// SSM-COMMUNITY-E10-WEB-R2 editorial candidate (2026-12-26 Toronto); preserves Michael/PWA."
 }

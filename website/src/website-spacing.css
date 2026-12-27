@@ -1,0 +1,167 @@
+/* Spark Sprint spacing system v1 — retain existing colours, typography, motion and content.
+   Scope changes to reviewed public layout components, never fixed consent or chat controls. */
+:root {
+  --ss-space-xs: 8px;
+  --ss-space-sm: 12px;
+  --ss-space-md: 20px;
+  --ss-space-lg: 32px;
+  --ss-space-section: clamp(32px, 5vw, 64px);
+  --ss-space-gutter: clamp(16px, 3vw, 40px);
+}
+/* Legacy Elementor homepage. The original hero used 780px height and its image
+   overflowed a 225px widget even though the rendered image was 539px high. */
+body.public-home #main .elementor-element-7019e30c {
+  min-height: 0 !important;
+  padding-block: 0 !important;
+}
+body.public-home #main .elementor-element-7019e30c > .e-con-inner {
+  min-height: 0 !important;
+  padding-block: clamp(28px, 4.5vw, 64px) clamp(44px, 5.5vw, 76px) !important;
+  align-items: center;
+  gap: 0 !important;
+}
+body.public-home #main .elementor-element-fedc5af {
+  margin-top: 0 !important;
+  min-height: 0 !important;
+  gap: var(--ss-space-md) !important;
+}
+body.public-home #main .elementor-element-13c06475,
+body.public-home #main .elementor-element-3bb6a340,
+body.public-home #main .elementor-element-3bb6a340 > .elementor-widget-container {
+  min-height: 0 !important;
+  height: auto !important;
+}
+body.public-home #main .elementor-element-3bb6a340 > .elementor-widget-container {
+  margin: 0 !important;
+}
+body.public-home #main .elementor-element-3bb6a340 img {
+  display: block;
+  width: min(100%, 450px) !important;
+  max-width: 100%;
+  height: auto !important;
+  margin-inline: auto;
+}
+body.public-home #main .elementor-element-6afe7427 {
+  min-height: 0 !important;
+  margin-block: var(--ss-space-section) !important;
+}
+body.public-home #main .elementor-element-6afe7427 > .e-con-inner {
+  align-items: center;
+  min-height: 0 !important;
+}
+body.public-home #main .elementor-element-6e3fc5e3 {
+  padding-block: var(--ss-space-lg) !important;
+}
+body.public-home #main .elementor-element-44beda45 img {
+  width: min(100%, 430px) !important;
+  height: auto !important;
+}
+body.public-home #main .elementor-element-4fdaba14 > .e-con-inner {
+  gap: var(--ss-space-lg) !important;
+  padding-bottom: var(--ss-space-section) !important;
+}
+body.public-home #main .elementor-element-2cb10d04 {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: 0 !important;
+  gap: var(--ss-space-md) !important;
+  padding: 0 !important;
+  align-items: stretch;
+}
+body.public-home #main .elementor-element-2cb10d04 > .e-con {
+  width: auto !important;
+  min-width: 0;
+  max-width: 100%;
+  padding: clamp(20px, 2.5vw, 36px) !important;
+  gap: var(--ss-space-sm) !important;
+}
+body.public-home #main :is(.elementor-element-7692881,.elementor-element-56f8a085,.elementor-element-29760871) {
+  min-height: 0 !important;
+}
+body.public-home #main :is(.elementor-element-7692881,.elementor-element-56f8a085,.elementor-element-29760871) > .e-con-inner {
+  padding-block: var(--ss-space-section) !important;
+}
+body.public-home #main .elementor-element-563e638d {
+  margin-block: var(--ss-space-section) !important;
+}
+body.public-home #main .elementor-element-249080e > .e-con-inner {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ss-space-md) !important;
+}
+body.public-home #main .elementor-element-249080e > .e-con-inner > .e-con {
+  min-width: 0;
+  width: auto !important;
+  max-width: 100%;
+}
+@media (max-width: 900px) {
+  body.public-home #main .elementor-element-249080e > .e-con-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Existing reusable service and editorial layouts. */
+#main :is(.ss-business-section,.ss-service-detail) {
+  margin-block: var(--ss-space-section);
+}
+#main .ss-story-list {
+  gap: clamp(24px, 4vw, 40px);
+  margin-top: var(--ss-space-md);
+}
+#main .ss-story {
+  gap: clamp(20px, 3vw, 40px);
+}
+#main .ss-editorial-grid {
+  gap: var(--ss-space-md);
+}
+#main .ss-editorial-grid .ss-editorial-card {
+  padding: clamp(16px, 2vw, 24px);
+}
+#main .ss-editorial-grid .ss-blog-list-image {
+  margin-bottom: var(--ss-space-sm);
+}
+#main .ss-e04 > article,
+#main.ss-e04 > article {
+  padding: clamp(18px, 4vw, 44px);
+}
+#main.ss-e04 h2 {
+  margin-block: var(--ss-space-lg) var(--ss-space-sm);
+}
+#main.ss-e04 :is(.takeaways,.toc,.related) h2 {
+  margin-top: 0;
+}
+#main.ss-e04 :is(.takeaways,.toc,.related) {
+  margin-block: var(--ss-space-md);
+  padding: clamp(16px, 2.5vw, 24px);
+}
+#main.ss-e04 .table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+@media (max-width: 1024px) {
+  body.public-home #main .elementor-element-2cb10d04 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  body.public-home #main :is(.elementor-element-7019e30c,.elementor-element-6afe7427) > .e-con-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ss-space-md) !important;
+    padding-inline: var(--ss-space-gutter) !important;
+  }
+  body.public-home #main :is(.elementor-element-7019e30c,.elementor-element-6afe7427) > .e-con-inner > .e-con {
+    width: 100% !important;
+    min-width: 0;
+    margin: 0 !important;
+  }
+  body.public-home #main .elementor-element-3bb6a340 img {
+    width: min(100%, 330px) !important;
+  }
+  body.public-home #main .elementor-element-6e3fc5e3 {
+    padding-block: var(--ss-space-sm) !important;
+  }
+  body.public-home #main .elementor-element-2cb10d04 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Don't alter keyboard focus, touch controls, reduced-motion rules or overflow on the page root. */
