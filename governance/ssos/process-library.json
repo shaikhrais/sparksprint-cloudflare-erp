@@ -1,0 +1,4179 @@
+{
+  "status": "draft",
+  "version": "0.1.0",
+  "note": "Department templates are initial scaffolding; tailor each process before approval. Null SLA, target and review date require owner decisions.",
+  "procedures": [
+    {
+      "id": "MGT-001",
+      "department": "Management",
+      "name": "Strategic planning",
+      "standard": "SSOS-01",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "mgt-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Strategic planning",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Collect verified inputs",
+        "Compare against approved objectives",
+        "Record decision and assign follow-up"
+      ],
+      "output": "Strategic planning evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "MGT-002",
+      "department": "Management",
+      "name": "Daily work review",
+      "standard": "SSOS-01",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "mgt-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Daily work review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Collect verified inputs",
+        "Compare against approved objectives",
+        "Record decision and assign follow-up"
+      ],
+      "output": "Daily work review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "MGT-003",
+      "department": "Management",
+      "name": "Weekly performance review",
+      "standard": "SSOS-01",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "mgt-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Weekly performance review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Collect verified inputs",
+        "Compare against approved objectives",
+        "Record decision and assign follow-up"
+      ],
+      "output": "Weekly performance review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "MGT-004",
+      "department": "Management",
+      "name": "Risk review",
+      "standard": "SSOS-01",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "mgt-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Risk review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Collect verified inputs",
+        "Compare against approved objectives",
+        "Record decision and assign follow-up"
+      ],
+      "output": "Risk review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "MGT-005",
+      "department": "Management",
+      "name": "Resource allocation",
+      "standard": "SSOS-01",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "mgt-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Resource allocation",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Collect verified inputs",
+        "Compare against approved objectives",
+        "Record decision and assign follow-up"
+      ],
+      "output": "Resource allocation evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "MGT-006",
+      "department": "Management",
+      "name": "Corrective action",
+      "standard": "SSOS-01",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "mgt-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Corrective action",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Collect verified inputs",
+        "Compare against approved objectives",
+        "Record decision and assign follow-up"
+      ],
+      "output": "Corrective action evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SAL-001",
+      "department": "Sales",
+      "name": "Lead discovery",
+      "standard": "SSOS-11",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "sal-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Lead discovery",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify prospect and applicable contact permission",
+        "Perform approved sales activity within scope",
+        "Record outcome and next action in CRM"
+      ],
+      "output": "Lead discovery evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SAL-002",
+      "department": "Sales",
+      "name": "Lead qualification",
+      "standard": "SSOS-11",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "sal-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Lead qualification",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify prospect and applicable contact permission",
+        "Perform approved sales activity within scope",
+        "Record outcome and next action in CRM"
+      ],
+      "output": "Lead qualification evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SAL-003",
+      "department": "Sales",
+      "name": "Outreach consent verification",
+      "standard": "SSOS-11",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "sal-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Outreach consent verification",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify prospect and applicable contact permission",
+        "Perform approved sales activity within scope",
+        "Record outcome and next action in CRM"
+      ],
+      "output": "Outreach consent verification evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SAL-004",
+      "department": "Sales",
+      "name": "Sales outreach",
+      "standard": "SSOS-11",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "sal-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Sales outreach",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify prospect and applicable contact permission",
+        "Perform approved sales activity within scope",
+        "Record outcome and next action in CRM"
+      ],
+      "output": "Sales outreach evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SAL-005",
+      "department": "Sales",
+      "name": "Discovery meeting",
+      "standard": "SSOS-11",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "sal-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Discovery meeting",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify prospect and applicable contact permission",
+        "Perform approved sales activity within scope",
+        "Record outcome and next action in CRM"
+      ],
+      "output": "Discovery meeting evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SAL-006",
+      "department": "Sales",
+      "name": "Quotation",
+      "standard": "SSOS-11",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "sal-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Quotation",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify prospect and applicable contact permission",
+        "Perform approved sales activity within scope",
+        "Record outcome and next action in CRM"
+      ],
+      "output": "Quotation evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SAL-007",
+      "department": "Sales",
+      "name": "Negotiation",
+      "standard": "SSOS-11",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "sal-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Negotiation",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify prospect and applicable contact permission",
+        "Perform approved sales activity within scope",
+        "Record outcome and next action in CRM"
+      ],
+      "output": "Negotiation evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SAL-008",
+      "department": "Sales",
+      "name": "Contract approval",
+      "standard": "SSOS-11",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "sal-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Contract approval",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify prospect and applicable contact permission",
+        "Perform approved sales activity within scope",
+        "Record outcome and next action in CRM"
+      ],
+      "output": "Contract approval evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SAL-009",
+      "department": "Sales",
+      "name": "Sales handoff",
+      "standard": "SSOS-11",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "sal-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Sales handoff",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify prospect and applicable contact permission",
+        "Perform approved sales activity within scope",
+        "Record outcome and next action in CRM"
+      ],
+      "output": "Sales handoff evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SAL-010",
+      "department": "Sales",
+      "name": "Follow-up",
+      "standard": "SSOS-11",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "sal-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Follow-up",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify prospect and applicable contact permission",
+        "Perform approved sales activity within scope",
+        "Record outcome and next action in CRM"
+      ],
+      "output": "Follow-up evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "MKT-001",
+      "department": "Marketing",
+      "name": "Customer research",
+      "standard": "SSOS-12",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "mkt-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Customer research",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Research audience and verified performance",
+        "Prepare activity under editorial and brand rules",
+        "Review claims, rights and consent before publication",
+        "Record links or deliverables and measure results"
+      ],
+      "output": "Customer research evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "MKT-002",
+      "department": "Marketing",
+      "name": "Campaign planning",
+      "standard": "SSOS-12",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "mkt-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Campaign planning",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Research audience and verified performance",
+        "Prepare activity under editorial and brand rules",
+        "Review claims, rights and consent before publication",
+        "Record links or deliverables and measure results"
+      ],
+      "output": "Campaign planning evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "MKT-003",
+      "department": "Marketing",
+      "name": "Article generation",
+      "standard": "SSOS-12",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "mkt-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Article generation",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Research audience and verified performance",
+        "Prepare activity under editorial and brand rules",
+        "Review claims, rights and consent before publication",
+        "Record links or deliverables and measure results"
+      ],
+      "output": "Article generation evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "MKT-004",
+      "department": "Marketing",
+      "name": "Social publishing",
+      "standard": "SSOS-12",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "mkt-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Social publishing",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Research audience and verified performance",
+        "Prepare activity under editorial and brand rules",
+        "Review claims, rights and consent before publication",
+        "Record links or deliverables and measure results"
+      ],
+      "output": "Social publishing evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "MKT-005",
+      "department": "Marketing",
+      "name": "Graphic review",
+      "standard": "SSOS-12",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "mkt-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Graphic review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Research audience and verified performance",
+        "Prepare activity under editorial and brand rules",
+        "Review claims, rights and consent before publication",
+        "Record links or deliverables and measure results"
+      ],
+      "output": "Graphic review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "MKT-006",
+      "department": "Marketing",
+      "name": "Campaign measurement",
+      "standard": "SSOS-12",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "mkt-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Campaign measurement",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Research audience and verified performance",
+        "Prepare activity under editorial and brand rules",
+        "Review claims, rights and consent before publication",
+        "Record links or deliverables and measure results"
+      ],
+      "output": "Campaign measurement evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "MKT-007",
+      "department": "Marketing",
+      "name": "Conversion optimization",
+      "standard": "SSOS-12",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "mkt-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Conversion optimization",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Research audience and verified performance",
+        "Prepare activity under editorial and brand rules",
+        "Review claims, rights and consent before publication",
+        "Record links or deliverables and measure results"
+      ],
+      "output": "Conversion optimization evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SEO-001",
+      "department": "SEO",
+      "name": "Keyword research",
+      "standard": "SSOS-12",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "seo-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Keyword research",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect authorized site and official documentation",
+        "Identify measurement or indexing issue",
+        "Prepare and review corrective change",
+        "Verify results with appropriate tools"
+      ],
+      "output": "Keyword research evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SEO-002",
+      "department": "SEO",
+      "name": "Technical audit",
+      "standard": "SSOS-12",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "seo-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Technical audit",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect authorized site and official documentation",
+        "Identify measurement or indexing issue",
+        "Prepare and review corrective change",
+        "Verify results with appropriate tools"
+      ],
+      "output": "Technical audit evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SEO-003",
+      "department": "SEO",
+      "name": "Indexing review",
+      "standard": "SSOS-12",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "seo-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Indexing review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect authorized site and official documentation",
+        "Identify measurement or indexing issue",
+        "Prepare and review corrective change",
+        "Verify results with appropriate tools"
+      ],
+      "output": "Indexing review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SEO-004",
+      "department": "SEO",
+      "name": "Consent audit",
+      "standard": "SSOS-12",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "seo-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Consent audit",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect authorized site and official documentation",
+        "Identify measurement or indexing issue",
+        "Prepare and review corrective change",
+        "Verify results with appropriate tools"
+      ],
+      "output": "Consent audit evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SEO-005",
+      "department": "SEO",
+      "name": "Conversion event verification",
+      "standard": "SSOS-12",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "seo-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Conversion event verification",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect authorized site and official documentation",
+        "Identify measurement or indexing issue",
+        "Prepare and review corrective change",
+        "Verify results with appropriate tools"
+      ],
+      "output": "Conversion event verification evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "SEO-006",
+      "department": "SEO",
+      "name": "Weekly tracking brief",
+      "standard": "SSOS-12",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "seo-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Weekly tracking brief",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect authorized site and official documentation",
+        "Identify measurement or indexing issue",
+        "Prepare and review corrective change",
+        "Verify results with appropriate tools"
+      ],
+      "output": "Weekly tracking brief evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "PUR-001",
+      "department": "Purchasing",
+      "name": "Purchase request",
+      "standard": "SSOS-13",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "pur-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Purchase request",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Confirm need, supplier and budget",
+        "Obtain purchase authority before commitment",
+        "Reconcile order, receipt and invoice"
+      ],
+      "output": "Purchase request evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "PUR-002",
+      "department": "Purchasing",
+      "name": "Supplier evaluation",
+      "standard": "SSOS-13",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "pur-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Supplier evaluation",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Confirm need, supplier and budget",
+        "Obtain purchase authority before commitment",
+        "Reconcile order, receipt and invoice"
+      ],
+      "output": "Supplier evaluation evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "PUR-003",
+      "department": "Purchasing",
+      "name": "Budget approval",
+      "standard": "SSOS-13",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "pur-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Budget approval",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Confirm need, supplier and budget",
+        "Obtain purchase authority before commitment",
+        "Reconcile order, receipt and invoice"
+      ],
+      "output": "Budget approval evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "PUR-004",
+      "department": "Purchasing",
+      "name": "Purchase order",
+      "standard": "SSOS-13",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "pur-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Purchase order",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Confirm need, supplier and budget",
+        "Obtain purchase authority before commitment",
+        "Reconcile order, receipt and invoice"
+      ],
+      "output": "Purchase order evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "PUR-005",
+      "department": "Purchasing",
+      "name": "Receipt verification",
+      "standard": "SSOS-13",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "pur-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Receipt verification",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Confirm need, supplier and budget",
+        "Obtain purchase authority before commitment",
+        "Reconcile order, receipt and invoice"
+      ],
+      "output": "Receipt verification evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "PUR-006",
+      "department": "Purchasing",
+      "name": "Supplier review",
+      "standard": "SSOS-13",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "pur-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Supplier review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Confirm need, supplier and budget",
+        "Obtain purchase authority before commitment",
+        "Reconcile order, receipt and invoice"
+      ],
+      "output": "Supplier review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "FIN-001",
+      "department": "Finance",
+      "name": "Invoice creation",
+      "standard": "SSOS-13",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "fin-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Invoice creation",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Collect authorized financial records",
+        "Reconcile amounts and investigate differences",
+        "Obtain independent review and record evidence"
+      ],
+      "output": "Invoice creation evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "FIN-002",
+      "department": "Finance",
+      "name": "Payment reconciliation",
+      "standard": "SSOS-13",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "fin-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Payment reconciliation",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Collect authorized financial records",
+        "Reconcile amounts and investigate differences",
+        "Obtain independent review and record evidence"
+      ],
+      "output": "Payment reconciliation evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "FIN-003",
+      "department": "Finance",
+      "name": "Expense review",
+      "standard": "SSOS-13",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "fin-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Expense review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Collect authorized financial records",
+        "Reconcile amounts and investigate differences",
+        "Obtain independent review and record evidence"
+      ],
+      "output": "Expense review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "FIN-004",
+      "department": "Finance",
+      "name": "Accounts receivable",
+      "standard": "SSOS-13",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "fin-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Accounts receivable",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Collect authorized financial records",
+        "Reconcile amounts and investigate differences",
+        "Obtain independent review and record evidence"
+      ],
+      "output": "Accounts receivable evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "FIN-005",
+      "department": "Finance",
+      "name": "Cash flow review",
+      "standard": "SSOS-13",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "fin-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Cash flow review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Collect authorized financial records",
+        "Reconcile amounts and investigate differences",
+        "Obtain independent review and record evidence"
+      ],
+      "output": "Cash flow review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "FIN-006",
+      "department": "Finance",
+      "name": "Profitability review",
+      "standard": "SSOS-13",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "fin-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Profitability review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Collect authorized financial records",
+        "Reconcile amounts and investigate differences",
+        "Obtain independent review and record evidence"
+      ],
+      "output": "Profitability review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "FIN-007",
+      "department": "Finance",
+      "name": "Tax record preparation",
+      "standard": "SSOS-13",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "fin-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Tax record preparation",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Collect authorized financial records",
+        "Reconcile amounts and investigate differences",
+        "Obtain independent review and record evidence"
+      ],
+      "output": "Tax record preparation evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "OPS-001",
+      "department": "Operations",
+      "name": "Service intake",
+      "standard": "SSOS-01",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ops-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Service intake",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Confirm scope and prerequisites",
+        "Execute approved service steps",
+        "Verify deliverable against acceptance criteria"
+      ],
+      "output": "Service intake evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "OPS-002",
+      "department": "Operations",
+      "name": "Scope confirmation",
+      "standard": "SSOS-01",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ops-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Scope confirmation",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Confirm scope and prerequisites",
+        "Execute approved service steps",
+        "Verify deliverable against acceptance criteria"
+      ],
+      "output": "Scope confirmation evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "OPS-003",
+      "department": "Operations",
+      "name": "Resource scheduling",
+      "standard": "SSOS-01",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ops-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Resource scheduling",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Confirm scope and prerequisites",
+        "Execute approved service steps",
+        "Verify deliverable against acceptance criteria"
+      ],
+      "output": "Resource scheduling evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "OPS-004",
+      "department": "Operations",
+      "name": "Service execution",
+      "standard": "SSOS-01",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ops-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Service execution",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Confirm scope and prerequisites",
+        "Execute approved service steps",
+        "Verify deliverable against acceptance criteria"
+      ],
+      "output": "Service execution evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "OPS-005",
+      "department": "Operations",
+      "name": "Delivery acceptance",
+      "standard": "SSOS-01",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ops-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Delivery acceptance",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Confirm scope and prerequisites",
+        "Execute approved service steps",
+        "Verify deliverable against acceptance criteria"
+      ],
+      "output": "Delivery acceptance evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "OPS-006",
+      "department": "Operations",
+      "name": "Service improvement",
+      "standard": "SSOS-01",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ops-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Service improvement",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Confirm scope and prerequisites",
+        "Execute approved service steps",
+        "Verify deliverable against acceptance criteria"
+      ],
+      "output": "Service improvement evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "DEV-001",
+      "department": "Development",
+      "name": "Requirements analysis",
+      "standard": "SSOS-05",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "dev-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Requirements analysis",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect existing implementation and dependencies",
+        "Define minimal change and acceptance criteria",
+        "Implement in isolated branch",
+        "Run relevant tests and review diff"
+      ],
+      "output": "Requirements analysis evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "DEV-002",
+      "department": "Development",
+      "name": "Repository inspection",
+      "standard": "SSOS-05",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "dev-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Repository inspection",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect existing implementation and dependencies",
+        "Define minimal change and acceptance criteria",
+        "Implement in isolated branch",
+        "Run relevant tests and review diff"
+      ],
+      "output": "Repository inspection evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "DEV-003",
+      "department": "Development",
+      "name": "Architecture review",
+      "standard": "SSOS-05",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "dev-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Architecture review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect existing implementation and dependencies",
+        "Define minimal change and acceptance criteria",
+        "Implement in isolated branch",
+        "Run relevant tests and review diff"
+      ],
+      "output": "Architecture review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "DEV-004",
+      "department": "Development",
+      "name": "Code generation",
+      "standard": "SSOS-05",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "dev-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Code generation",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect existing implementation and dependencies",
+        "Define minimal change and acceptance criteria",
+        "Implement in isolated branch",
+        "Run relevant tests and review diff"
+      ],
+      "output": "Code generation evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "DEV-005",
+      "department": "Development",
+      "name": "Code review",
+      "standard": "SSOS-05",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "dev-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Code review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect existing implementation and dependencies",
+        "Define minimal change and acceptance criteria",
+        "Implement in isolated branch",
+        "Run relevant tests and review diff"
+      ],
+      "output": "Code review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "DEV-006",
+      "department": "Development",
+      "name": "Dependency review",
+      "standard": "SSOS-05",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "dev-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Dependency review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect existing implementation and dependencies",
+        "Define minimal change and acceptance criteria",
+        "Implement in isolated branch",
+        "Run relevant tests and review diff"
+      ],
+      "output": "Dependency review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "DEV-007",
+      "department": "Development",
+      "name": "API development",
+      "standard": "SSOS-05",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "dev-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for API development",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect existing implementation and dependencies",
+        "Define minimal change and acceptance criteria",
+        "Implement in isolated branch",
+        "Run relevant tests and review diff"
+      ],
+      "output": "API development evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "DEV-008",
+      "department": "Development",
+      "name": "Database migration",
+      "standard": "SSOS-05",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "dev-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Database migration",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect existing implementation and dependencies",
+        "Define minimal change and acceptance criteria",
+        "Implement in isolated branch",
+        "Run relevant tests and review diff"
+      ],
+      "output": "Database migration evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "DEV-009",
+      "department": "Development",
+      "name": "Release preparation",
+      "standard": "SSOS-05",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "dev-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Release preparation",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect existing implementation and dependencies",
+        "Define minimal change and acceptance criteria",
+        "Implement in isolated branch",
+        "Run relevant tests and review diff"
+      ],
+      "output": "Release preparation evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "QA-001",
+      "department": "Quality",
+      "name": "Acceptance criteria",
+      "standard": "SSOS-08",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "qa-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Acceptance criteria",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Identify exact candidate and acceptance criteria",
+        "Run relevant positive and negative checks",
+        "Record actual results and block failed acceptance"
+      ],
+      "output": "Acceptance criteria evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "QA-002",
+      "department": "Quality",
+      "name": "Unit testing",
+      "standard": "SSOS-08",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "qa-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Unit testing",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Identify exact candidate and acceptance criteria",
+        "Run relevant positive and negative checks",
+        "Record actual results and block failed acceptance"
+      ],
+      "output": "Unit testing evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "QA-003",
+      "department": "Quality",
+      "name": "Integration testing",
+      "standard": "SSOS-08",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "qa-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Integration testing",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Identify exact candidate and acceptance criteria",
+        "Run relevant positive and negative checks",
+        "Record actual results and block failed acceptance"
+      ],
+      "output": "Integration testing evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "QA-004",
+      "department": "Quality",
+      "name": "Regression testing",
+      "standard": "SSOS-08",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "qa-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Regression testing",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Identify exact candidate and acceptance criteria",
+        "Run relevant positive and negative checks",
+        "Record actual results and block failed acceptance"
+      ],
+      "output": "Regression testing evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "QA-005",
+      "department": "Quality",
+      "name": "Accessibility testing",
+      "standard": "SSOS-08",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "qa-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Accessibility testing",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Identify exact candidate and acceptance criteria",
+        "Run relevant positive and negative checks",
+        "Record actual results and block failed acceptance"
+      ],
+      "output": "Accessibility testing evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "QA-006",
+      "department": "Quality",
+      "name": "Security testing",
+      "standard": "SSOS-08",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "qa-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Security testing",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Identify exact candidate and acceptance criteria",
+        "Run relevant positive and negative checks",
+        "Record actual results and block failed acceptance"
+      ],
+      "output": "Security testing evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "QA-007",
+      "department": "Quality",
+      "name": "Defect review",
+      "standard": "SSOS-08",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "qa-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Defect review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Identify exact candidate and acceptance criteria",
+        "Run relevant positive and negative checks",
+        "Record actual results and block failed acceptance"
+      ],
+      "output": "Defect review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "QA-008",
+      "department": "Quality",
+      "name": "Release acceptance",
+      "standard": "SSOS-08",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "qa-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Release acceptance",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Identify exact candidate and acceptance criteria",
+        "Run relevant positive and negative checks",
+        "Record actual results and block failed acceptance"
+      ],
+      "output": "Release acceptance evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "HR-001",
+      "department": "Human resources",
+      "name": "Role definition",
+      "standard": "SSOS-15",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "hr-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Role definition",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify role and authorized personnel data",
+        "Perform approved HR activity",
+        "Review outcome and restrict record access"
+      ],
+      "output": "Role definition evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "HR-002",
+      "department": "Human resources",
+      "name": "Recruitment",
+      "standard": "SSOS-15",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "hr-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Recruitment",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify role and authorized personnel data",
+        "Perform approved HR activity",
+        "Review outcome and restrict record access"
+      ],
+      "output": "Recruitment evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "HR-003",
+      "department": "Human resources",
+      "name": "Onboarding",
+      "standard": "SSOS-15",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "hr-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Onboarding",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify role and authorized personnel data",
+        "Perform approved HR activity",
+        "Review outcome and restrict record access"
+      ],
+      "output": "Onboarding evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "HR-004",
+      "department": "Human resources",
+      "name": "Training",
+      "standard": "SSOS-15",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "hr-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Training",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify role and authorized personnel data",
+        "Perform approved HR activity",
+        "Review outcome and restrict record access"
+      ],
+      "output": "Training evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "HR-005",
+      "department": "Human resources",
+      "name": "Performance review",
+      "standard": "SSOS-15",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "hr-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Performance review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify role and authorized personnel data",
+        "Perform approved HR activity",
+        "Review outcome and restrict record access"
+      ],
+      "output": "Performance review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "HR-006",
+      "department": "Human resources",
+      "name": "Offboarding",
+      "standard": "SSOS-15",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "hr-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Offboarding",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify role and authorized personnel data",
+        "Perform approved HR activity",
+        "Review outcome and restrict record access"
+      ],
+      "output": "Offboarding evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "IT-001",
+      "department": "Infrastructure",
+      "name": "Access provisioning",
+      "standard": "SSOS-09",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "it-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Access provisioning",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect current state and dependencies",
+        "Authorize change and prepare rollback",
+        "Execute in approved environment and verify health"
+      ],
+      "output": "Access provisioning evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "IT-002",
+      "department": "Infrastructure",
+      "name": "Secret rotation",
+      "standard": "SSOS-09",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "it-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Secret rotation",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect current state and dependencies",
+        "Authorize change and prepare rollback",
+        "Execute in approved environment and verify health"
+      ],
+      "output": "Secret rotation evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "IT-003",
+      "department": "Infrastructure",
+      "name": "Monitoring",
+      "standard": "SSOS-09",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "it-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Monitoring",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect current state and dependencies",
+        "Authorize change and prepare rollback",
+        "Execute in approved environment and verify health"
+      ],
+      "output": "Monitoring evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "IT-004",
+      "department": "Infrastructure",
+      "name": "Backup",
+      "standard": "SSOS-09",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "it-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Backup",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect current state and dependencies",
+        "Authorize change and prepare rollback",
+        "Execute in approved environment and verify health"
+      ],
+      "output": "Backup evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "IT-005",
+      "department": "Infrastructure",
+      "name": "Restore testing",
+      "standard": "SSOS-09",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "it-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Restore testing",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect current state and dependencies",
+        "Authorize change and prepare rollback",
+        "Execute in approved environment and verify health"
+      ],
+      "output": "Restore testing evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "IT-006",
+      "department": "Infrastructure",
+      "name": "Incident response",
+      "standard": "SSOS-09",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "it-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Incident response",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect current state and dependencies",
+        "Authorize change and prepare rollback",
+        "Execute in approved environment and verify health"
+      ],
+      "output": "Incident response evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "IT-007",
+      "department": "Infrastructure",
+      "name": "Deployment",
+      "standard": "SSOS-09",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "it-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Deployment",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect current state and dependencies",
+        "Authorize change and prepare rollback",
+        "Execute in approved environment and verify health"
+      ],
+      "output": "Deployment evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "IT-008",
+      "department": "Infrastructure",
+      "name": "Recovery",
+      "standard": "SSOS-09",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "it-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Recovery",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Inspect current state and dependencies",
+        "Authorize change and prepare rollback",
+        "Execute in approved environment and verify health"
+      ],
+      "output": "Recovery evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "CRM-001",
+      "department": "Customer service",
+      "name": "Customer onboarding",
+      "standard": "SSOS-14",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "crm-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Customer onboarding",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify identity and applicable consent",
+        "Classify and resolve or escalate request",
+        "Record outcome and confirm closure"
+      ],
+      "output": "Customer onboarding evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "CRM-002",
+      "department": "Customer service",
+      "name": "Identity verification",
+      "standard": "SSOS-14",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "crm-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Identity verification",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify identity and applicable consent",
+        "Classify and resolve or escalate request",
+        "Record outcome and confirm closure"
+      ],
+      "output": "Identity verification evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "CRM-003",
+      "department": "Customer service",
+      "name": "Inquiry handling",
+      "standard": "SSOS-14",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "crm-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Inquiry handling",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify identity and applicable consent",
+        "Classify and resolve or escalate request",
+        "Record outcome and confirm closure"
+      ],
+      "output": "Inquiry handling evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "CRM-004",
+      "department": "Customer service",
+      "name": "Complaint resolution",
+      "standard": "SSOS-14",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "crm-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Complaint resolution",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify identity and applicable consent",
+        "Classify and resolve or escalate request",
+        "Record outcome and confirm closure"
+      ],
+      "output": "Complaint resolution evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "CRM-005",
+      "department": "Customer service",
+      "name": "Support escalation",
+      "standard": "SSOS-14",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "crm-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Support escalation",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify identity and applicable consent",
+        "Classify and resolve or escalate request",
+        "Record outcome and confirm closure"
+      ],
+      "output": "Support escalation evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "CRM-006",
+      "department": "Customer service",
+      "name": "Customer retention",
+      "standard": "SSOS-14",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "crm-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Customer retention",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Verify identity and applicable consent",
+        "Classify and resolve or escalate request",
+        "Record outcome and confirm closure"
+      ],
+      "output": "Customer retention evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "LEG-001",
+      "department": "Compliance",
+      "name": "Privacy review",
+      "standard": "SSOS-09",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "leg-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Privacy review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Identify applicable obligations and evidence",
+        "Review with authorized compliance owner",
+        "Record gaps and corrective actions"
+      ],
+      "output": "Privacy review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "LEG-002",
+      "department": "Compliance",
+      "name": "Consent record review",
+      "standard": "SSOS-09",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "leg-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Consent record review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Identify applicable obligations and evidence",
+        "Review with authorized compliance owner",
+        "Record gaps and corrective actions"
+      ],
+      "output": "Consent record review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "LEG-003",
+      "department": "Compliance",
+      "name": "Contract review",
+      "standard": "SSOS-09",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "leg-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Contract review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Identify applicable obligations and evidence",
+        "Review with authorized compliance owner",
+        "Record gaps and corrective actions"
+      ],
+      "output": "Contract review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "LEG-004",
+      "department": "Compliance",
+      "name": "Data retention",
+      "standard": "SSOS-09",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "leg-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Data retention",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Identify applicable obligations and evidence",
+        "Review with authorized compliance owner",
+        "Record gaps and corrective actions"
+      ],
+      "output": "Data retention evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "LEG-005",
+      "department": "Compliance",
+      "name": "Compliance incident review",
+      "standard": "SSOS-09",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "leg-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Compliance incident review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Identify applicable obligations and evidence",
+        "Review with authorized compliance owner",
+        "Record gaps and corrective actions"
+      ],
+      "output": "Compliance incident review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-001",
+      "department": "AI governance",
+      "name": "Request validation",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Request validation",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "Request validation evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-002",
+      "department": "AI governance",
+      "name": "Protocol resolution",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Protocol resolution",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "Protocol resolution evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-003",
+      "department": "AI governance",
+      "name": "Research",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Research",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "Research evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-004",
+      "department": "AI governance",
+      "name": "Planning",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Planning",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "Planning evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-005",
+      "department": "AI governance",
+      "name": "Code generation authorization",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Code generation authorization",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "Code generation authorization evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-006",
+      "department": "AI governance",
+      "name": "Database change authorization",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Database change authorization",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "Database change authorization evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-007",
+      "department": "AI governance",
+      "name": "API authorization",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for API authorization",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "API authorization evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-008",
+      "department": "AI governance",
+      "name": "Test verification",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Test verification",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "Test verification evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-009",
+      "department": "AI governance",
+      "name": "Deployment authorization",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Deployment authorization",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "Deployment authorization evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-010",
+      "department": "AI governance",
+      "name": "Content authorization",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Content authorization",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "Content authorization evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-011",
+      "department": "AI governance",
+      "name": "Image authorization",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Image authorization",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "Image authorization evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-012",
+      "department": "AI governance",
+      "name": "Customer communication authorization",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Customer communication authorization",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "Customer communication authorization evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-013",
+      "department": "AI governance",
+      "name": "Security review",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Security review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "Security review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-014",
+      "department": "AI governance",
+      "name": "Cost review",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Cost review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "Cost review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-015",
+      "department": "AI governance",
+      "name": "Recovery authorization",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Recovery authorization",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "Recovery authorization evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    },
+    {
+      "id": "AI-016",
+      "department": "AI governance",
+      "name": "Audit review",
+      "standard": "SSOS-03",
+      "status": "draft",
+      "version": "0.1.0",
+      "ownerRole": "ai-owner",
+      "approverRole": "independent-reviewer",
+      "trigger": "Authorized work request or approved schedule for Audit review",
+      "prerequisites": [
+        "approved applicable standard",
+        "authorized scope",
+        "required inputs verified"
+      ],
+      "steps": [
+        "Resolve exact approved protocol and standard",
+        "Validate actor, resource and current grant",
+        "Record authorization before operation",
+        "Verify output and record evidence"
+      ],
+      "output": "Audit review evidence record",
+      "acceptanceCriteria": [
+        "scope satisfied",
+        "required checks passed",
+        "independent review recorded"
+      ],
+      "sla": null,
+      "kpi": {
+        "name": "verified completion rate",
+        "target": null
+      },
+      "evidence": [
+        "work record",
+        "actual check results",
+        "review receipt"
+      ],
+      "exceptions": "Block or escalate missing authorization, failed checks or unavailable evidence",
+      "reviewDue": null
+    }
+  ]
+}
