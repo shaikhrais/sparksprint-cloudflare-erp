@@ -1,0 +1,876 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "workflows": [
+    {
+      "id": "WF-AI-001",
+      "protocol": "AI-001",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Confirm objective",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "classify risk",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "record scope",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T05",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T04"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "scope-record",
+          "onFailure": "block"
+        }
+      ]
+    },
+    {
+      "id": "WF-AI-002",
+      "protocol": "AI-002",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Resolve exact action",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "check current version",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "record gaps",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T05",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T04"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "policy-resolution",
+          "onFailure": "block"
+        }
+      ]
+    },
+    {
+      "id": "WF-AI-003",
+      "protocol": "AI-003",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Find authoritative sources",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "verify claims",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "record uncertainty",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T05",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T04"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "source-review",
+          "onFailure": "block"
+        }
+      ]
+    },
+    {
+      "id": "WF-AI-004",
+      "protocol": "AI-004",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Inspect dependencies",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "define acceptance",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "estimate resources",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T05",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T04"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "reviewed-plan",
+          "onFailure": "block"
+        }
+      ]
+    },
+    {
+      "id": "WF-AI-005",
+      "protocol": "AI-005",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Inspect existing code",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "prepare minimal diff",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "run tests",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T05",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T04"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "code-review",
+          "onFailure": "block"
+        }
+      ]
+    },
+    {
+      "id": "WF-AI-006",
+      "protocol": "AI-006",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Classify data",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "test migration and rollback",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "review access",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T05",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T04"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "migration-review",
+          "onFailure": "block"
+        }
+      ]
+    },
+    {
+      "id": "WF-AI-007",
+      "protocol": "AI-007",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Define contract",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "test auth and errors",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "validate schema",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T05",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T04"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "api-review",
+          "onFailure": "block"
+        }
+      ]
+    },
+    {
+      "id": "WF-AI-008",
+      "protocol": "AI-008",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Run positive negative regression cases",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "record actual results",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "test-report",
+          "onFailure": "block"
+        }
+      ]
+    },
+    {
+      "id": "WF-AI-009",
+      "protocol": "AI-009",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Verify CI and QA",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "verify approval and rollback",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "check release health",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T05",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T04"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "release-approval",
+          "onFailure": "block"
+        }
+      ]
+    },
+    {
+      "id": "WF-AI-010",
+      "protocol": "AI-010",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Research audience",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "verify claims",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "review consent and CTA",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T05",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T04"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "editorial-review",
+          "onFailure": "block"
+        }
+      ]
+    },
+    {
+      "id": "WF-AI-011",
+      "protocol": "AI-011",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Verify rights and branding",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "review output",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "check accessibility",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T05",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T04"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "design-review",
+          "onFailure": "block"
+        }
+      ]
+    },
+    {
+      "id": "WF-AI-012",
+      "protocol": "AI-012",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Verify identity and consent",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "review message",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "record outcome",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T05",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T04"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "contact-approval",
+          "onFailure": "block"
+        }
+      ]
+    },
+    {
+      "id": "WF-AI-013",
+      "protocol": "AI-013",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Threat model",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "verify least privilege",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "scan and remediate",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T05",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T04"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "security-review",
+          "onFailure": "block"
+        }
+      ]
+    },
+    {
+      "id": "WF-AI-014",
+      "protocol": "AI-014",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Define baseline",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "collect actuals",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "explain variance",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T05",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T04"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "metrics-report",
+          "onFailure": "block"
+        }
+      ]
+    },
+    {
+      "id": "WF-AI-015",
+      "protocol": "AI-015",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Diagnose root cause",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "verify rollback",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "test recovery",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T05",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T04"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "recovery-review",
+          "onFailure": "block"
+        }
+      ]
+    },
+    {
+      "id": "WF-AI-016",
+      "protocol": "AI-016",
+      "status": "draft",
+      "tasks": [
+        {
+          "id": "T01",
+          "name": "Resolve approved protocol and scoped grant",
+          "dependsOn": [],
+          "role": "authorization-service",
+          "evidence": "authorization receipt",
+          "onFailure": "block"
+        },
+        {
+          "id": "T02",
+          "name": "Sample evidence",
+          "dependsOn": [
+            "T01"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T03",
+          "name": "record gaps",
+          "dependsOn": [
+            "T02"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T04",
+          "name": "verify corrective action",
+          "dependsOn": [
+            "T03"
+          ],
+          "role": "authorized-executor",
+          "evidence": "verified activity record",
+          "onFailure": "block"
+        },
+        {
+          "id": "T05",
+          "name": "Independent acceptance review",
+          "dependsOn": [
+            "T04"
+          ],
+          "role": "independent-reviewer",
+          "evidence": "audit-report",
+          "onFailure": "block"
+        }
+      ]
+    }
+  ]
+}

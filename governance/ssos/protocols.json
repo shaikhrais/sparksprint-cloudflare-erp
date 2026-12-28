@@ -1,0 +1,513 @@
+[
+  {
+    "id": "AI-001",
+    "action": "validate-request",
+    "standard": "SSOS-01",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "validate-request",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Confirm objective",
+      "classify risk",
+      "record scope"
+    ],
+    "output": "scope-record",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "scope-record"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  },
+  {
+    "id": "AI-002",
+    "action": "lookup-procedure",
+    "standard": "SSOS-02",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "lookup-procedure",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Resolve exact action",
+      "check current version",
+      "record gaps"
+    ],
+    "output": "policy-resolution",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "policy-resolution"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  },
+  {
+    "id": "AI-003",
+    "action": "research",
+    "standard": "SSOS-16",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "research",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Find authoritative sources",
+      "verify claims",
+      "record uncertainty"
+    ],
+    "output": "source-review",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "source-review"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  },
+  {
+    "id": "AI-004",
+    "action": "plan",
+    "standard": "SSOS-04",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "plan",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Inspect dependencies",
+      "define acceptance",
+      "estimate resources"
+    ],
+    "output": "reviewed-plan",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "reviewed-plan"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  },
+  {
+    "id": "AI-005",
+    "action": "generate-code",
+    "standard": "SSOS-05",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "generate-code",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Inspect existing code",
+      "prepare minimal diff",
+      "run tests"
+    ],
+    "output": "code-review",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "code-review"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  },
+  {
+    "id": "AI-006",
+    "action": "change-database",
+    "standard": "SSOS-06",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "change-database",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Classify data",
+      "test migration and rollback",
+      "review access"
+    ],
+    "output": "migration-review",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "migration-review"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  },
+  {
+    "id": "AI-007",
+    "action": "develop-api",
+    "standard": "SSOS-06",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "develop-api",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Define contract",
+      "test auth and errors",
+      "validate schema"
+    ],
+    "output": "api-review",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "api-review"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  },
+  {
+    "id": "AI-008",
+    "action": "test",
+    "standard": "SSOS-08",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "test",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Run positive negative regression cases",
+      "record actual results"
+    ],
+    "output": "test-report",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "test-report"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  },
+  {
+    "id": "AI-009",
+    "action": "deploy",
+    "standard": "SSOS-10",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "deploy",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Verify CI and QA",
+      "verify approval and rollback",
+      "check release health"
+    ],
+    "output": "release-approval",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "release-approval"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  },
+  {
+    "id": "AI-010",
+    "action": "generate-content",
+    "standard": "SSOS-12",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "generate-content",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Research audience",
+      "verify claims",
+      "review consent and CTA"
+    ],
+    "output": "editorial-review",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "editorial-review"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  },
+  {
+    "id": "AI-011",
+    "action": "generate-image",
+    "standard": "SSOS-07",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "generate-image",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Verify rights and branding",
+      "review output",
+      "check accessibility"
+    ],
+    "output": "design-review",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "design-review"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  },
+  {
+    "id": "AI-012",
+    "action": "contact-customer",
+    "standard": "SSOS-14",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "contact-customer",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Verify identity and consent",
+      "review message",
+      "record outcome"
+    ],
+    "output": "contact-approval",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "contact-approval"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  },
+  {
+    "id": "AI-013",
+    "action": "security-review",
+    "standard": "SSOS-09",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "security-review",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Threat model",
+      "verify least privilege",
+      "scan and remediate"
+    ],
+    "output": "security-review",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "security-review"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  },
+  {
+    "id": "AI-014",
+    "action": "measure-performance",
+    "standard": "SSOS-15",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "measure-performance",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Define baseline",
+      "collect actuals",
+      "explain variance"
+    ],
+    "output": "metrics-report",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "metrics-report"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  },
+  {
+    "id": "AI-015",
+    "action": "recover",
+    "standard": "SSOS-10",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "recover",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Diagnose root cause",
+      "verify rollback",
+      "test recovery"
+    ],
+    "output": "recovery-review",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "recovery-review"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  },
+  {
+    "id": "AI-016",
+    "action": "audit",
+    "standard": "SSOS-17",
+    "status": "draft",
+    "version": "0.1.0",
+    "ownerRole": "process-owner",
+    "approverRole": "governance-reviewer",
+    "trigger": "audit",
+    "prerequisites": [
+      "authorized scope",
+      "current approved standard",
+      "authenticated actor"
+    ],
+    "steps": [
+      "Sample evidence",
+      "record gaps",
+      "verify corrective action"
+    ],
+    "output": "audit-report",
+    "acceptanceCriteria": [
+      "all required checks verified",
+      "evidence reviewed by independent approver"
+    ],
+    "sla": "set by owner before approval",
+    "kpi": "verified completion rate",
+    "evidence": [
+      "audit-report"
+    ],
+    "exceptions": "deny and register gap",
+    "reviewDue": null
+  }
+]

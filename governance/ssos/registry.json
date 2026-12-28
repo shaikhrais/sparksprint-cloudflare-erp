@@ -1,0 +1,305 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "defaultPolicy": "deny",
+  "scope": "Spark Sprint",
+  "requiredFields": [
+    "owner",
+    "trigger",
+    "prerequisites",
+    "steps",
+    "output",
+    "acceptanceCriteria",
+    "sla",
+    "kpi",
+    "evidence",
+    "exceptions",
+    "approver",
+    "version",
+    "reviewDue"
+  ],
+  "rules": [
+    "No approved applicable protocol, no generation or execution",
+    "No permission, no access",
+    "No evidence, no completion",
+    "No verified tests and approval, no deployment",
+    "Agents cannot approve their own policies",
+    "Missing or expired rules block affected actions and create a gap record; safe read-only discovery and authorized policy drafting remain separately governed"
+  ],
+  "standards": [
+    {
+      "id": "SSOS-01",
+      "name": "Business process",
+      "status": "draft",
+      "steps": [
+        "Inventory processes",
+        "map inputs, outputs and owners",
+        "identify gaps"
+      ],
+      "output": "Approved process map"
+    },
+    {
+      "id": "SSOS-02",
+      "name": "Procedures",
+      "status": "draft",
+      "steps": [
+        "Define ordered steps, prerequisites, exceptions and SLA",
+        "review with owner"
+      ],
+      "output": "Versioned SOP"
+    },
+    {
+      "id": "SSOS-03",
+      "name": "AI governance",
+      "status": "draft",
+      "steps": [
+        "Resolve approved protocol before generation",
+        "check scope and permissions",
+        "block missing rules"
+      ],
+      "output": "Authorization and audit receipt"
+    },
+    {
+      "id": "SSOS-04",
+      "name": "Architecture",
+      "status": "draft",
+      "steps": [
+        "Inspect existing architecture",
+        "evaluate alternatives",
+        "record dependencies and decisions"
+      ],
+      "output": "Reviewed architecture decision"
+    },
+    {
+      "id": "SSOS-05",
+      "name": "Code",
+      "status": "draft",
+      "steps": [
+        "Inspect existing implementation",
+        "plan minimal change",
+        "review diff",
+        "test"
+      ],
+      "output": "Reviewed commit and test evidence"
+    },
+    {
+      "id": "SSOS-06",
+      "name": "Data and API",
+      "status": "draft",
+      "steps": [
+        "Classify data",
+        "define schema and OpenAPI",
+        "test authorization and migration rollback"
+      ],
+      "output": "Validated contract"
+    },
+    {
+      "id": "SSOS-07",
+      "name": "Design",
+      "status": "draft",
+      "steps": [
+        "Identify users and tasks",
+        "apply design tokens",
+        "test responsive accessibility"
+      ],
+      "output": "Reviewed UI evidence"
+    },
+    {
+      "id": "SSOS-08",
+      "name": "Quality",
+      "status": "draft",
+      "steps": [
+        "Define acceptance criteria",
+        "run positive negative and regression tests",
+        "record failures"
+      ],
+      "output": "Test report"
+    },
+    {
+      "id": "SSOS-09",
+      "name": "Security",
+      "status": "draft",
+      "steps": [
+        "Threat model",
+        "least privilege",
+        "scan secrets and dependencies",
+        "verify remediation"
+      ],
+      "output": "Security review"
+    },
+    {
+      "id": "SSOS-10",
+      "name": "Release",
+      "status": "draft",
+      "steps": [
+        "Verify CI and QA",
+        "obtain authorization",
+        "back up",
+        "deploy and verify rollback readiness"
+      ],
+      "output": "Release receipt"
+    },
+    {
+      "id": "SSOS-11",
+      "name": "Sales",
+      "status": "draft",
+      "steps": [
+        "Qualify prospects",
+        "verify outreach permission",
+        "record offer and follow-up"
+      ],
+      "output": "CRM record"
+    },
+    {
+      "id": "SSOS-12",
+      "name": "Marketing",
+      "status": "draft",
+      "steps": [
+        "Research customer needs",
+        "verify claims and consent",
+        "review and publish",
+        "measure"
+      ],
+      "output": "Publication links and metrics"
+    },
+    {
+      "id": "SSOS-13",
+      "name": "Finance and purchasing",
+      "status": "draft",
+      "steps": [
+        "Verify budget and authority",
+        "reconcile invoices and receipts",
+        "review exceptions"
+      ],
+      "output": "Reconciled ledger"
+    },
+    {
+      "id": "SSOS-14",
+      "name": "Customer service",
+      "status": "draft",
+      "steps": [
+        "Verify identity and consent",
+        "classify request",
+        "resolve or escalate",
+        "confirm outcome"
+      ],
+      "output": "Case receipt"
+    },
+    {
+      "id": "SSOS-15",
+      "name": "Performance",
+      "status": "draft",
+      "steps": [
+        "Define KPI baseline and target",
+        "collect actuals",
+        "investigate variance"
+      ],
+      "output": "Performance report"
+    },
+    {
+      "id": "SSOS-16",
+      "name": "Knowledge",
+      "status": "draft",
+      "steps": [
+        "Verify sources",
+        "redact sensitive data",
+        "version and review documentation"
+      ],
+      "output": "Approved knowledge record"
+    },
+    {
+      "id": "SSOS-17",
+      "name": "Audit",
+      "status": "draft",
+      "steps": [
+        "Sample evidence",
+        "record nonconformities",
+        "assign corrective action",
+        "verify closure"
+      ],
+      "output": "Audit report"
+    }
+  ],
+  "protocols": [
+    {
+      "id": "AI-001",
+      "name": "Request validation",
+      "status": "draft"
+    },
+    {
+      "id": "AI-002",
+      "name": "Procedure lookup",
+      "status": "draft"
+    },
+    {
+      "id": "AI-003",
+      "name": "Research",
+      "status": "draft"
+    },
+    {
+      "id": "AI-004",
+      "name": "Planning",
+      "status": "draft"
+    },
+    {
+      "id": "AI-005",
+      "name": "Code generation",
+      "status": "draft"
+    },
+    {
+      "id": "AI-006",
+      "name": "Database changes",
+      "status": "draft"
+    },
+    {
+      "id": "AI-007",
+      "name": "API development",
+      "status": "draft"
+    },
+    {
+      "id": "AI-008",
+      "name": "Testing",
+      "status": "draft"
+    },
+    {
+      "id": "AI-009",
+      "name": "Deployment",
+      "status": "draft"
+    },
+    {
+      "id": "AI-010",
+      "name": "Content generation",
+      "status": "draft"
+    },
+    {
+      "id": "AI-011",
+      "name": "Image generation",
+      "status": "draft"
+    },
+    {
+      "id": "AI-012",
+      "name": "Customer communication",
+      "status": "draft"
+    },
+    {
+      "id": "AI-013",
+      "name": "Security",
+      "status": "draft"
+    },
+    {
+      "id": "AI-014",
+      "name": "Performance",
+      "status": "draft"
+    },
+    {
+      "id": "AI-015",
+      "name": "Error recovery",
+      "status": "draft"
+    },
+    {
+      "id": "AI-016",
+      "name": "Audit",
+      "status": "draft"
+    }
+  ]
+}
