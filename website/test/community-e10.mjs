@@ -46,7 +46,7 @@ test('E10 cover original bytes, dimensions, first-party share metadata and BlogP
 test('E10 one sitemap location and card, missed episodes not accidentally released, consent unchanged',async()=>{
  const sitemap=await(await get('/sitemap-public.xml')).text();
  assert.equal(sitemap.split('<loc>'+root+ep+'</loc>').length-1,1);
- assert.equal((sitemap.match(/<loc>/g)||[]).length,39);
+ assert.equal((sitemap.match(/<loc>/g)||[]).length,40);
  assert.doesNotMatch(sitemap,/community-0[78]-/);
  const listing=await(await get('/category/beyond-news/')).text();
  const card=[...listing.matchAll(/<article\b[^>]*ss-editorial-card[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]).find(c=>c.includes(ep));

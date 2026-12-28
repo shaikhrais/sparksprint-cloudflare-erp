@@ -27,7 +27,7 @@ function withEngagementRefresh(base, records, revisionDate) {
    let publicArticle=main.slice(articleStart,articleEnd);
    const byline=/<p class="(?:byline|ss-blog-byline|ss-editorial-date)">[\s\S]*?<\/p>/;
    if(!byline.test(publicArticle))throw Error('Missing article byline '+r.path);
-   const date='<time datetime="'+revisionDate+'">December 27, 2026</time>';
+   const date='<time datetime="'+revisionDate+'">December 28, 2026</time>';
    publicArticle=publicArticle.replace(byline,m=>{
      // Preserve publishing date and remove only obsolete read-duration estimate or previous update.
      let line=m.replace(/ · \d+ min read/g,'');
