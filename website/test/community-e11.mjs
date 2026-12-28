@@ -10,12 +10,12 @@ const get=(path,method='GET',host=root)=>w.fetch(new Request(host+path,{method})
 const page=await get(ep), html=await page.text();
 test('E11 canonical, exact metadata, one H1 and no private notes/offer',()=>{
  assert.equal(page.status,200);
- assert.match(html,/Consent-Based Customer Engagement Automation \| Spark Sprint/);
+ assert.ok(html.includes("<title>"+"Customer Engagement Automation: Consent and Human Handover"+" | Spark Sprint</title>"));
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
  assert.match(html,/<h1>Configure consent-based customer engagement automation<\/h1>/);
  assert.equal((html.match(/<link rel="canonical"/g)||[]).length,1);
  assert.ok(html.includes('href="'+root+ep+'"'));
- assert.match(html,/name="description" content="Configure consent-based customer engagement automation/);
+ assert.ok(html.includes('<meta name="description" content="'+"Configure a safe automation workflow with permission gates, a human review queue, duplicate suppression and a small draft-only pilot before any live sending."+'">'));
  assert.doesNotMatch(html,/Private editorial|SSM-COMMUNITY-E11-WEB-R2|Platinum services|\$99\/month/);
  assert.doesNotMatch(page.headers.get('X-Robots-Tag')||'',/noindex/);
 });
@@ -46,7 +46,7 @@ test('E11 cover original bytes, dimensions, first-party share metadata and BlogP
 test('E11 one sitemap location and card, missed episodes not accidentally released, consent unchanged',async()=>{
  const sitemap=await(await get('/sitemap-public.xml')).text();
  assert.equal(sitemap.split('<loc>'+root+ep+'</loc>').length-1,1);
- assert.equal((sitemap.match(/<loc>/g)||[]).length,39);
+ assert.equal((sitemap.match(/<loc>/g)||[]).length,40);
  assert.doesNotMatch(sitemap,/community-0[78]-/);
  const listing=await(await get('/category/beyond-news/')).text();
  const card=[...listing.matchAll(/<article\b[^>]*ss-editorial-card[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]).find(c=>c.includes(ep));

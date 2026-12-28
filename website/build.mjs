@@ -7,7 +7,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const read = file => fs.readFileSync(path.join(here, file), 'utf8');
 const manifest = JSON.parse(read('release-manifest.json'));
 const assets = read('public-assets.json');
-const editorial = read('src/community-e06.mjs')+'\n'+read('src/community-e09.mjs')+'\n'+read('src/community-e10.mjs')+'\n'+read('src/community-e11.mjs');
+const editorial = read('src/community-e06.mjs')+'\n'+read('src/community-e09.mjs')+'\n'+read('src/community-e10.mjs')+'\n'+read('src/community-e11.mjs')+'\n'+read('src/community-e12.mjs');
 const e06Cover = fs.readFileSync(path.join(here,'assets/blog/community-06-membership-1200.webp'));
 const e09Cover = fs.readFileSync(path.join(here,'assets/blog/community-09-reconnect-1200.webp'));
 if(createHash('sha256').update(e09Cover).digest('hex')!=='e7224972b4314e000abbd2a44d74cd9ce1d8da05e0c464ed4aa3fa43184da68e')throw Error('Episode 09 cover digest differs');
@@ -18,7 +18,7 @@ if(createHash('sha256').update(e11Cover).digest('hex')!=='99a76c32cb9904e1b5a5e1
 const editorialMarker = 'for(const [path,item] of Object.entries(updates)){';
 const baseTail = read('src/production-worker-tail.mjs');
 if (baseTail.split(editorialMarker).length !== 2) throw Error('Editorial insertion point changed');
-const tail = baseTail.replace(editorialMarker, 'addCommunityEpisode6(output, updates, '+JSON.stringify(e06Cover.toString('base64'))+');\naddCommunityEpisode9(output, updates, '+JSON.stringify(e09Cover.toString('base64'))+');\naddCommunityEpisode10(output, updates, '+JSON.stringify(e10Cover.toString('base64'))+');\n'+'addCommunityEpisode11(output, updates, '+JSON.stringify(e11Cover.toString('base64'))+');\n'+editorialMarker);
+const tail = baseTail.replace(editorialMarker, 'addCommunityEpisode6(output, updates, '+JSON.stringify(e06Cover.toString('base64'))+');\naddCommunityEpisode9(output, updates, '+JSON.stringify(e09Cover.toString('base64'))+');\naddCommunityEpisode10(output, updates, '+JSON.stringify(e10Cover.toString('base64'))+');\n'+'addCommunityEpisode11(output, updates, '+JSON.stringify(e11Cover.toString('base64'))+');\naddCommunityEpisode12(output, updates);\n'+editorialMarker);
 const popup = read('src/consultation-popup.mjs').replace(/^export /,'');
 const campaignAssets=JSON.parse(read('../landing/published/base-assets.json'));
 const formModule=campaignAssets['/form.mjs'][0].replace("'./intake.mjs'","'/assets/ss-consultation-intake-v4.mjs'");
@@ -82,8 +82,17 @@ const layoutBaseDigest=createHash('sha256').update(layoutBaseArtifact).digest('h
 if(layoutBaseDigest!==manifest.layoutBaseCandidateSha256)throw Error('Reviewed pre-spacing website artifact changed: '+layoutBaseDigest);
 const spacingEntry='export default withSparkSprintPwa(';
 if(layoutBaseArtifact.split(spacingEntry).length!==2)throw Error('Reviewed spacing wrapper entry changed');
-const artifact=layoutBaseArtifact.replace(spacingEntry,'const SPACING_BASE_WEBSITE=withSparkSprintPwa(')
- + '\n'+read('src/website-spacing.mjs')+'\nexport default withWebsiteSpacing(SPACING_BASE_WEBSITE,{publicPaths:'+JSON.stringify(brandPaths)+',stylesheet:'+JSON.stringify(read('src/website-spacing.css'))+'});\n'+manifest.provenanceComment+'\n';
+const spacingArtifact=layoutBaseArtifact.replace(spacingEntry,'const SPACING_BASE_WEBSITE=withSparkSprintPwa(')
+ + '\n'+read('src/website-spacing.mjs')+'\nexport default withWebsiteSpacing(SPACING_BASE_WEBSITE,{publicPaths:'+JSON.stringify(brandPaths)+',stylesheet:'+JSON.stringify(read('src/website-spacing.css'))+'});\n'+manifest.spacingBaseProvenanceComment+'\n';
+const spacingHash=createHash('sha256').update(spacingArtifact).digest('hex');
+if(spacingHash!==manifest.engagementBaseCandidateSha256)throw Error('Reviewed pre-engagement artifact changed: '+spacingHash);
+const entries=JSON.parse(read('engagement-refresh.json'));
+const safeFields=['path','title','description','hook','heading','body','h1','oldTitle','archiveImage','archiveAlt'];
+if(entries.length!==18||new Set(entries.map(x=>x.path)).size!==18||entries.some(x=>!brandPaths.includes(x.path)||!/^\/assets\/blog\//.test(x.archiveImage)||/<(?:script|iframe|form|style|img)\b|\bon\w+\s*=|javascript:/i.test(x.body)||safeFields.some(k=>typeof x[k]!=='string'||!x[k])))throw Error('Invalid editorial refresh entries');
+const publicEntries=entries.map(x=>Object.fromEntries(safeFields.map(k=>[k,x[k]])));
+const engagementEntry='export default withWebsiteSpacing(';
+if(spacingArtifact.split(engagementEntry).length!==2)throw Error('Reviewed spacing wrapper changed');
+const artifact=spacingArtifact.replace(engagementEntry,'const ENGAGEMENT_BASE_WEBSITE=withWebsiteSpacing(')+'\n'+read('src/engagement-refresh.mjs')+'\nexport default withEngagementRefresh(ENGAGEMENT_BASE_WEBSITE,'+JSON.stringify(publicEntries)+',"2026-12-28");\n'+manifest.provenanceComment+'\n';
 if(gzipSync(artifact).length>3*1024*1024)throw Error('Candidate exceeds reviewed 3 MiB compressed build budget');
 const sha256 = createHash('sha256').update(artifact).digest('hex');
 if (sha256 !== manifest.candidateSha256) throw Error('Release artifact digest differs from manifest. Computed '+sha256+'. Review changes and update candidateSha256 before release.');

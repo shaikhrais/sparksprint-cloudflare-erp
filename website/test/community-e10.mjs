@@ -10,12 +10,12 @@ const get=(path,method='GET',host=root)=>w.fetch(new Request(host+path,{method})
 const page=await get(ep), html=await page.text();
 test('E10 canonical, exact metadata, one H1 and no private notes/offer',()=>{
  assert.equal(page.status,200);
- assert.match(html,/Local Business Cross-Promotion Partnerships \| Spark Sprint/);
+ assert.ok(html.includes("<title>"+"Local Business Partnerships: A Cross-Promotion Pilot"+" | Spark Sprint</title>"));
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
  assert.match(html,/<h1>Build local business cross-promotion partnerships<\/h1>/);
  assert.equal((html.match(/<link rel="canonical"/g)||[]).length,1);
  assert.ok(html.includes('href="'+root+ep+'"'));
- assert.match(html,/name="description" content="Plan local business cross-promotion partnerships/);
+ assert.ok(html.includes('<meta name="description" content="'+"Plan a cross-promotion around a shared customer need, agree responsibilities and costs, keep customer data separate and review a small partnership pilot."+'">'));
  assert.doesNotMatch(html,/Private editorial|SSM-COMMUNITY-E10-WEB-R2|Platinum services|\$99\/month/);
  assert.doesNotMatch(page.headers.get('X-Robots-Tag')||'',/noindex/);
 });
@@ -46,7 +46,7 @@ test('E10 cover original bytes, dimensions, first-party share metadata and BlogP
 test('E10 one sitemap location and card, missed episodes not accidentally released, consent unchanged',async()=>{
  const sitemap=await(await get('/sitemap-public.xml')).text();
  assert.equal(sitemap.split('<loc>'+root+ep+'</loc>').length-1,1);
- assert.equal((sitemap.match(/<loc>/g)||[]).length,39);
+ assert.equal((sitemap.match(/<loc>/g)||[]).length,40);
  assert.doesNotMatch(sitemap,/community-0[78]-/);
  const listing=await(await get('/category/beyond-news/')).text();
  const card=[...listing.matchAll(/<article\b[^>]*ss-editorial-card[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]).find(c=>c.includes(ep));

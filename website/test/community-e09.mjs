@@ -10,12 +10,12 @@ const get=(path,method='GET',host=root)=>w.fetch(new Request(host+path,{method})
 const page=await get(ep), html=await page.text();
 test('E09 canonical, exact metadata, one H1 and no private notes/offer',()=>{
  assert.equal(page.status,200);
- assert.match(html,/Re-engage Inactive Customers Respectfully \| Spark Sprint/);
+ assert.ok(html.includes("<title>"+"Re-engage Inactive Customers: A Permission-Based Plan"+" | Spark Sprint</title>"));
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
  assert.match(html,/<h1>Re-engage inactive customers respectfully<\/h1>/);
  assert.equal((html.match(/<link rel="canonical"/g)||[]).length,1);
  assert.ok(html.includes('href="'+root+ep+'"'));
- assert.match(html,/name="description" content="Learn to re-engage inactive customers respectfully/);
+ assert.ok(html.includes('<meta name="description" content="'+"Define customer inactivity for your buying cycle, check contact permission, send a useful invitation only when appropriate and track genuine return visits."+'">'));
  assert.doesNotMatch(html,/Private editorial|SSM-COMMUNITY-E09-WEB-R2|Platinum services|\$99\/month/);
  assert.doesNotMatch(page.headers.get('X-Robots-Tag')||'',/noindex/);
 });
@@ -46,7 +46,7 @@ test('E09 cover original bytes, dimensions, first-party share metadata and BlogP
 test('E09 one sitemap location and card, missed episodes not accidentally released, consent unchanged',async()=>{
  const sitemap=await(await get('/sitemap-public.xml')).text();
  assert.equal(sitemap.split('<loc>'+root+ep+'</loc>').length-1,1);
- assert.equal((sitemap.match(/<loc>/g)||[]).length,39);
+ assert.equal((sitemap.match(/<loc>/g)||[]).length,40);
  assert.doesNotMatch(sitemap,/community-0[78]-/);
  const listing=await(await get('/category/beyond-news/')).text();
  const card=[...listing.matchAll(/<article\b[^>]*ss-editorial-card[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]).find(c=>c.includes(ep));

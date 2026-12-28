@@ -8,3 +8,7 @@
 - After integration and verification, close/merge any associated PR as appropriate and delete the completed task branch (including its remote branch) after verifying its tip or merged PR is recoverable from main history or an explicit rollback checkpoint. Confirm the branch is absent from the remote list. Do not delete `main`, a branch with unique unmerged changes, or an active deployment/QA/other task branch.
 - If CI, conflicts, release approvals, deployment access, or active branch usage prevent closing a branch, preserve it and report the specific blocker, branch name, commit SHA, and next action. Never bypass protections, force-push main, deploy unverified work, or close a branch merely to reduce the count.
 - A task's completion summary must state main commit, test/deployment outcome, rollback checkpoint, and branches deleted or retained with reasons. Routine safe cleanup is authorized by the owner's standing branch-closure request.
+
+## Mandatory editorial engagement preflight
+
+Before any article, blog, caption, or social creative is generated or changed, read and apply `docs/engagement-first-editorial-standard.md`. Record actual evidence and QA, not merely publication counts. Keep private campaign records and analytics outside the public repository.

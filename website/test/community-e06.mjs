@@ -12,12 +12,12 @@ const get=(path,method='GET',host=root)=>w.fetch(new Request(host+path,{method})
 const page=await get(ep), html=await page.text();
 test('Episode 6 public HTML, single H1, canonical, metadata and no private notes',()=>{
  assert.equal(page.status,200);
- assert.match(html,/Customer membership benefits for local shops \| Spark Sprint Media/);
+ assert.match(html,/Membership Benefits for Local Shops: Value Beyond Discounts \| Spark Sprint/);
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
  assert.match(html,/<h1>Create member benefits customers really value<\/h1>/);
  assert.equal((html.match(/<link rel="canonical"/g)||[]).length,1);
  assert.ok(html.includes('href="'+root+ep+'"'));
- assert.match(html,/name="description" content="Design meaningful customer membership benefits/);
+ assert.match(html,/name="description" content="Configure a useful member benefit, estimate staff capacity/);
  assert.doesNotMatch(html,/Private editorial|SSM-COMMUNITY-E06-WEB-R2|Platinum services|\$99\/month/);
  assert.doesNotMatch(page.headers.get('X-Robots-Tag')||'',/noindex/);
 });
