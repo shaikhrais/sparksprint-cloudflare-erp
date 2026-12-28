@@ -2,13 +2,13 @@
   "worker": "sparksprint-public-website",
   "route": "sparksprint.ca/*",
   "sourceVersion": "d2f5fc89",
-  "rollbackVersion": "aa047e99",
+  "rollbackVersion": "92a80203",
   "previousVersion": "cb330312",
   "compatibilityDate": "2026-12-08",
   "compatibilityFlags": [],
   "publicSitemapCount": 39,
   "recoveredSha256": "0386b7f4533c5afa5ba2dc4aacd76de97e7e7f1f3209c98d1fcccfd47233c377",
-  "candidateSha256": "7273e9a1cd7f9e84c2d351c6fff4a1b8db67df757f4d1ae6402dac56848525af",
+  "candidateSha256": "751fa144e6e03a79fcb02a3eb449fecd625417058b1d035bf5e12f40473721ab",
   "provenanceComment": "// SSM-COMMUNITY-E11-WEB-R2 editorial candidate (2026-12-27 Toronto); preserves spacing V1.",
   "artifact": "website/dist/worker.mjs",
   "brandRollbackVersion": "c9d5a71b",
@@ -23,5 +23,6 @@
   "uploadArtifact": "website/dist/worker.js",
   "pwaCachePolicy": "Static first-party versioned icon/CSS/offline assets only; all dynamic/private/POST/API/chat/contact non-cached; root network-only with static offline fallback",
   "layoutBaseCandidateSha256": "eb5395bde191fd71ebe5141c6cb56a4666296d347703b66de6a7b3c51eb118b8",
-  "layoutBaseProvenanceComment": "// SSM-COMMUNITY-E10-WEB-R2 editorial candidate (2026-12-26 Toronto); preserves Michael/PWA."
+  "layoutBaseProvenanceComment": "// SSM-COMMUNITY-E10-WEB-R2 editorial candidate (2026-12-26 Toronto); preserves Michael/PWA.",
+  "engagementBaseCandidateSha256": "7273e9a1cd7f9e84c2d351c6fff4a1b8db67df757f4d1ae6402dac56848525af"
 }

@@ -10,12 +10,12 @@ const get=(path,method='GET',host=root)=>w.fetch(new Request(host+path,{method})
 const page=await get(ep), html=await page.text();
 test('E11 canonical, exact metadata, one H1 and no private notes/offer',()=>{
  assert.equal(page.status,200);
- assert.match(html,/Consent-Based Customer Engagement Automation \| Spark Sprint/);
+ assert.ok(html.includes("<title>"+"Customer Engagement Automation: Consent and Human Handover"+" | Spark Sprint</title>"));
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
  assert.match(html,/<h1>Configure consent-based customer engagement automation<\/h1>/);
  assert.equal((html.match(/<link rel="canonical"/g)||[]).length,1);
  assert.ok(html.includes('href="'+root+ep+'"'));
- assert.match(html,/name="description" content="Configure consent-based customer engagement automation/);
+ assert.ok(html.includes('<meta name="description" content="'+"Configure a safe automation workflow with permission gates, a human review queue, duplicate suppression and a small draft-only pilot before any live sending."+'">'));
  assert.doesNotMatch(html,/Private editorial|SSM-COMMUNITY-E11-WEB-R2|Platinum services|\$99\/month/);
  assert.doesNotMatch(page.headers.get('X-Robots-Tag')||'',/noindex/);
 });
