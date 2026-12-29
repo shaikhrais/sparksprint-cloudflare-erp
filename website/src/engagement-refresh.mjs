@@ -88,6 +88,7 @@ function withEngagementRefresh(base, records, revisionDate) {
  function sitemap(body){
    return body.replace(/<url>[\s\S]*?<\/url>/g,m=>{
      const p=m.match(/<loc>https:\/\/sparksprint\.ca([^<]+)<\/loc>/)?.[1];
+     if(p===archive)return /<lastmod>[^<]*<\/lastmod>/.test(m)?m.replace(/<lastmod>[^<]*<\/lastmod>/,'<lastmod>2026-12-29</lastmod>'):m.replace('</url>','<lastmod>2026-12-29</lastmod></url>');
      if(!routes.has(p))return m;
      return /<lastmod>[^<]*<\/lastmod>/.test(m)?m.replace(/<lastmod>[^<]*<\/lastmod>/,'<lastmod>'+revisionDate+'</lastmod>'):m.replace('</url>','<lastmod>'+revisionDate+'</lastmod></url>');
    });

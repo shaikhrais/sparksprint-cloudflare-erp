@@ -43,11 +43,11 @@ test('E11 cover original bytes, dimensions, first-party share metadata and BlogP
  assert.equal(createHash('sha256').update(Buffer.from(await res.arrayBuffer())).digest('hex'),'99a76c32cb9904e1b5a5e14e633a946f13b370e651ed5e86d602d98b1f94f651');
  assert.equal(await(await get(image,'HEAD')).text(),'');
 });
-test('E11 one sitemap location and card, missed episodes not accidentally released, consent unchanged',async()=>{
+test('E11 one sitemap location and card, restored episodes each appear once, consent unchanged',async()=>{
  const sitemap=await(await get('/sitemap-public.xml')).text();
  assert.equal(sitemap.split('<loc>'+root+ep+'</loc>').length-1,1);
- assert.equal((sitemap.match(/<loc>/g)||[]).length,40);
- assert.doesNotMatch(sitemap,/community-0[78]-/);
+ assert.equal((sitemap.match(/<loc>/g)||[]).length,42);
+ for(const p of ['/community-07-customer-advocacy-for-small-businesses/','/community-08-small-business-referral-program-design/'])assert.equal(sitemap.split('<loc>https://sparksprint.ca'+p+'</loc>').length-1,1);
  const listing=await(await get('/category/beyond-news/')).text();
  const card=[...listing.matchAll(/<article\b[^>]*ss-editorial-card[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]).find(c=>c.includes(ep));
  assert.ok(card&&card.includes(image)&&card.includes('Episode 11'));

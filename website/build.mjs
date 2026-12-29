@@ -7,7 +7,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const read = file => fs.readFileSync(path.join(here, file), 'utf8');
 const manifest = JSON.parse(read('release-manifest.json'));
 const assets = read('public-assets.json');
-const editorial = read('src/community-e06.mjs')+'\n'+read('src/community-e09.mjs')+'\n'+read('src/community-e10.mjs')+'\n'+read('src/community-e11.mjs')+'\n'+read('src/community-e12.mjs');
+const editorial = read('src/community-e06.mjs')+'\n'+read('src/community-e09.mjs')+'\n'+read('src/community-e10.mjs')+'\n'+read('src/community-e11.mjs')+'\n'+read('src/community-e12.mjs')+'\n'+read('src/community-e07-e08.mjs');
 const e06Cover = fs.readFileSync(path.join(here,'assets/blog/community-06-membership-1200.webp'));
 const e09Cover = fs.readFileSync(path.join(here,'assets/blog/community-09-reconnect-1200.webp'));
 if(createHash('sha256').update(e09Cover).digest('hex')!=='e7224972b4314e000abbd2a44d74cd9ce1d8da05e0c464ed4aa3fa43184da68e')throw Error('Episode 09 cover digest differs');
@@ -18,7 +18,7 @@ if(createHash('sha256').update(e11Cover).digest('hex')!=='99a76c32cb9904e1b5a5e1
 const editorialMarker = 'for(const [path,item] of Object.entries(updates)){';
 const baseTail = read('src/production-worker-tail.mjs');
 if (baseTail.split(editorialMarker).length !== 2) throw Error('Editorial insertion point changed');
-const tail = baseTail.replace(editorialMarker, 'addCommunityEpisode6(output, updates, '+JSON.stringify(e06Cover.toString('base64'))+');\naddCommunityEpisode9(output, updates, '+JSON.stringify(e09Cover.toString('base64'))+');\naddCommunityEpisode10(output, updates, '+JSON.stringify(e10Cover.toString('base64'))+');\n'+'addCommunityEpisode11(output, updates, '+JSON.stringify(e11Cover.toString('base64'))+');\naddCommunityEpisode12(output, updates);\n'+editorialMarker);
+const tail = baseTail.replace(editorialMarker, 'addCommunityEpisode6(output, updates, '+JSON.stringify(e06Cover.toString('base64'))+');\naddCommunityEpisode9(output, updates, '+JSON.stringify(e09Cover.toString('base64'))+');\naddCommunityEpisode10(output, updates, '+JSON.stringify(e10Cover.toString('base64'))+');\n'+'addCommunityEpisode11(output, updates, '+JSON.stringify(e11Cover.toString('base64'))+');\naddCommunityEpisode12(output, updates);\naddCommunityEpisodes7And8(output, updates);\n'+editorialMarker);
 const popup = read('src/consultation-popup.mjs').replace(/^export /,'');
 const campaignAssets=JSON.parse(read('../landing/published/base-assets.json'));
 const formModule=campaignAssets['/form.mjs'][0].replace("'./intake.mjs'","'/assets/ss-consultation-intake-v4.mjs'");
