@@ -17,8 +17,8 @@ test('installable first-party manifest, exact HD icon sizes and identical upload
  const ico=Buffer.from(await(await req('/pwa/favicon-v1.ico')).arrayBuffer());assert.equal(ico.readUInt16LE(2),1);assert.ok(ico.readUInt16LE(4)>=3);
  const release=JSON.parse(readFileSync(new URL('../release-manifest.json',import.meta.url)));const upload=readFileSync(new URL('../dist/worker.js',import.meta.url));assert.equal(createHash('sha256').update(upload).digest('hex'),release.candidateSha256);assert.deepEqual(upload,readFileSync(new URL('../dist/worker.mjs',import.meta.url)));assert.equal(release.pwaBaseCandidateSha256,'8554891deb1b70e5b7b56fa76cea500d7bb1329130fe622d5730095b76c7652f');
 });
-test('all 42 canonical pages retain SEO and receive one PWA discovery set; private/campaign unaffected',async()=>{
- const xml=await(await req('/sitemap-public.xml')).text();const urls=[...xml.matchAll(/<loc>(https:\/\/sparksprint\.ca[^<]*)<\/loc>/g)].map(x=>x[1]);assert.equal(urls.length,42);
+test('all 43 canonical pages retain SEO and receive one PWA discovery set; private/campaign unaffected',async()=>{
+ const xml=await(await req('/sitemap-public.xml')).text();const urls=[...xml.matchAll(/<loc>(https:\/\/sparksprint\.ca[^<]*)<\/loc>/g)].map(x=>x[1]);assert.equal(urls.length,43);
  for(const u of urls){const r=await req(new URL(u).pathname);assert.equal(r.status,200);const h=await r.text();assert.ok(h.includes('<link rel="canonical" href="'+u+'">'),u);assert.equal((h.match(/rel="manifest"/g)||[]).length,1,u);assert.match(h,/href="\/manifest\.webmanifest"/);assert.match(h,/apple-touch-icon-v1\.png/);assert.match(h,/data-ss-pwa-install/);assert.match(h,/worker-src 'self'/);assert.doesNotMatch(h,/data-ss-michael-launch/)}
  const home=await(await req('/')).text();assert.match(home,/id="ss-consultation-dialog"/);assert.match(home,/ss-analytics-consent-v2\.js/);
  const enabled=await(await req('/',{}, {MICHAEL_CHAT_ENABLED:'true',MICHAEL_CHAT_RATE_LIMIT:{limit:async()=>({success:true})}})).text();assert.match(enabled,/id="ss-michael-dialog"/);assert.match(enabled,/data-ss-pwa-install/);

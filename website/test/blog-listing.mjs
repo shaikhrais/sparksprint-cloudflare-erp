@@ -6,7 +6,7 @@ const get=path=>worker.fetch(new Request('https://sparksprint.ca'+path),{},{});
 const html=await (await get('/category/beyond-news/')).text();
 const cards=[...html.matchAll(/<article\b[^>]*ss-editorial-card[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);
 test('every guide has one image, image-first layout, category, heading and action',()=>{
- assert.equal(cards.length,21);
+ assert.equal(cards.length,22);
  for(const card of cards){
   assert.equal((card.match(/<img\b/g)||[]).length,1,card.slice(0,240));
   assert.match(card,/^<article[^>]*><a class="ss-blog-list-image"/);

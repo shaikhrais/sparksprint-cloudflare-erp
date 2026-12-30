@@ -31,9 +31,9 @@ for(const r of rows)test(r.id+' unique canonical, accurate metadata, useful acti
  const pr=await req(r.path,preview);assert.equal(pr.headers.get('x-robots-tag'),'noindex, nofollow');
  assert.ok((await pr.text()).includes('id="ss-practical-configuration"'));
 });
-test('all 18 revised cards and 42 unique canonical sitemap paths kept, E12 once, E07/E08 once',async()=>{
+test('all 18 revised cards and 43 unique canonical sitemap paths kept, E12 once, E07/E08 once',async()=>{
  const archive=await(await req('/category/beyond-news/')).text(), sitemap=await(await req('/sitemap-public.xml')).text();
- const locs=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(locs.length,42);assert.equal(new Set(locs).size,42);
+ const locs=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(locs.length,43);assert.equal(new Set(locs).size,43);
  for(const r of rows){assert.ok(locs.includes(root+r.path));assert.ok(archive.includes(esc(r.title)));assert.ok(sitemap.includes('<loc>'+root+r.path+'</loc><lastmod>2026-12-30</lastmod>'));}
  for(const p of ['/community-07-customer-advocacy-for-small-businesses/','/community-08-small-business-referral-program-design/'])assert.equal(sitemap.split('<loc>https://sparksprint.ca'+p+'</loc>').length-1,1);assert.equal(locs.filter(x=>x.endsWith('/community-12-measure-customer-loyalty-small-business/')).length,1);
 });

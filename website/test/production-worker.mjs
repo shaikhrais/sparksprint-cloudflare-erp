@@ -19,7 +19,8 @@ test('production artifact matches reviewed release digest and provenance comment
   const base=readFileSync(new URL('../dist/worker-before-education.mjs',import.meta.url),'utf8');
   assert.equal(hash(base),manifest.educationBaseCandidateSha256);
   assert.ok(base.endsWith(manifest.provenanceComment+'\n'));
-  assert.ok(source.includes(manifest.provenanceComment+'\n'));assert.match(source,/export default withBlogEducation\(EDUCATION_BASE_WEBSITE,/);
+  assert.ok(source.includes(manifest.provenanceComment+'\n'));assert.match(readFileSync(new URL('../dist/worker-before-growth.mjs',import.meta.url),'utf8'),/export default withBlogEducation\(EDUCATION_BASE_WEBSITE,/);
+  assert.equal(hash(readFileSync(new URL('../dist/worker-before-growth.mjs',import.meta.url),'utf8')),manifest.growthBaseCandidateSha256);assert.match(source,/export default withCommunityGrowth\(GROWTH_BASE_WEBSITE,/);
   assert.equal(manifest.sourceVersion,'d2f5fc89');
 });
 test('all production sitemap entries load, self-canonicalize and permit indexing', async () => {

@@ -32,9 +32,9 @@ for(const [n,p] of [[7,paths[1]],[8,paths[2]]]){
 test('all twelve episodes in numeric order, every restored link unique and neighbours linked',async()=>{
  const listing=await(await get('/category/beyond-news/')).text();
  const cards=[...listing.matchAll(/<article\b[^>]*ss-editorial-card[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);
- assert.equal(cards.length,21);assert.deepEqual(cards.map(c=>Number((c.match(/Episode\s+(\d+)/)||[])[1])).filter(Number.isFinite),[1,2,3,4,5,6,7,8,9,10,11,12]);
+ assert.equal(cards.length,22);assert.deepEqual(cards.map(c=>Number((c.match(/Episode\s+(\d+)/)||[])[1])).filter(Number.isFinite),[1,2,3,4,5,6,7,8,9,10,11,12]);
  const xml=await(await get('/sitemap-public.xml')).text();
- const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,42);assert.equal(new Set(urls).size,42);
+ const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,43);assert.equal(new Set(urls).size,43);
  for(const p of paths.slice(1,3)){assert.equal(cards.filter(c=>c.includes(p)).length,1);assert.equal(urls.filter(u=>u===root+p).length,1);assert.ok(xml.includes('<loc>'+root+p+'</loc><lastmod>2026-12-30</lastmod>'));}
  assert.ok(xml.includes('<loc>'+root+'/category/beyond-news/</loc><lastmod>2026-12-30</lastmod>'));
  for(const [i,j] of [[0,1],[1,0],[1,2],[2,1],[2,3],[3,2]])assert.ok((await(await get(paths[i])).text()).includes('href="'+paths[j]+'"'));

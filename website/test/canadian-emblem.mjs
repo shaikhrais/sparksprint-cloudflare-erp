@@ -9,7 +9,8 @@ test('identical self-hosted gold mark across all public sitemap pages, not priva
  const sitemap=await(await get('/sitemap-public.xml')).text();
  const paths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
  const approved=JSON.parse(readFileSync(new URL('../assets/brand/public-paths.json',import.meta.url),'utf8'));
- assert.deepEqual(paths,approved);
+ const growth=JSON.parse(readFileSync(new URL('../community-growth-e01.json',import.meta.url),'utf8'));
+ assert.deepEqual(paths,[...approved,growth.path]);
  for(const path of paths){const res=await get(path);assert.equal(res.status,200);const html=await res.text();assert.equal((html.match(/class="ss-canada-emblem"/g)||[]).length,1,path);assert.match(html,/<img class="ss-canada-emblem" src="\/assets\/brand\/made-in-canada-gold-v1\.webp" alt="Made in Canada"/);assert.match(html,/href="\/assets\/brand\/emblem-v1\.css"/);assert.match(html,/class="brand-assessment" href="\/offers\/">Free Assessment/);assert.match(html,/ss-feature-notice/);}
  const privateResponse=await get('/my-account/');assert.equal(privateResponse.status,404);assert.doesNotMatch(await privateResponse.text(),/ss-canada-emblem/);
 });

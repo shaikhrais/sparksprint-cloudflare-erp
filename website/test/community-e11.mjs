@@ -46,7 +46,7 @@ test('E11 cover original bytes, dimensions, first-party share metadata and BlogP
 test('E11 one sitemap location and card, restored episodes each appear once, consent unchanged',async()=>{
  const sitemap=await(await get('/sitemap-public.xml')).text();
  assert.equal(sitemap.split('<loc>'+root+ep+'</loc>').length-1,1);
- assert.equal((sitemap.match(/<loc>/g)||[]).length,42);
+ assert.equal((sitemap.match(/<loc>/g)||[]).length,43);
  for(const p of ['/community-07-customer-advocacy-for-small-businesses/','/community-08-small-business-referral-program-design/'])assert.equal(sitemap.split('<loc>https://sparksprint.ca'+p+'</loc>').length-1,1);
  const listing=await(await get('/category/beyond-news/')).text();
  const card=[...listing.matchAll(/<article\b[^>]*ss-editorial-card[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]).find(c=>c.includes(ep));
