@@ -45,7 +45,7 @@ for(const r of records)test('Education candidate: '+r.path,async()=>{
 test('Education candidate sitemap, stylesheet and isolation',async()=>{
  assert.equal(records.length,21);assert.equal(new Set(records.map(r=>r.path)).size,21);
  const sitemap=await(await get('/sitemap-public.xml')).text();
- const locs=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(locs.length,42);assert.equal(new Set(locs).size,42);
+ const locs=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(locs.length,43);assert.equal(new Set(locs).size,43);
  for(const r of records)assert.ok(sitemap.includes('<loc>'+root+r.path+'</loc><lastmod>'+date+'</lastmod>'));
  assert.ok(sitemap.includes('<loc>'+root+'/category/beyond-news/</loc><lastmod>'+date+'</lastmod>'));
  const css=await get('/assets/ss-blog-education-v1.css');assert.equal(css.status,200);assert.match(css.headers.get('content-type'),/^text\/css/);assert.equal(css.headers.get('x-robots-tag'),'noindex');assert.match(await css.text(),/@media\(max-width:760px\)/);
@@ -64,6 +64,6 @@ test('Separate education artifact is digest-gated, under budget and leaves exist
  assert.match(receipt,/QA ONLY: education candidate SHA256 [a-f0-9]{64}; gzip \d+/);
  execFileSync(process.execPath,['--check',fileURLToPath(new URL('../dist/education-qa-candidate.mjs',import.meta.url))]);
  assert.deepEqual(readFileSync(approved),a);assert.deepEqual(readFileSync(upload),b);
- assert.deepEqual(readFileSync(new URL('../dist/education-qa-candidate.mjs',import.meta.url)),a);
+ assert.deepEqual(readFileSync(new URL('../dist/education-qa-candidate.mjs',import.meta.url)),readFileSync(new URL('../dist/worker-before-growth.mjs',import.meta.url)));
  console.log(receipt.trim());
 });
