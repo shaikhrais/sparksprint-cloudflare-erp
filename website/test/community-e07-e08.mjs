@@ -12,9 +12,9 @@ for(const [n,p] of [[7,paths[1]],[8,paths[2]]]){
   assert.equal((h.match(/<h1\b/g)||[]).length,1);
   assert.equal(h.split('<link rel="canonical" href="'+root+p+'">').length,2);
   assert.equal((h.match(/<meta name="description"/g)||[]).length,1);
-  assert.match(h,/Published <time datetime="2026-12-29">December 29, 2026<\/time>/);
+  assert.match(h,/Published <time datetime="2026-12-30">December 30, 2026<\/time>/);
   const graph=[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{const x=JSON.parse(m[1]);return x['@graph']||[x]});
-  const items=graph.filter(x=>x['@type']==='BlogPosting');assert.equal(items.length,1);assert.equal(items[0].url,root+p);assert.equal(items[0].datePublished,'2026-12-29');assert.equal(items[0].dateModified,'2026-12-29');
+  const items=graph.filter(x=>x['@type']==='BlogPosting');assert.equal(items.length,1);assert.equal(items[0].url,root+p);assert.equal(items[0].datePublished,'2026-12-30');assert.equal(items[0].dateModified,'2026-12-30');
   assert.doesNotMatch(h,/Private editorial|Private release-ready|SSM-COMMUNITY-E0[78]-WEB-R|\$99\/month|Platinum services/i);
   assert.match(h,/fictional|illustrative/i);assert.match(h,n===7?/advocacy permission register/:/referral verification decision/);
   const main=h.match(/<main\b[\s\S]*?<\/main>/)[0];assert.ok(main.replace(/<[^>]+>/g,' ').split(/\s+/).length>1000);
@@ -35,8 +35,8 @@ test('all twelve episodes in numeric order, every restored link unique and neigh
  assert.equal(cards.length,21);assert.deepEqual(cards.map(c=>Number((c.match(/Episode\s+(\d+)/)||[])[1])).filter(Number.isFinite),[1,2,3,4,5,6,7,8,9,10,11,12]);
  const xml=await(await get('/sitemap-public.xml')).text();
  const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,42);assert.equal(new Set(urls).size,42);
- for(const p of paths.slice(1,3)){assert.equal(cards.filter(c=>c.includes(p)).length,1);assert.equal(urls.filter(u=>u===root+p).length,1);assert.ok(xml.includes('<loc>'+root+p+'</loc><lastmod>2026-12-29</lastmod>'));}
- assert.ok(xml.includes('<loc>'+root+'/category/beyond-news/</loc><lastmod>2026-12-29</lastmod>'));
+ for(const p of paths.slice(1,3)){assert.equal(cards.filter(c=>c.includes(p)).length,1);assert.equal(urls.filter(u=>u===root+p).length,1);assert.ok(xml.includes('<loc>'+root+p+'</loc><lastmod>2026-12-30</lastmod>'));}
+ assert.ok(xml.includes('<loc>'+root+'/category/beyond-news/</loc><lastmod>2026-12-30</lastmod>'));
  for(const [i,j] of [[0,1],[1,0],[1,2],[2,1],[2,3],[3,2]])assert.ok((await(await get(paths[i])).text()).includes('href="'+paths[j]+'"'));
  assert.match(await(await get('/')).text(),/ss-analytics-consent-v2\.js/);
 });

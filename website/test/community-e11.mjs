@@ -22,7 +22,7 @@ test('E11 canonical, exact metadata, one H1 and no private notes/offer',()=>{
 test('E11 navigation, one accessible table, author, date and consultation CTA',async()=>{
  const toc=html.match(/<nav class="toc"[^>]*>[\s\S]*?<\/nav>/)[0];
  const targets=[...toc.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);
- assert.equal(targets.length,5);
+ assert.equal(targets.length,7);
  for(const id of targets) assert.ok(html.includes('id="'+id+'"'),id);
  assert.equal((html.match(/<table>/g)||[]).length,1);
  assert.equal((html.match(/class="table-wrap" tabindex="0" role="region"/g)||[]).length,1);

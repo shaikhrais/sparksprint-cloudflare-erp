@@ -24,7 +24,7 @@ test('Episode 6 public HTML, single H1, canonical, metadata and no private notes
 test('Six TOC destinations resolve and published content includes table, author, date and CTA',()=>{
  const toc=html.match(/<nav class="toc"[^>]*>[\s\S]*?<\/nav>/)[0];
  const targets=[...toc.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);
- assert.equal(targets.length,6);
+ assert.equal(targets.length,8);
  for(const id of targets) assert.ok(html.includes('id="'+id+'"'),id);
  assert.match(html,/<table>/);assert.match(html,/time datetime="2026-12-22"/);
  assert.match(html,/Spark Sprint Media<\/a> · Published/);assert.match(html,/book-a-marketing-consultation/);

@@ -23,7 +23,7 @@ for(const r of rows)test(r.id+' unique canonical, accurate metadata, useful acti
  assert.equal((main.match(/<figure\b/g)||[]).length,1);assert.match(main,/book-a-marketing-consultation/);
  const blocks=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{const x=JSON.parse(m[1]);return x['@graph']||[x]});
  const article=blocks.filter(x=>x['@type']==='BlogPosting');
- assert.equal(article.length,1);assert.equal(article[0].dateModified,'2026-12-28');assert.equal(article[0].description,r.description);
+ assert.equal(article.length,1);assert.equal(article[0].dateModified,'2026-12-30');assert.equal(article[0].description,r.description);
  if(r.id.startsWith('E'))assert.equal(article[0].datePublished,'2026-12-'+(16+Number(r.id.slice(1))));
  for(const m of r.body.matchAll(/href=['"](\/[^'"]+)['"]/g))assert.equal((await req(m[1])).status,200,m[1]);
  const asset=await req(r.archiveImage);assert.equal(asset.status,200);assert.match(asset.headers.get('content-type'),/^image\//);
@@ -34,7 +34,7 @@ for(const r of rows)test(r.id+' unique canonical, accurate metadata, useful acti
 test('all 18 revised cards and 42 unique canonical sitemap paths kept, E12 once, E07/E08 once',async()=>{
  const archive=await(await req('/category/beyond-news/')).text(), sitemap=await(await req('/sitemap-public.xml')).text();
  const locs=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(locs.length,42);assert.equal(new Set(locs).size,42);
- for(const r of rows){assert.ok(locs.includes(root+r.path));assert.ok(archive.includes(esc(r.title)));assert.ok(sitemap.includes('<loc>'+root+r.path+'</loc><lastmod>2026-12-28</lastmod>'));}
+ for(const r of rows){assert.ok(locs.includes(root+r.path));assert.ok(archive.includes(esc(r.title)));assert.ok(sitemap.includes('<loc>'+root+r.path+'</loc><lastmod>2026-12-30</lastmod>'));}
  for(const p of ['/community-07-customer-advocacy-for-small-businesses/','/community-08-small-business-referral-program-design/'])assert.equal(sitemap.split('<loc>https://sparksprint.ca'+p+'</loc>').length-1,1);assert.equal(locs.filter(x=>x.endsWith('/community-12-measure-customer-loyalty-small-business/')).length,1);
 });
 test('no private, API, campaign, homepage, non-GET or unknown host receives editorial content',async()=>{
