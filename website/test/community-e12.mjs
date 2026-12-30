@@ -17,7 +17,7 @@ test('E12 distinct canonical, exact metadata, public-only content and no bogus m
 });
 test('E12 accessible table, configuration, verified internal links and CTA',async()=>{
  const toc=h.match(/<nav class="toc"[\s\S]*?<\/nav>/)[0];
- const ids=[...toc.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,6);
+ const ids=[...toc.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,7);
  for(const id of ids)assert.ok(h.includes('id="'+id+'"'));
  assert.equal((h.match(/class="table-wrap" tabindex="0" role="region"/g)||[]).length,2);
  assert.match(h,/denominator is known and positive/);
@@ -28,7 +28,7 @@ test('E12 accessible table, configuration, verified internal links and CTA',asyn
 test('E12 dates, first-party share image and preview noindex',async()=>{
  const schemas=[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{const s=JSON.parse(m[1]);return s['@graph']||[s]});
  const article=schemas.find(x=>x['@type']==='BlogPosting');
- assert.equal(article.datePublished,'2026-12-28');assert.equal(article.dateModified,'2026-12-28');
+ assert.equal(article.datePublished,'2026-12-28');assert.equal(article.dateModified,'2026-12-30');
  assert.equal(article.url,root+ep);assert.equal(article.image.url,root+cover);
  assert.match(h,/Illustrative editorial image reused from Episode 11/);
  const img=await get(cover);assert.equal(img.status,200);assert.match(img.headers.get('content-type'),/image\/webp/);
@@ -37,10 +37,10 @@ test('E12 dates, first-party share image and preview noindex',async()=>{
 });
 test('E12 exactly one archive card and sitemap URL; prior 18 refreshes not lost',async()=>{
  const s=await(await get('/sitemap-public.xml')).text();
- assert.equal((s.match(/<loc>/g)||[]).length,40);assert.equal(s.split('<loc>'+root+ep+'</loc>').length-1,1);
- assert.doesNotMatch(s,/community-0[78]-/);
+ assert.equal((s.match(/<loc>/g)||[]).length,42);assert.equal(s.split('<loc>'+root+ep+'</loc>').length-1,1);
+ for(const p of ['/community-07-customer-advocacy-for-small-businesses/','/community-08-small-business-referral-program-design/'])assert.equal(s.split('<loc>https://sparksprint.ca'+p+'</loc>').length-1,1);
  const a=await(await get('/category/beyond-news/')).text();
  const cards=[...a.matchAll(/<article\b[^>]*ss-editorial-card[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);
- assert.equal(cards.length,19);assert.equal(cards.filter(c=>c.includes(ep)).length,1);
+ assert.equal(cards.length,21);assert.equal(cards.filter(c=>c.includes(ep)).length,1);
  assert.match(await(await get('/')).text(),/ss-analytics-consent-v2\.js/);
 });

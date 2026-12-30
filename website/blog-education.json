@@ -1,0 +1,149 @@
+[
+  {
+    "path": "/the-digital-marketing-revolution-is-here-is-here-now/",
+    "outcome": "Choose one local service and a measurable enquiry goal.",
+    "scenario": "A Hamilton bicycle repair shop has a service guide with 100 impressions but no verified enquiries. Assume nothing about the cause. Ask a staff member to find repair availability and the booking action on a phone.",
+    "task": "List service, actual service area, customer question, responsible person and review date.",
+    "answer": "A useful plan prioritizes a specific customer task and a reliable response, not a new city page for every neighbourhood."
+  },
+  {
+    "path": "/onward-our-award-winning-creative-campaign/",
+    "outcome": "Turn a customer question into a campaign brief.",
+    "scenario": "A café hears that customers do not know when pre-orders close. Compare a logo-only promotion with a short demonstration of how to reserve a pickup slot.",
+    "task": "Write two truthful hooks, one useful answer, one same-destination CTA and one relevant outcome to review.",
+    "answer": "The stronger brief makes the task clear before asking for a purchase. Compare equivalent organic windows; do not infer sales from likes."
+  },
+  {
+    "path": "/do-ppc-ninjas-really-exist/",
+    "outcome": "Calculate a hypothetical test ceiling without spending.",
+    "scenario": "A shop sets an illustrative CAD $120 maximum total test budget and expects to review six qualified enquiries; actual outcome is unknown.",
+    "task": "Divide the ceiling by the target count to obtain a planning cost per enquiry. Define what qualifies, who reviews and when to stop.",
+    "answer": "$120 ÷ 6 = $20 per intended enquiry, not an achieved cost or a recommendation to start ads. Verify landing and tracking first."
+  },
+  {
+    "path": "/case-study-how-to-improve-your-seo-scores/",
+    "outcome": "Separate search visibility from search clicks.",
+    "scenario": "Fictional page A has 500 impressions and 0 clicks; page B has 50 impressions and 2 clicks in the same window.",
+    "task": "Calculate each CTR; choose a title/intent check for A before rewriting both pages.",
+    "answer": "A = 0%; B = 4%. B's sample is small; inspect query fit, position and snippet before making causal claims."
+  },
+  {
+    "path": "/fun-fun-and-more-fun-come-work-at-beyond/",
+    "outcome": "Write a website acceptance criterion a developer can test.",
+    "scenario": "Customers of a local shop need to know pickup hours and how to contact the team from a phone.",
+    "task": "Write one task, expected outcome, device, owner and pass/fail evidence.",
+    "answer": "Example: On a phone, a visitor can find current pickup hours and reach the contact option without a broken link. Do not submit a fake lead."
+  },
+  {
+    "path": "/lets-party-our-end-of-the-year-celebration/",
+    "outcome": "Choose one improvement from a monthly report.",
+    "scenario": "A fictional shop has 20 website contact clicks and 4 confirmed qualified enquiries. The records cannot prove that the four came from the clicks.",
+    "task": "Write each metric, source, period, definition and next investigation in separate rows.",
+    "answer": "Do not calculate a conversion rate linking unmatched populations. Investigate enquiry source and response ownership first."
+  },
+  {
+    "path": "/always-learn-from-experience-and-past-mistakes/",
+    "outcome": "Test an actual customer journey before redesigning.",
+    "scenario": "Imagine a customer wants to arrange a repair on a phone; the site explains services but the contact button is below a long gallery.",
+    "task": "Time a consenting staff test from homepage to a usable contact option; record the point of friction and expected result.",
+    "answer": "Move or clarify the contact route only after verifying the problem; repeat the same task after the change without submitting real data."
+  },
+  {
+    "path": "/the-weekly-podcast-design-meets-technology/",
+    "outcome": "Translate business usability into technical acceptance tests.",
+    "scenario": "A shop publishes a page with a wide price comparison table. Desktop looks correct, but a mobile reader must scroll the entire page horizontally.",
+    "task": "Write a mobile width, expected no document overflow, keyboard focus and table-specific scrolling check.",
+    "answer": "A responsive table may scroll inside its own labelled container. The rest of the page must remain within the screen."
+  },
+  {
+    "path": "/will-there-be-a-future-post-facebook/",
+    "outcome": "Design a customer-value message for two different channels.",
+    "scenario": "A bookstore wants to explain how to reserve a place in an optional reading group.",
+    "task": "Create an image-led summary for Instagram and a practical question plus verified guide link for Facebook. Name the account and planned date.",
+    "answer": "The two posts should solve the same customer question in platform-appropriate ways. Do not claim a sent post or link without verification."
+  },
+  {
+    "path": "/customer-retention-for-small-businesses/",
+    "outcome": "Identify one reason customers do not return.",
+    "scenario": "A repair shop discovers that customers ask how to prepare for a second visit and do not know the next step.",
+    "task": "Write one friction point, one staff-owned improvement, the eligible customer group and a repeat-visit comparison window.",
+    "answer": "Give customers a clear next step; measure actual comparable return visits rather than assuming another discount solves the problem."
+  },
+  {
+    "path": "/community-02-understand-small-business-customers/",
+    "outcome": "Convert customer feedback into a specific service decision.",
+    "scenario": "Five fictional customers mention unclear collection hours; two mention parking. This is an illustration, not a survey result.",
+    "task": "Record each theme, count, channel, uncertainty, proposed improvement and assigned owner. Choose only one change to test.",
+    "answer": "Clarifying collection hours is a reasonable low-cost hypothesis. Seven comments do not represent all customers."
+  },
+  {
+    "path": "/community-03-local-business-customer-community/",
+    "outcome": "Design a small community activity with a clear benefit.",
+    "scenario": "A local stationery shop considers a 30-minute planning workshop with six available places.",
+    "task": "Write the audience, purpose, capacity, voluntary signup method, host and review question.",
+    "answer": "Deliver useful learning independent of whether participants purchase. If demand exceeds capacity, use a clearly explained waitlist."
+  },
+  {
+    "path": "/community-04-customer-communication-channels-for-small-business/",
+    "outcome": "Design a communication workflow staff can maintain.",
+    "scenario": "A café has one phone and one email inbox, but no reply owner during a busy shift.",
+    "task": "Define a service enquiry route, an optional marketing choice, reply owner, backup person, and handover time.",
+    "answer": "A purchase or service enquiry does not by itself establish permission for marketing. Reply to the service request and verify the appropriate opt-in separately."
+  },
+  {
+    "path": "/community-05-small-business-loyalty-program-design/",
+    "outcome": "Evaluate whether a loyalty reward is affordable.",
+    "scenario": "Fictional shop earns CAD $4 contribution per qualifying visit before rewards. A reward costs CAD $6 to fulfil after five visits.",
+    "task": "Calculate total contribution before and after reward; list ignored costs, redemption rules and review date.",
+    "answer": "5 × $4 − $6 = $14 under the illustrative assumptions, not incremental profit. Set realistic eligibility and check actual costs."
+  },
+  {
+    "path": "/community-06-customer-membership-benefits-for-local-shops/",
+    "outcome": "Calculate capacity before promising a membership benefit.",
+    "scenario": "An illustrative workshop has CAD $45 fixed staff cost and CAD $3 variable cost per attendee.",
+    "task": "Compare full capacity at 8 attendees against 4. Write one capacity rule and a waitlist plan.",
+    "answer": "8: $69 total / 8 = about $8.63 each; 4: $57 / 4 = $14.25 each. No guarantee of attendance or profit."
+  },
+  {
+    "path": "/community-07-customer-advocacy-for-small-businesses/",
+    "outcome": "Design an ethical advocacy request.",
+    "scenario": "A happy customer offers to tell friends about a local shop, but has not agreed to a public photo or testimonial.",
+    "task": "Draft a neutral feedback invitation and a separate permission request for public reuse. Record what may be reused and where.",
+    "answer": "Do not reward praise or selectively request positive reviews. Ask for honest experience and respect the customer's choice."
+  },
+  {
+    "path": "/community-08-small-business-referral-program-design/",
+    "outcome": "Design a referral without collecting a friend's private details.",
+    "scenario": "A customer wants to recommend a shop to someone who is not a customer yet.",
+    "task": "Write a shareable invitation, voluntary recipient action, referral verification rule, possible cost and fraud check.",
+    "answer": "Let the friend decide whether to contact the business. Do not collect their contact details or treat a referral reward as a review incentive."
+  },
+  {
+    "path": "/community-09-re-engage-inactive-customers-respectfully/",
+    "outcome": "Choose who is eligible for a respectful re-engagement message.",
+    "scenario": "Three example profiles: opted in and genuinely inactive; recently purchased; opted out.",
+    "task": "Classify each as review eligible, exclude, or suppress. Record permission and the business-specific inactivity period.",
+    "answer": "Only the first is potentially eligible after all consent and relevance checks. Exclude recent purchases; suppress opt-outs."
+  },
+  {
+    "path": "/community-10-local-business-cross-promotion-partnerships/",
+    "outcome": "Plan a useful joint activity without sharing customer lists.",
+    "scenario": "A café and bookstore consider a small reading event with ten seats, each providing different resources.",
+    "task": "Write partner owner, capacity, costs, public signup, cancellations and aggregate review measures.",
+    "answer": "The partners agree responsibilities and customer benefit before promotion. Keep customer records separate unless an authorized basis allows sharing."
+  },
+  {
+    "path": "/community-11-consent-based-customer-engagement-automation/",
+    "outcome": "Test three negative paths in a draft automation workflow.",
+    "scenario": "Example rules: suppress an opted-out customer, prevent a duplicate send, and route an unresolved reply to a human.",
+    "task": "Write input, expected output and observed result for each in a test worksheet. Use fictional records only.",
+    "answer": "The expected outcomes are no send, no duplicate, and human handover. Stop if any check fails; do not activate a live workflow to test."
+  },
+  {
+    "path": "/community-12-measure-customer-loyalty-small-business/",
+    "outcome": "Compare return rates without confusing counts and causation.",
+    "scenario": "Two fictional fully observed cohorts have matching 30-day definitions: 18 of 60 returned in month A, and 24 of 80 in month B.",
+    "task": "Calculate both proportions; copy the fields: cohort, follow-up, numerator, denominator, rate, source, limitation and next action.",
+    "answer": "Both are 30%. The count rose but the rate did not. No incremental result is proven. If the denominator is unknown, mark the rate unavailable."
+  }
+]
