@@ -1,0 +1,21 @@
+// Separate QA candidate only: does not replace the approved upload artifact.
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
+const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+const manifest=JSON.parse(read('./release-manifest.json'));
+const original=read('./dist/worker.mjs');
+const hash=s=>createHash('sha256').update(s).digest('hex');
+if(hash(original)!==manifest.candidateSha256)throw Error('Reviewed base artifact changed');
+const marker='export default withEngagementRefresh(';
+if(original.split(marker).length!==2)throw Error('Reviewed wrapper entry changed');
+const revisionDate=process.argv[2];
+if(!/^20\d{2}-\d{2}-\d{2}$/.test(revisionDate||''))throw Error('Supply intended Toronto release date; QA only, re-date if delayed');
+const records=JSON.parse(read('./blog-education.json'));
+if(records.length!==21||new Set(records.map(r=>r.path)).size!==21)throw Error('Invalid article scope');
+const source=read('./src/blog-education.mjs').replace(/^export function /m,'function ');
+const candidate=original.replace(marker,'const EDUCATION_BASE_WEBSITE=withEngagementRefresh(')+'\n'+source+'\nexport default withBlogEducation(EDUCATION_BASE_WEBSITE,'+JSON.stringify(records)+','+JSON.stringify(revisionDate)+');\n';
+const bytes=gzipSync(candidate).length;
+if(bytes>3*1024*1024)throw Error('Education candidate exceeds reviewed 3 MiB compressed budget: '+bytes);
+writeFileSync(new URL('./dist/education-qa-candidate.mjs',import.meta.url),candidate);
+console.log('QA ONLY: education candidate SHA256 '+hash(candidate)+'; gzip '+bytes+'; date '+revisionDate+'; existing upload unchanged. Do not deploy without exact reviewed manifest, responsive preview, provenance, current dates and rollback.');

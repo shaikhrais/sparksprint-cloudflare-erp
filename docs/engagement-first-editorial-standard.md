@@ -28,3 +28,13 @@ Source-managed change, exact pre-change SHA and active rollback, duplicate/canon
 Relevant official search guidance:
 - https://developers.google.com/search/docs/fundamentals/creating-helpful-content
 - https://support.google.com/webmasters/answer/10268906?hl=en
+
+
+## EDUCATION-FIRST and OpenSEO checks (Dec 30 Toronto)
+
+- Before writing, state what the small-business owner will be able to understand, configure and measure. Teach one distinct decision rather than adding text for length.
+- Use a visible, semantic **Table of contents** near the article opening, before the cover and substantive headings. Generate it from the actual H2 headings including configuration and learning exercise. Preserve existing anchors; test each link resolves once. Verify desktop and mobile layout, readable spacing, keyboard focus and sticky navigation offset.
+- Add original practical learning: a named outcome, clearly hypothetical realistic scenario, a copyable worksheet/exercise, and an explained answer or decision rule. Include assumptions, why the configuration works and when it may not work. Use a purposeful table, diagram or rights-verified image only when it makes the idea clearer; do not equate volume or visuals with usefulness.
+- Keep the established SEO checks (unique title/description, canonical, crawlable links, one H1, structured data, truthful dates, image alt text, sitemap and consent). For educational depth, assess specificity/accuracy, application, explanation and self-check individually; record missing evidence rather than guessing a score. No keyword quotas or fabricated results.
+- OpenSEO: the selected no-cost self-hosted option for evaluation is https://github.com/alexsilver8/open-seo (MIT). Review the exact release, dependencies, permissions and local-only settings before installing; use only public Spark Sprint URLs, read-only crawls, bounded concurrency, no authenticated routes, no submissions, no paid search data/API. Do not equate any tool's score with rankings or engagement. Record scanner version, crawl date, URLs, results and limitations. The existing first-party QA remains mandatory, and is **not** an OpenSEO run. A separate hosted commercial OpenSEO service or paid data is not authorized. See https://developers.google.com/search/docs/fundamentals/creating-helpful-content for Google guidance.
+- The Dec 30 QA candidate introduces unique exercises across 21 canonical articles (19 previously live; two missing E07/E08 in PR #17). No production publication without actual date reconciliation, exact source-managed build digest, protected responsive preview, CI, current rollback and post-release validation. Existing source-managed release artifact remains unchanged during QA.
