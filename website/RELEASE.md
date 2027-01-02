@@ -286,3 +286,35 @@ node website/qa/professional/export-preview.mjs /owner-local/professional-curren
 ```
 
 Reviewed candidate SHA-256 `2fbdef8633bf1c0b07bd5468679d534d52dc429e263a4f5c3ee46706e137734a`; 4,722,328 bytes, 3,137,142 bytes default gzip (8,586 bytes below unchanged cap). Independent second build matched byte-for-byte. Seven out of seven exact-current runtime tests passed: 43 original canonical responses (gate on/off), 66 original assets, normalized exact current shells, 46 sitemap entries, new routes and private preview noindex, route/consent/CTA/HEAD policy, fixture-only public Michael response, unchanged campaign/private/PWA/API. All outbound fetches were locally stubbed. Existing 126 baseline tests and five initial candidate tests previously passed. Offline static owner review export includes four original public mains and styles, no live forms/scripts/tracking/credentials or Worker source; illustrative preview header and disabled live actions. Browser layout and actual deployed acceptance remain unverified because local Chromium installation was blocked; no claim of screenshots or live release. Before protected immutable staging, verify active version is still exact original, scoped release authority, current bindings/compatibility/version settings, no route/Access change, and source digest; use hosted preview and actual visual and consent/consultation QA, then promote only with owner authorization and keep exact rollback. Existing worker/route remains untouched and no new external spend.
+
+### Useful interaction refinement — January 2, 2027 (owner design references)
+
+Applied the design principles discussed from the owner's reels and the MIT-licensed premium-site-audit reference (https://github.com/ashukumar-tech/premium-site-audit-skill). No external skill scripts, packages, paid templates, CDN scripts or provider services installed or executed. Original same-origin JavaScript and CSS implement two native horizontally scrollable industry/service carousels: all real route links remain accessible, previous/next controls have a real position/count, controls hide when there is nothing to scroll, keyboard ArrowLeft/ArrowRight/Home/End work when the track itself is focused, focus is retained at boundaries via aria-disabled, no autoplay, reduced-motion preference respected. A native disclosure exposes a clearly labeled illustrative Michael handoff without sending messages or implying live responses. Existing consultation, consent, Michael and PWA flow were not rewritten. The CSS/JS module is added only to intended professional pages (JS only homepage).
+
+The unchanged exact active source SHA and lossless dedup gate remain mandatory. Rebuild with:
+```sh
+node website/professional-live-candidate.mjs /owner-local/worker.js /owner-local/professional-current-micro.mjs --industry --micro
+SPARK_EXACT_ACTIVE_SOURCE=/owner-local/worker.js SPARK_EXACT_CANDIDATE_SOURCE=/owner-local/professional-current-micro.mjs node --test website/qa/professional/live-current.test.mjs website/qa/professional/micro.test.mjs
+node website/qa/professional/export-preview.mjs /owner-local/professional-current-micro.mjs /owner-local/public-design-preview-interactive
+python website/qa/professional/browser-interactive.py /owner-local/public-design-preview-interactive --screenshots /owner-local/micro-screenshots
+```
+Candidate SHA-256 `a9c5901e3711e72a318ac63f87ce33edd6d8e1aa6057d3957376c1842352ec3b` (4,732,223 bytes; 3,139,703 default gzip bytes; 6,025 below unchanged 3 MiB cap). Independently rebuilt, exact byte-identical. All 12 exact-current/interaction tests passed (7 preservation tests, including all 46 canonical routes/66 original assets; five interaction tests, including original real href preservation, synthetic mounted controls, actual same-origin asset/CSP checks, reduced motion and no external fetch). Existing 131 baseline/initial candidate tests also passed. Actual browser harness attempted locally, missing Chromium executable `/usr/lib/chromium/chromium` (exit 127); no claim of rendered layout/scroll acceptance. Loopback-only harness supports 390px/reduced-motion and 1440px/no-preference, arrows and Home/End, focus, disclosure, no overflow/browser errors/external requests, full screenshots. Offline review export contains four public-content-only HTML pages with exact CSS SHA-256 CSP hashes and exactly one exact original carousel-only inline module with its CSP script hash on home; no other scripts/forms/tracking/external requests/recovered source. The actual deployed site still requires protected immutable browser preview before promotion.
+
+#### Twelve-area design quality checklist (evidence, not an arbitrary quality score)
+
+| Area | Action/evidence |
+| --- | --- |
+| Hover, active, focus | Added visible control hover/pressed states and focus-visible outline. Keyboard/state/geometry fixture pass; actual browser visual/focus check pending. |
+| Loading and layout stability | Static home/solution markup + CSS; no new asynchronous data or delayed imagery, so no new skeleton needed. Actual CLS not measured. |
+| Async progress, success, errors | No new async submission: existing real consultation and consent/Michael modules preserved byte-identically. Existing form behavior must be rechecked in hosted browser, not simulated with fake success. |
+| Destructive confirm/undo | N/A — no destructive or mutating controls introduced. |
+| Accessible menus/dialogs | Existing navigation and consultation shell preserved; new disclosure uses native details/summary, carousel region, labels and keyboard. Escape/outside and mobile menu remain existing behaviors requiring hosted visual acceptance. |
+| Active tab/navigation | No fake tabs; carousel progress is calculated from actual geometry and true end states. Existing navigation links retained. |
+| Page transitions | Preserve native multi-page navigation, existing one-time hero entrance and reduced-motion support. No imposed scene transition. |
+| List changes | Real card links remain in the list; native scrolling, no artificial list mutation or animation. |
+| Real totals | No live metrics in this marketing UI; no fake counters. Existing commercial package prices unchanged. |
+| Empty/error states | Controls hidden for no overflow; original form/assistant disabled/error states untouched. No artificial empty data. |
+| Typography/spacing | Existing design tokens, 44px button targets, 12px radius and 8px button gaps; no new fonts or paid assets. |
+| Accessibility/performance | Nominal solid control/text color-pair contrast calculated: 10.95–12.65:1; not a full rendered WCAG audit. Reduced-motion fixture and CSP local asset checks pass, size cap preserved. Actual viewport, focus visibility, screen reader and performance measurements pending. |
+
+No production deployment, no new credentials, no provider action, no route or Access change, no paid spend in this interaction task. Exact rollback remains `47176c86-2191-4829-a494-cc84c4426fbc`.

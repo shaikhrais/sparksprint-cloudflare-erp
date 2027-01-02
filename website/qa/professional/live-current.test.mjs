@@ -39,7 +39,7 @@ const currentSitemap=await text(await req(active,'/sitemap-public.xml'));
 const oldPaths=paths(currentSitemap);
 let resources=new Set(['/assets/ss-michael-device-voice-v1.js','/assets/ss-michael-device-voice-v1.css','/assets/ss-michael-chat-v1.mjs','/assets/ss-consultation-popup-v4.mjs','/assets/ss-analytics-consent-v2.js','/manifest.webmanifest','/assets/ss-card-entry-v4.css?v=6']);
 const sameBody=async(a,b,p)=>{assert.equal(a.status,b.status,p);assert.equal(hash(Buffer.from(await a.arrayBuffer())),hash(Buffer.from(await b.arrayBuffer())),p)};
-const normalize=(h)=>h.replace(tag,'').replace('Need help with your project? Please ','Some features are under construction. For any enquiries, please ');
+const normalize=(h)=>h.replace(tag,'').replace('<link rel="stylesheet" href="/assets/ss-professional-micro-v1.css">','').replace('<script type="module" src="/assets/ss-professional-micro-v1.mjs"></script>','').replace('Need help with your project? Please ','Some features are under construction. For any enquiries, please ');
 const compareShell=h=>h.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i,'MAIN').replace(/<title>[\s\S]*?<\/title>/,'TITLE').replace(/<meta name="description" content="[^"]*">/,'DESCRIPTION');
 test('recovered source and final candidate receipts exact; lossless dedup and untouched size cap',()=>{
  assert.equal(bytes.length,4966601);assert.equal(receipt.activeVersion,'47176c86-2191-4829-a494-cc84c4426fbc');assert.equal(receipt.activeSha256,hash(bytes));assert.equal(receipt.assetCount,38);
