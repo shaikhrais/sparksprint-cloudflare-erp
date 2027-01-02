@@ -31,16 +31,25 @@ test('bounded offsets from actual geometry, accessible start/end progress',()=>{
  assert.equal(s.end,true);assert.equal(nextOffset(s,'next'),210);assert.equal(nextOffset(s,'prev'),120);
  const all=carouselState({left:0,width:500,scrollWidth:460,cards});assert.equal(all.max,0);assert.equal(all.start,true);assert.equal(all.end,true);
 });
+test('first card snap point is semantic start even if inline layout introduces two pixels of inset',()=>{
+ const cards=[2,122,242,362].map(left=>({left,width:100}));
+ const s=carouselState({left:2,width:250,scrollWidth:464,cards});
+ assert.equal(s.start,true);assert.equal(s.firstSnap,2);assert.equal(nextOffset(s,'prev'),2);assert.equal(nextOffset(s,'home'),2);assert.equal(nextOffset(s,'next'),122);
+ const beforeSnap=carouselState({left:0,width:250,scrollWidth:464,cards});
+ assert.equal(beforeSnap.start,true);
+ const later=carouselState({left:122,width:250,scrollWidth:464,cards});
+ assert.equal(later.start,false);
+});
 test('mounted controls preserve focus, scroll on arrow, reduced motion, status and no duplicates',async()=>{
  function button(){const hooks={},attrs={};return {hooks,attrs,setAttribute(k,v){attrs[k]=v},addEventListener(k,f){hooks[k]=f}}}
  const prev=button(),next=button(),status={textContent:''},controls={hidden:true},events={};const moves=[];
- const track={scrollLeft:0,clientWidth:250,scrollWidth:460,tabIndex:0,children:[0,120,240,360].map(left=>({getBoundingClientRect:()=>({left:left-track.scrollLeft,width:100})})),getBoundingClientRect:()=>({left:0}),addEventListener(k,f){events[k]=f},scrollTo(m){moves.push(m);this.scrollLeft=m.left;events.scroll()}};
+ const track={scrollLeft:0,clientLeft:0,clientWidth:250,scrollWidth:460,tabIndex:0,children:[0,120,240,360].map(left=>({getBoundingClientRect:()=>({left:left-track.scrollLeft,width:100})})),getBoundingClientRect:()=>({left:0}),addEventListener(k,f){events[k]=f},scrollTo(m){moves.push(m);this.scrollLeft=m.left;events.scroll()}};
  const root={dataset:{},querySelector(s){return ({'[data-ss-carousel-track]':track,'[data-ss-carousel-controls]':controls,'[data-ss-carousel-prev]':prev,'[data-ss-carousel-next]':next,'[data-ss-carousel-status]':status})[s]}};
  const original=globalThis.matchMedia;globalThis.matchMedia=()=>({matches:true});
  try{
   assert.equal(mountCarousel(root),true);assert.equal(mountCarousel(root),false);assert.equal(controls.hidden,false);assert.equal(prev.attrs['aria-disabled'],'true');assert.equal(status.textContent,'Items 1–3 of 4');
   prev.hooks.click();assert.equal(moves.length,0);next.hooks.click();assert.deepEqual(moves[0],{left:120,behavior:'auto'});
-  await new Promise(r=>setTimeout(r,120));assert.equal(prev.attrs['aria-disabled'],'false');
+  assert.equal(prev.attrs['aria-disabled'],'false');await new Promise(r=>setTimeout(r,120));
   let prevented=false;events.keydown({key:'End',target:{},preventDefault(){prevented=true}});assert.equal(prevented,false);assert.equal(moves.length,1);
   events.keydown({key:'End',target:track,preventDefault(){prevented=true}});assert.equal(prevented,true);assert.equal(moves[1].left,210);
   await new Promise(r=>setTimeout(r,120));assert.equal(next.attrs['aria-disabled'],'true');next.hooks.click();assert.equal(moves.length,2);
@@ -60,7 +69,7 @@ test('first-party script/style route guards, only home gets JS; no existing resp
  assert.equal(await(await get(cssPath)).text(),css);assert.equal(await(await get(jsPath)).text(),script);
  assert.equal(await(await get(jsPath,'HEAD')).text(),'');
  const n=calls.length;await get(jsPath,'POST');await get(cssPath+'?x=1');await get(jsPath,'GET','https://foreign.invalid');assert.equal(calls.length,n+3);
- assert.match(css,/prefers-reduced-motion:reduce/);assert.match(css,/focus-visible/);assert.match(css,/scroll-snap-type/);
+ assert.match(css,/prefers-reduced-motion:reduce/);assert.match(css,/focus-visible/);assert.match(css,/scroll-snap-type/);assert.match(css,/scroll-padding-inline:0;padding:4px 0 12px/);
  assert.doesNotMatch(script,/\bfetch\s*\(|XMLHttpRequest|setInterval|sendBeacon|WebSocket/);
 });
 test('candidate micro assets are served and existing CSP permits first-party module',async()=>{

@@ -55,7 +55,13 @@ try:
                 control.wait_for(state="visible")
                 assert track.evaluate("(el)=>el.scrollWidth>el.clientWidth+3")
                 assert "x" in track.evaluate("(el)=>getComputedStyle(el).scrollSnapType")
-                assert prev.get_attribute("aria-disabled") == "true"
+                # Let initial layout/ResizeObserver and native scroll snap settle;
+                # the actual first-card position and Previous state must agree.
+                # This intentionally does not click, focus or scroll the track.
+                page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                geometry = track.evaluate("""(el)=>{const rect=el.getBoundingClientRect();return {left:el.scrollLeft,max:el.scrollWidth-el.clientWidth,firstCardX:el.firstElementChild.getBoundingClientRect().left-rect.left,clientLeft:el.clientLeft,padding:getComputedStyle(el).paddingInlineStart,scrollPadding:getComputedStyle(el).scrollPaddingInlineStart,focus:document.activeElement===el}}""")
+                assert geometry["left"] < 2 and abs(geometry["firstCardX"] - geometry["clientLeft"]) < 2, f"Unexpected initial snap geometry {width}px: {geometry}"
+                assert prev.get_attribute("aria-disabled") == "true", f"Previous enabled on initial first card {width}px: {geometry}"
                 assert "of " in status.inner_text()
                 if motion == "reduce":
                     assert track.evaluate("(el)=>getComputedStyle(el).scrollBehavior") == "auto"
